@@ -55,7 +55,7 @@
     "react-dom": "catalog:",
     "recharts": "3.11.1",
     "tailwind-merge": "3.7.1",
-    "tailwind-variants": "4.0.2",
+    "tailwind-variants": "4.1.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
