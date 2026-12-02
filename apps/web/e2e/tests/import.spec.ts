@@ -115,6 +115,32 @@ test.describe("Import wine", () => {
     await expect(grapes).toContainText("Petit Verdot (new)");
   });
 
+  test("removes a new grape before saving", async ({ adminContext }) => {
+    // Without Cabernet Sauvignon in the cellar, the import proposes it as new
+    await setState({ grapes: [{ id: 1, name: "Merlot" }] });
+    const page = await adminContext.newPage();
+    await readPage(page, MARGAUX);
+
+    const grapes = page
+      .getByRole("group")
+      .filter({ hasText: "Grapes" })
+      .getByRole("button");
+    await expect(grapes).toContainText("Cabernet Sauvignon (new)");
+
+    await grapes.click();
+    await page
+      .getByRole("option", { name: "Cabernet Sauvignon (new)" })
+      .click();
+    await page.keyboard.press("Escape");
+    await expect(grapes).not.toContainText("Cabernet Sauvignon");
+    await expect(grapes).toContainText("Merlot");
+
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page).toHaveURL(/\/vintages\/\d+$/);
+    const state = await getState<{ grapes: { name: string }[] }>();
+    expect(state.grapes.map((g) => g.name)).toEqual(["Merlot"]);
+  });
+
   test("adds a vintage to a wine that already exists", async ({
     adminContext,
   }) => {
