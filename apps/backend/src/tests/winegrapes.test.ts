@@ -59,6 +59,8 @@ describe("WineGrape API", () => {
     let app: OpenAPIHono;
 
     beforeEach(async () => {
+      // Each test adds the same grape to the wine, so start from empty.
+      await cleanDatabase(db);
       // Create prerequisite data
       const wineMaker = await createTestWineMaker(db, "Test Estate");
       const wine = await createTestWine(db, wineMaker.id, null, "Test Wine");

@@ -218,7 +218,12 @@ export async function createTestWineMaker(
   db: Kysely<Database>,
   name: string = "Test WineMaker",
 ) {
-  await db.insertInto("winemaker").values({ name }).execute();
+  const query = db.insertInto("winemaker").values({ name });
+  await (
+    env.DATABASE_TYPE === "mysql"
+      ? query.ignore()
+      : query.onConflict((oc) => oc.column("name").doNothing())
+  ).execute();
   return await db
     .selectFrom("winemaker")
     .select("id")
@@ -269,10 +274,16 @@ export async function createTestWine(
   regionId: number | null = null,
   name: string = "Test Wine",
 ) {
-  await db
+  const query = db
     .insertInto("wine")
-    .values({ name, wineMakerId, regionId, type: "red" })
-    .execute();
+    .values({ name, wineMakerId, regionId, type: "red" });
+  await (
+    env.DATABASE_TYPE === "mysql"
+      ? query.ignore()
+      : query.onConflict((oc) =>
+          oc.columns(["wineMakerId", "name"]).doNothing(),
+        )
+  ).execute();
   return await db
     .selectFrom("wine")
     .select("id")
