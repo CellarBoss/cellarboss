@@ -82,6 +82,13 @@ export async function cleanDatabase(db: Kysely<Database>): Promise<void> {
     "preference",
     "user", // created by createTestUser, not migrations
   ];
+  // Storage rows can point at each other through `parent`. MySQL checks that
+  // foreign key row by row during a delete, so unlink them first.
+  try {
+    await sql`update storage set parent = null`.execute(db);
+  } catch {
+    // Table may not exist yet
+  }
   for (const table of tables) {
     try {
       await sql`delete from ${sql.table(table)}`.execute(db);
