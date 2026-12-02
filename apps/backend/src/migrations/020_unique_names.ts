@@ -62,7 +62,10 @@ function inScope<
 
 function withSuffix(name: string, n: number): string {
   const suffix = ` (${n})`;
-  return name.slice(0, MAX_NAME_LENGTH - suffix.length) + suffix;
+  let head = name.slice(0, MAX_NAME_LENGTH - suffix.length);
+  // Don't leave half of a surrogate pair behind when truncating.
+  if (/[\uD800-\uDBFF]$/.test(head)) head = head.slice(0, -1);
+  return head + suffix;
 }
 
 async function renameDuplicates(db: UntypedKysely, target: Target) {
@@ -84,8 +87,9 @@ async function renameDuplicates(db: UntypedKysely, target: Target) {
       .orderBy("id")
       .execute();
 
+    // Shared across the group so each copy starts after the last suffix used.
+    let n = 2;
     for (const row of rows.slice(1)) {
-      let n = 2;
       let candidate = withSuffix(String(row.name), n);
       while (
         await inScope(db.selectFrom(table).select("id"), scope, group)
@@ -99,6 +103,7 @@ async function renameDuplicates(db: UntypedKysely, target: Target) {
         .set({ name: candidate })
         .where("id", "=", row.id)
         .execute();
+      n++;
     }
   }
 }

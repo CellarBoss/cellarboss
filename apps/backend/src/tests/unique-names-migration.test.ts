@@ -89,6 +89,15 @@ describe("migration 020: unique names", () => {
     ]);
   });
 
+  it("keeps a truncated name valid when it ends in an emoji", async () => {
+    const name = "a".repeat(250) + "🍷";
+    await insertMakerWithId(name);
+    await insertMakerWithId(name);
+    await up(untyped);
+    const renamed = (await names("winemaker"))[1];
+    expect(renamed).toBe("a".repeat(250) + " (2)");
+  });
+
   it("only renames wines that share a winemaker", async () => {
     const penfolds = await insertMakerWithId("Penfolds");
     const opus = await insertMakerWithId("Opus One");
