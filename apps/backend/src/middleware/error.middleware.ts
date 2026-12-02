@@ -1,5 +1,6 @@
 import type { Context } from "hono";
 import { NoResultError } from "kysely";
+import { DuplicateRecordError } from "@utils/duplicates.js";
 
 function isUniqueConstraintError(
   err: Error & { code?: unknown; errno?: unknown },
@@ -18,6 +19,10 @@ export function errorHandler(err: Error, c: Context) {
 
   if (err instanceof NoResultError) {
     return c.json({ error: "Not found" }, 404);
+  }
+
+  if (err instanceof DuplicateRecordError) {
+    return c.json({ error: err.message }, 409);
   }
 
   if (isUniqueConstraintError(err)) {

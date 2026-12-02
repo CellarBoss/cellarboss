@@ -13,6 +13,7 @@ import type { Database } from "@schema/database.js";
 import { auth } from "@utils/auth.js";
 import { shortText } from "@utils/migration-helpers.js";
 import { env } from "@utils/env.js";
+import { errorHandler } from "@middleware/error.middleware.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,8 +92,11 @@ export async function cleanDatabase(db: Kysely<Database>): Promise<void> {
 }
 
 // Create test app instance (unauthenticated)
+// Uses the production error handler so tests see the same status codes.
 export function createTestApp() {
-  return new OpenAPIHono();
+  const app = new OpenAPIHono();
+  app.onError(errorHandler);
+  return app;
 }
 
 // Create mock session data
@@ -129,7 +133,7 @@ export function createTestAppWithAuth(
   userId: string = "test-user-1",
   email: string = "test@example.com",
 ) {
-  const app = new OpenAPIHono();
+  const app = createTestApp();
 
   // Mock the auth.api.getSession method to return our mock session
   const mockSession = createMockSession(userId, email);
@@ -143,7 +147,7 @@ export function createTestAppWithNonAdmin(
   userId: string = "test-user-2",
   email: string = "user@example.com",
 ) {
-  const app = new OpenAPIHono();
+  const app = createTestApp();
 
   const mockSession = createMockSession(userId, email, "user");
   vi.spyOn(auth.api, "getSession").mockResolvedValue(mockSession);

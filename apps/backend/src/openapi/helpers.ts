@@ -73,6 +73,7 @@ export function createCrudRoutes(config: CrudRouteConfig) {
     responses: {
       201: jsonContent(responseSchema, `The created ${resourceName}`),
       401: jsonContent(errorSchema, "Unauthorized"),
+      409: jsonContent(errorSchema, "A matching record already exists"),
       422: jsonContent(errorSchema, "Validation error"),
     },
   });
@@ -91,6 +92,7 @@ export function createCrudRoutes(config: CrudRouteConfig) {
       200: jsonContent(responseSchema, `The updated ${resourceName}`),
       400: jsonContent(errorSchema, "Invalid ID"),
       401: jsonContent(errorSchema, "Unauthorized"),
+      409: jsonContent(errorSchema, "A matching record already exists"),
       422: jsonContent(errorSchema, "Validation error"),
     },
   });

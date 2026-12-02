@@ -75,7 +75,11 @@ export function GenericCard<T extends { id: number | string }>({
           for (const err in result.error.errors) {
             errors.push(result.error.errors[err]);
           }
-          setErrorMessage(result.error.message + ": " + errors.join(", "));
+          setErrorMessage(
+            errors.length > 0
+              ? result.error.message + ": " + errors.join(", ")
+              : result.error.message,
+          );
           return;
         }
 
