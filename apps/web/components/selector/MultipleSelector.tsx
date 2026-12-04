@@ -38,14 +38,18 @@ export default function MultiSelector<T extends GenericType>({
     ? field.state.value
     : [];
 
+  // Records that will be created on save. They aren't in `options`, so they
+  // get their own ticked rows in the list; unticking one removes it.
+  const pending = selectedIds.flatMap((value) => {
+    const name = pendingName(value);
+    return name === null ? [] : [{ value, name }];
+  });
+
   const selectedNames = [
     ...options
       .filter((o) => selectedIds.includes(o.id.toString()))
       .map((o) => o.name),
-    ...selectedIds
-      .map(pendingName)
-      .filter((name): name is string => name !== null)
-      .map((name) => `${name} (new)`),
+    ...pending.map(({ name }) => `${name} (new)`),
   ];
 
   function handleToggle(id: string) {
@@ -123,6 +127,20 @@ export default function MultiSelector<T extends GenericType>({
                   setSearch("");
                 }}
               />
+            )}
+            {pending.length > 0 && (
+              <CommandGroup heading="New">
+                {pending.map(({ value, name }) => (
+                  <CommandItem
+                    key={value}
+                    value={value}
+                    onSelect={() => handleToggle(value)}
+                  >
+                    <Checkbox checked className="pointer-events-none" />
+                    {name} (new)
+                  </CommandItem>
+                ))}
+              </CommandGroup>
             )}
             <CommandGroup>
               {options.map((option) => {
