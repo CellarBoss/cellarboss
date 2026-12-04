@@ -256,10 +256,10 @@ importers:
         version: 0.12.27(hono@4.13.23)
       auth:
         specifier: 1.7.29
-        version: 1.7.29(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(giget@3.3.1)(jose@6.2.15)(kysely@0.29.9)(magicast@0.5.5)(mysql2@3.26.0(@types/node@26.6.10))(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(supports-color@8.1.1)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
+        version: 1.7.29(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(giget@3.3.1)(jose@6.2.15)(kysely@0.29.9)(magicast@0.5.5)(mysql2@3.26.0(@types/node@26.6.10))(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(supports-color@8.1.1)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
       better-auth:
         specifier: 1.7.29
-        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
+        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
       better-sqlite3:
         specifier: 13.2.0
         version: 13.2.0
@@ -365,7 +365,7 @@ importers:
     dependencies:
       '@better-auth/expo':
         specifier: 1.7.29
-        version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)))(better-call@1.4.6(zod@4.6.7))(expo-constants@55.0.17)(expo-linking@55.0.17)(expo-secure-store@55.0.18(expo@55.0.32))
+        version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)))(better-call@1.4.6(zod@4.6.7))(expo-constants@55.0.17)(expo-linking@55.0.17)(expo-secure-store@55.0.18(expo@55.0.32))
       '@cellarboss/common':
         specifier: workspace:*
         version: link:../../packages/common
@@ -389,7 +389,7 @@ importers:
         version: 5.108.4(@types/react@19.2.18)(react@19.2.0)
       better-auth:
         specifier: 1.7.29
-        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3))
+        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3))
       date-fns:
         specifier: 4.4.0
         version: 4.4.0
@@ -570,7 +570,7 @@ importers:
         version: 9.3.1(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       better-auth:
         specifier: 1.7.29
-        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
+        version: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -585,13 +585,13 @@ importers:
         version: 1.85.0(@types/react@19.2.18)(react@19.2.0)
       next:
         specifier: 16.4.6
-        version: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+        version: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       next-themes:
         specifier: 0.4.6
         version: 0.4.6(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       nuqs:
         specifier: 2.10.3
-        version: 2.10.3(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
+        version: 2.10.3(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)
       react:
         specifier: 'catalog:'
         version: 19.2.0
@@ -621,8 +621,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       '@playwright/test':
-        specifier: 1.65.1
-        version: 1.65.1
+        specifier: 1.65.2
+        version: 1.65.2
       '@tailwindcss/postcss':
         specifier: 4.3.5
         version: 4.3.5
@@ -2661,8 +2661,8 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -7426,8 +7426,13 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -9783,11 +9788,11 @@ snapshots:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
 
-  '@better-auth/expo@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)))(better-call@1.4.6(zod@4.6.7))(expo-constants@55.0.17)(expo-linking@55.0.17)(expo-secure-store@55.0.18(expo@55.0.32))':
+  '@better-auth/expo@1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)))(better-call@1.4.6(zod@4.6.7))(expo-constants@55.0.17)(expo-linking@55.0.17)(expo-secure-store@55.0.18(expo@55.0.32))':
     dependencies:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-fetch/fetch': 1.3.3
-      better-auth: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3))
+      better-auth: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3))
       better-call: 1.4.6(zod@4.6.7)
       zod: 4.6.7
     optionalDependencies:
@@ -11015,9 +11020,9 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.65.1
+      playwright: 1.65.2
 
   '@polka/url@1.0.0-next.29': {}
 
@@ -12767,7 +12772,7 @@ snapshots:
 
   atomic-sleep@1.0.0: {}
 
-  auth@1.7.29(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(giget@3.3.1)(jose@6.2.15)(kysely@0.29.9)(magicast@0.5.5)(mysql2@3.26.0(@types/node@26.6.10))(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(supports-color@8.1.1)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3)):
+  auth@1.7.29(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(giget@3.3.1)(jose@6.2.15)(kysely@0.29.9)(magicast@0.5.5)(mysql2@3.26.0(@types/node@26.6.10))(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(supports-color@8.1.1)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3)):
     dependencies:
       '@babel/core': 7.29.13(supports-color@8.1.1)
       '@babel/preset-react': 7.29.7(@babel/core@7.29.13(supports-color@8.1.1))(supports-color@8.1.1)
@@ -12777,7 +12782,7 @@ snapshots:
       '@better-auth/utils': 0.5.1
       '@clack/prompts': 1.8.1
       '@mrleebo/prisma-ast': 0.16.0
-      better-auth: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
+      better-auth: 1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3))
       c12: 4.0.0-rc.4(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magicast@0.5.5)
       chalk: 5.6.2
       commander: 15.1.0
@@ -13002,7 +13007,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.35: {}
 
-  better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3)):
+  better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vitest@5.1.2)(vue@3.5.45(typescript@5.9.3)):
     dependencies:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
@@ -13023,7 +13028,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       mysql2: 3.26.0(@types/node@26.6.10)
-      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       pg: 8.23.1
       react: 19.2.0
       react-dom: 19.2.0(react@19.2.0)
@@ -13032,7 +13037,7 @@ snapshots:
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
-  better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)):
+  better-auth@1.7.29(mysql2@3.26.0(@types/node@26.6.10))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(pg@8.23.1)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(vue@3.5.45(typescript@5.9.3)):
     dependencies:
       '@better-auth/core': 1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.15)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
@@ -13053,7 +13058,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       mysql2: 3.26.0(@types/node@26.6.10)
-      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       pg: 8.23.1
       react: 19.2.0
       react-dom: 19.2.0(react@19.2.0)
@@ -16114,7 +16119,7 @@ snapshots:
       react: 19.2.0
       react-dom: 19.2.0(react@19.2.0)
 
-  next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0):
+  next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0):
     dependencies:
       '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
@@ -16133,7 +16138,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.4.6
       '@next/swc-win32-arm64-msvc': 16.4.6
       '@next/swc-win32-x64-msvc': 16.4.6
-      '@playwright/test': 1.65.1
+      '@playwright/test': 1.65.2
       babel-plugin-react-compiler: 1.0.0
       sharp: 0.35.6(@types/node@26.6.10)
     transitivePeerDependencies:
@@ -16179,12 +16184,12 @@ snapshots:
 
   nullthrows@1.1.1: {}
 
-  nuqs@2.10.3(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0):
+  nuqs@2.10.3(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0):
     dependencies:
       '@standard-schema/spec': 1.1.0
       react: 19.2.0
     optionalDependencies:
-      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.1)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      next: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@playwright/test@1.65.2)(@types/node@26.6.10)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
 
   nwsapi@2.2.28: {}
 
@@ -16493,9 +16498,11 @@ snapshots:
 
   playwright-core@1.65.1: {}
 
-  playwright@1.65.1:
+  playwright-core@1.65.2: {}
+
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   plist@3.1.1:
     dependencies:
