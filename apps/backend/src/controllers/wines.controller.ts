@@ -1,5 +1,6 @@
 import { db } from "@utils/database.js";
 import { insertReturning, updateReturning } from "@utils/query-helpers.js";
+import { assertUniqueName } from "@utils/duplicates.js";
 import { tastingNoteCountsByWineIds } from "@utils/aggregates.js";
 import type {
   CreateWine,
@@ -30,11 +31,42 @@ function toDetail(row: Wine, noteCounts: Map<number, number>): WineDetail {
   return { ...row, tastingNotesCount: noteCounts.get(row.id) ?? 0 };
 }
 
+/** Wine names only clash within the same winemaker. */
+function assertUniqueWine(
+  name: string,
+  wineMakerId: number,
+  excludeId?: number,
+) {
+  return assertUniqueName({
+    table: "wine",
+    label: "wine",
+    name,
+    scope: { wineMakerId },
+    scopeLabel: " for this winemaker",
+    excludeId,
+  });
+}
+
 export async function create(data: CreateWine) {
+  await assertUniqueWine(data.name, data.wineMakerId);
   return await insertReturning(db, "wine", data);
 }
 
 export async function update(id: number, data: UpdateWine) {
+  if (data.name !== undefined || data.wineMakerId !== undefined) {
+    const current = await db
+      .selectFrom("wine")
+      .select(["name", "wineMakerId"])
+      .where("id", "=", id)
+      .executeTakeFirst();
+    if (current) {
+      await assertUniqueWine(
+        data.name ?? current.name,
+        data.wineMakerId ?? current.wineMakerId,
+        id,
+      );
+    }
+  }
   return await updateReturning(db, "wine", id, data);
 }
 

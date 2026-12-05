@@ -1,5 +1,6 @@
 import { db } from "@utils/database.js";
 import { insertReturning, updateReturning } from "@utils/query-helpers.js";
+import { assertUniqueVintage } from "@utils/duplicates.js";
 import {
   bottleCountsByVintageIds,
   emptyBottleCounts,
@@ -58,10 +59,25 @@ async function withCounts(
 }
 
 export async function create(data: CreateVintage) {
+  await assertUniqueVintage(data.wineId, data.year);
   return await insertReturning(db, "vintage", data);
 }
 
 export async function update(id: number, data: UpdateVintage) {
+  if (data.year !== undefined || data.wineId !== undefined) {
+    const current = await db
+      .selectFrom("vintage")
+      .select(["year", "wineId"])
+      .where("id", "=", id)
+      .executeTakeFirst();
+    if (current) {
+      await assertUniqueVintage(
+        data.wineId ?? current.wineId,
+        data.year !== undefined ? data.year : current.year,
+        id,
+      );
+    }
+  }
   return await updateReturning(db, "vintage", id, data);
 }
 

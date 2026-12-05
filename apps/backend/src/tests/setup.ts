@@ -13,6 +13,7 @@ import type { Database } from "@schema/database.js";
 import { auth } from "@utils/auth.js";
 import { shortText } from "@utils/migration-helpers.js";
 import { env } from "@utils/env.js";
+import { errorHandler } from "@middleware/error.middleware.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -81,6 +82,13 @@ export async function cleanDatabase(db: Kysely<Database>): Promise<void> {
     "preference",
     "user", // created by createTestUser, not migrations
   ];
+  // Storage rows can point at each other through `parent`. MySQL checks that
+  // foreign key row by row during a delete, so unlink them first.
+  try {
+    await sql`update storage set parent = null`.execute(db);
+  } catch {
+    // Table may not exist yet
+  }
   for (const table of tables) {
     try {
       await sql`delete from ${sql.table(table)}`.execute(db);
@@ -91,8 +99,11 @@ export async function cleanDatabase(db: Kysely<Database>): Promise<void> {
 }
 
 // Create test app instance (unauthenticated)
+// Uses the production error handler so tests see the same status codes.
 export function createTestApp() {
-  return new OpenAPIHono();
+  const app = new OpenAPIHono();
+  app.onError(errorHandler);
+  return app;
 }
 
 // Create mock session data
@@ -129,7 +140,7 @@ export function createTestAppWithAuth(
   userId: string = "test-user-1",
   email: string = "test@example.com",
 ) {
-  const app = new OpenAPIHono();
+  const app = createTestApp();
 
   // Mock the auth.api.getSession method to return our mock session
   const mockSession = createMockSession(userId, email);
@@ -143,7 +154,7 @@ export function createTestAppWithNonAdmin(
   userId: string = "test-user-2",
   email: string = "user@example.com",
 ) {
-  const app = new OpenAPIHono();
+  const app = createTestApp();
 
   const mockSession = createMockSession(userId, email, "user");
   vi.spyOn(auth.api, "getSession").mockResolvedValue(mockSession);
@@ -207,7 +218,12 @@ export async function createTestWineMaker(
   db: Kysely<Database>,
   name: string = "Test WineMaker",
 ) {
-  await db.insertInto("winemaker").values({ name }).execute();
+  const query = db.insertInto("winemaker").values({ name });
+  await (
+    env.DATABASE_TYPE === "mysql"
+      ? query.ignore()
+      : query.onConflict((oc) => oc.column("name").doNothing())
+  ).execute();
   return await db
     .selectFrom("winemaker")
     .select("id")
@@ -258,10 +274,16 @@ export async function createTestWine(
   regionId: number | null = null,
   name: string = "Test Wine",
 ) {
-  await db
+  const query = db
     .insertInto("wine")
-    .values({ name, wineMakerId, regionId, type: "red" })
-    .execute();
+    .values({ name, wineMakerId, regionId, type: "red" });
+  await (
+    env.DATABASE_TYPE === "mysql"
+      ? query.ignore()
+      : query.onConflict((oc) =>
+          oc.columns(["wineMakerId", "name"]).doNothing(),
+        )
+  ).execute();
   return await db
     .selectFrom("wine")
     .select("id")
