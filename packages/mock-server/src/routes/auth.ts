@@ -49,7 +49,7 @@ export function registerAuthRoutes(app: Hono, state: MockState) {
 
   // Sign-in endpoint (for login form tests)
   app.post("/api/auth/sign-in/email", async (c) => {
-    const body = await c.req.json();
+    const body = await c.req.json<{ email?: string; password?: string }>();
     if (body.email === "wrong@email.com" || body.password === "wrongpassword") {
       return c.json({ error: "Invalid credentials" }, 401);
     }
@@ -76,14 +76,17 @@ export function registerAuthRoutes(app: Hono, state: MockState) {
   // silently ignores anything else (including a password)
   app.post("/api/auth/update-user", async (c) => {
     if (!state.session) return c.json({ message: "Unauthorized" }, 401);
-    const body = await c.req.json();
+    const body = await c.req.json<{ name?: string }>();
     if (body.name !== undefined) state.session.user.name = body.name;
     return c.json({ status: true });
   });
 
   app.post("/api/auth/change-password", async (c) => {
     if (!state.session) return c.json({ message: "Unauthorized" }, 401);
-    const body = await c.req.json();
+    const body = await c.req.json<{
+      currentPassword?: string;
+      newPassword: string;
+    }>();
     if (body.currentPassword !== state.userPasswords[state.session.user.id]) {
       return c.json(
         { code: "INVALID_PASSWORD", message: "Invalid password" },

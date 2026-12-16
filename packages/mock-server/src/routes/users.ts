@@ -1,5 +1,5 @@
 import type { Hono } from "hono";
-import type { MockState } from "../index";
+import type { MockState, MockUser } from "../index";
 import { nextUserId } from "../ids";
 
 export function registerUserRoutes(app: Hono, state: MockState) {
@@ -10,7 +10,11 @@ export function registerUserRoutes(app: Hono, state: MockState) {
 
   // Better Auth admin create-user endpoint
   app.post("/api/auth/admin/create-user", async (c) => {
-    const body = await c.req.json();
+    const body = await c.req.json<{
+      name: string;
+      email: string;
+      role?: string;
+    }>();
     const user = {
       id: nextUserId(state.users),
       name: body.name,
@@ -26,7 +30,7 @@ export function registerUserRoutes(app: Hono, state: MockState) {
 
   // Better Auth admin remove-user endpoint
   app.post("/api/auth/admin/remove-user", async (c) => {
-    const body = await c.req.json();
+    const body = await c.req.json<{ userId: string }>();
     const idx = state.users.findIndex((u) => u.id === body.userId);
     if (idx === -1) return c.json({ error: "Not found" }, 404);
     state.users.splice(idx, 1);
@@ -35,7 +39,7 @@ export function registerUserRoutes(app: Hono, state: MockState) {
 
   // Better Auth admin set-role endpoint
   app.post("/api/auth/admin/set-role", async (c) => {
-    const body = await c.req.json();
+    const body = await c.req.json<{ userId: string; role: string }>();
     const idx = state.users.findIndex((u) => u.id === body.userId);
     if (idx === -1) return c.json({ error: "Not found" }, 404);
     state.users[idx].role = body.role;
@@ -44,7 +48,7 @@ export function registerUserRoutes(app: Hono, state: MockState) {
 
   // Better Auth admin set-user-password endpoint
   app.post("/api/auth/admin/set-user-password", async (c) => {
-    const body = await c.req.json();
+    const body = await c.req.json<{ userId: string; newPassword: string }>();
     if (!state.users.some((u) => u.id === body.userId)) {
       return c.json({ error: "Not found" }, 404);
     }
@@ -62,7 +66,7 @@ export function registerUserRoutes(app: Hono, state: MockState) {
 
   app.put("/api/user/:id", async (c) => {
     const id = c.req.param("id");
-    const body = await c.req.json();
+    const body = await c.req.json<Partial<MockUser>>();
     const idx = state.users.findIndex((u) => u.id === id);
     if (idx === -1) return c.json({ error: "Not found" }, 404);
     state.users[idx] = { ...state.users[idx], ...body };
