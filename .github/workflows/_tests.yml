@@ -177,7 +177,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+        image: postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
         env:
           POSTGRES_USER: cellar
           POSTGRES_PASSWORD: cellar
@@ -190,7 +190,7 @@ jobs:
           --health-timeout=5s
           --health-retries=5
       mysql:
-        image: mysql:9@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+        image: mysql:9@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
         env:
           MYSQL_ROOT_PASSWORD: cellar
           MYSQL_USER: cellar
