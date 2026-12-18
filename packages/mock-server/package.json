@@ -16,8 +16,8 @@
   "dependencies": {
     "@cellarboss/types": "workspace:*",
     "@cellarboss/validators": "workspace:*",
-    "@hono/node-server": "2.1.11",
-    "hono": "4.13.26"
+    "@hono/node-server": "2.1.12",
+    "hono": "4.13.27"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -25,7 +25,7 @@
     "globals": "17.15.0",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   }
 }
