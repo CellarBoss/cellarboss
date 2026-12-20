@@ -25,7 +25,7 @@
     "@hono/zod-validator": "0.9.1",
     "@loglayer/hono": "2.4.0",
     "@loglayer/transport-pino": "3.3.0",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@scalar/hono-api-reference": "0.12.33",
     "auth": "1.7.30",
     "better-auth": "1.7.30",
