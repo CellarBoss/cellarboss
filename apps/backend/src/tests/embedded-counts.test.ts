@@ -78,7 +78,7 @@ describe("Embedded counts on wine and vintage reads", () => {
   });
 
   describe("wines", () => {
-    it("GET /wine counts tasting notes across all vintages", async () => {
+    it("GET /wine counts tasting notes and bottles across all vintages", async () => {
       const res = await app.request("/wine");
       expect(res.status).toBe(200);
       const data = await res.json();
@@ -86,13 +86,23 @@ describe("Embedded counts on wine and vintage reads", () => {
       const empty = data.find((w: { id: number }) => w.id === emptyWineId);
       expect(counted.tastingNotesCount).toBe(3);
       expect(empty.tastingNotesCount).toBe(0);
+      expect(counted.bottles).toEqual({
+        ordered: 1,
+        stored: 2,
+        "in-primeur": 0,
+        drunk: 1,
+        sold: 0,
+        gifted: 0,
+      });
+      expect(Object.values(empty.bottles)).toEqual([0, 0, 0, 0, 0, 0]);
     });
 
-    it("GET /wine/:id includes the tasting note count", async () => {
+    it("GET /wine/:id includes the tasting note and bottle counts", async () => {
       const res = await app.request(`/wine/${wineId}`);
       expect(res.status).toBe(200);
       const data = await res.json();
       expect(data.tastingNotesCount).toBe(3);
+      expect(data.bottles).toMatchObject({ stored: 2, drunk: 1, ordered: 1 });
     });
 
     it("POST /wine does not include counts", async () => {
@@ -110,6 +120,7 @@ describe("Embedded counts on wine and vintage reads", () => {
       expect(res.status).toBe(201);
       const data = await res.json();
       expect(data).not.toHaveProperty("tastingNotesCount");
+      expect(data).not.toHaveProperty("bottles");
     });
   });
 

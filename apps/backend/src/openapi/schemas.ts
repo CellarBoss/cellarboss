@@ -76,6 +76,9 @@ export const wineDetailResponseSchema = wineResponseSchema.extend({
   tastingNotesCount: z
     .number()
     .describe("Number of tasting notes across all vintages of this wine"),
+  bottles: bottleCountsByStatusSchema.describe(
+    "Number of bottles across all vintages of this wine in each status",
+  ),
 });
 
 export const vintageDetailResponseSchema = vintageResponseSchema.extend({

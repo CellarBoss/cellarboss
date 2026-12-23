@@ -11,7 +11,8 @@ type IconButtonProps = {
   icon: LucideIcon;
   tooltip: string;
   onClick?: (() => void) | (() => Promise<void>);
-  children?: React.ReactNode;
+  /** Shown beside the icon, with a fixed width so stacked rows line up. */
+  count?: number;
   trigger?: React.ComponentType<{
     asChild?: boolean;
     children: React.ReactNode;
@@ -20,7 +21,7 @@ type IconButtonProps = {
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   function IconButton(
-    { icon: Icon, tooltip, onClick, children, trigger: Trigger },
+    { icon: Icon, tooltip, onClick, count, trigger: Trigger },
     ref,
   ) {
     const button = (
@@ -33,7 +34,9 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         aria-label={tooltip}
       >
         <Icon />
-        {children}
+        {count !== undefined && (
+          <span className="min-w-[3ch] text-center tabular-nums">{count}</span>
+        )}
       </Button>
     );
 

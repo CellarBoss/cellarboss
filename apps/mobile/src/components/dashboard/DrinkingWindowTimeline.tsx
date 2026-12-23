@@ -1,18 +1,13 @@
 import { View, StyleSheet, ScrollView } from "react-native";
 import { Card, Text } from "react-native-paper";
 import type { Bottle, Vintage } from "@cellarboss/types";
+import { ACTIVE_BOTTLE_STATUSES } from "@cellarboss/validators/constants";
 import { useAppTheme } from "@/hooks/use-app-theme";
 
 type DrinkingWindowTimelineProps = {
   bottles: Bottle[];
   vintages: Vintage[];
 };
-
-const timelineBottleStatuses = new Set<Bottle["status"]>([
-  "stored",
-  "ordered",
-  "in-primeur",
-]);
 
 const READY_COLOR = "#2E8B57";
 const TOO_YOUNG_COLOR = "#BDB76B";
@@ -26,7 +21,7 @@ export function DrinkingWindowTimeline({
   const currentYear = new Date().getFullYear();
   const vintageMap = new Map(vintages.map((v) => [v.id, v]));
   const storedBottles = bottles.filter((b) =>
-    timelineBottleStatuses.has(b.status),
+    ACTIVE_BOTTLE_STATUSES.includes(b.status),
   );
 
   const years = Array.from({ length: 10 }, (_, i) => currentYear + i);

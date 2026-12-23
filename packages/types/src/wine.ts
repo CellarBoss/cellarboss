@@ -1,3 +1,4 @@
+import type { BottleCounts } from "./bottle";
 import type { GenericType } from "./generic";
 
 export interface Wine extends GenericType {
@@ -14,4 +15,5 @@ export type UpdateWine = Partial<Omit<Wine, "id">>;
 // Read model returned by GET routes; create/update responses stay as Wine
 export interface WineDetail extends Wine {
   tastingNotesCount: number;
+  bottles: BottleCounts;
 }

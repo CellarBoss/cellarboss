@@ -3,7 +3,7 @@ import { NotebookPen } from "lucide-react";
 import { IconButton } from "./IconButton";
 
 type TastingNotesButtonProps = {
-  count?: number;
+  count: number;
   onClick: () => void;
 };
 
@@ -49,9 +49,8 @@ export function TastingNotesButton({
     <IconButton
       icon={NotebookPen}
       tooltip="View Tasting Notes"
+      count={count}
       onClick={onClick}
-    >
-      {count ? `${count}` : "0"}
-    </IconButton>
+    />
   );
 }

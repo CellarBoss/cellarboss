@@ -19,7 +19,7 @@ None — types-only package with no build or test step.
 
 ## `@cellarboss/validators` (`packages/validators`)
 
-Zod validation schemas for all domain entities, plus shared constants (`BottleStatus`, `WineType`).
+Zod validation schemas for all domain entities, plus shared constants (`BottleStatus`, `ACTIVE_BOTTLE_STATUSES`, `WineType`).
 
 ### What it exports
 

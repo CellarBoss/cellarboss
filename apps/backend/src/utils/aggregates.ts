@@ -37,6 +37,35 @@ export async function bottleCountsByVintageIds(
 }
 
 /**
+ * Bottle counts by status across all vintages of each wine, zero-filled for
+ * every status. Pass `undefined` to count across all wines.
+ */
+export async function bottleCountsByWineIds(
+  wineIds?: number[],
+): Promise<Map<number, BottleCounts>> {
+  const result = new Map<number, BottleCounts>();
+  if (wineIds?.length === 0) return result;
+
+  let query = db
+    .selectFrom("bottle")
+    .innerJoin("vintage", "vintage.id", "bottle.vintageId")
+    .select((eb) => [
+      "vintage.wineId as wineId",
+      "bottle.status as status",
+      eb.fn.count("bottle.id").as("count"),
+    ])
+    .groupBy(["vintage.wineId", "bottle.status"]);
+  if (wineIds) query = query.where("vintage.wineId", "in", wineIds);
+
+  for (const row of await query.execute()) {
+    const counts = result.get(row.wineId) ?? emptyBottleCounts();
+    counts[row.status] = Number(row.count);
+    result.set(row.wineId, counts);
+  }
+  return result;
+}
+
+/**
  * Number of tasting notes for each vintage.
  * Pass `undefined` to count across all vintages.
  */
