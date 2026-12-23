@@ -13,7 +13,7 @@ Files prefixed with `_` are reusable workflows (`workflow_call`), called by the 
 | `pr-report.yml`      | After PR Checks complete           | Posts coverage and Playwright summaries on the PR           |
 | `pr-labeler.yml`     | Push to main / PR opened or edited | Auto-labels PRs, maintains the release draft                |
 | `release.yml`        | Version tags (`v*.*.*`)            | Full release pipeline                                       |
-| `renovate.yml`       | Every 2 hours                      | Automated dependency updates via Renovate                   |
+| `renovate.yml`       | Daily                              | Automated dependency updates via Renovate                   |
 | `expo-update.yml`    | Every 12 hours                     | Syncs Expo SDK dependency versions                          |
 | `_lint.yml`          | Called by other workflows          | Prettier formatting check and zizmor workflow security scan |
 | `_tests.yml`         | Called by other workflows          | Reusable test suite (all test and validation jobs)          |
