@@ -8,6 +8,7 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "deps",
   "semanticCommitScope": "",
+  "schedule": ["* * * * 0,2-6"],
   "prConcurrentLimit": 10,
   "branchConcurrentLimit": 10,
   "prHourlyLimit": 10,
