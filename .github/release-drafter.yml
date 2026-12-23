@@ -22,6 +22,12 @@ name-template: 'Release $RESOLVED_VERSION'
 template: |
   $CHANGES
 
+# Collapse repeat updates of one package into a single line showing the latest
+# version. Titles ending in "[security]" don't match, so they keep their own line.
+group-changes:
+  - pattern: '/^deps: update (?<group>.+) to (?<to>v?\d\S*)$/'
+    title-template: 'deps: update $GROUP to $LAST_TO'
+
 categories:
   - title: New Features
     labels:
