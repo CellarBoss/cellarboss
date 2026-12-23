@@ -8,9 +8,10 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "deps",
   "semanticCommitScope": "",
+  "schedule": ["* 0-11 * * *"],
   "prConcurrentLimit": 10,
   "branchConcurrentLimit": 10,
-  "prHourlyLimit": 4,
+  "prHourlyLimit": 10,
   "draftPR": false,
   "dependencyDashboard": {
     "enabled": true
@@ -29,8 +30,8 @@
     "automerge": true,
     "automergeType": "pr",
     "semanticCommitType": "chore",
-    "schedule": ["before 5am on monday"],
-    "prConcurrentLimit": 1
+    "schedule": ["* * * * 1"],
+    "prConcurrentLimit": 0
   },
   "packageRules": [
     {
