@@ -149,14 +149,6 @@ Jobs run in three stages, each waiting on every job in the one before, so nothin
 
 `renovate.yml` runs automatically using the Renovate GitHub Action with config from `.github/renovate.json`.
 
-The workflow is triggered every 2 hours, but GitHub delays or drops many scheduled runs, so in practice it runs a few times a day at irregular times. What each run may do is controlled by the `schedule` settings in `renovate.json`:
-
-- **Dependency updates** open daily, between 00:00 and 12:00 UTC, with one PR per dependency (or per monorepo). The window is wide so that a run reliably lands in it.
-- **Lockfile maintenance** can open at any time on Monday (UTC). Its `prConcurrentLimit` is `0` (no limit) because Renovate counts every open Renovate PR towards it, not only lockfile ones.
-- **Security updates** ignore the schedule, the PR limits and the minimum release age, so they open on the next run. This is why the workflow trigger stays frequent.
-
-Outside these windows Renovate still rebases open PRs that conflict with `main`.
-
 ## Dependency Updates (Expo)
 
 `expo-update.yml` runs automatically and checks for any Expo updates with `expo install --fix`.
