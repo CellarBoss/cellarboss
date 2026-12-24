@@ -186,6 +186,7 @@ test.describe("Wines page", () => {
       vintages: [
         { id: 1, wineId: 1, year: 2015, drinkFrom: null, drinkUntil: null },
         { id: 2, wineId: 1, year: 2016, drinkFrom: null, drinkUntil: null },
+        { id: 3, wineId: 1, year: 2014, drinkFrom: null, drinkUntil: null },
       ],
       tastingNotes: [note(1, 1), note(2, 1), note(3, 2)],
       bottles: [
@@ -193,6 +194,7 @@ test.describe("Wines page", () => {
         bottle(2, 1, "stored"),
         bottle(3, 1, "drunk"),
         bottle(4, 2, "ordered"),
+        bottle(5, 3, "drunk"),
       ],
     });
     await page.goto("/wines?expanded=1");
@@ -208,9 +210,14 @@ test.describe("Wines page", () => {
     await expect(page.getByRole("link", { name: "2 Stored" })).toBeVisible();
     await expect(page.getByRole("link", { name: "1 Ordered" })).toBeVisible();
     await expect(page.getByText("1 Drunk")).not.toBeVisible();
+    await expect(
+      page
+        .getByRole("row", { name: /^2014/ })
+        .getByRole("cell", { name: "None", exact: true }),
+    ).toBeVisible();
 
     const vintagesButton = page.getByRole("button", { name: "Add vintage" });
-    await expect(vintagesButton).toHaveText("2");
+    await expect(vintagesButton).toHaveText("3");
 
     // Active bottles only: 2 stored + 1 ordered, leaving out the drunk one
     const bottlesButton = page.getByRole("button", { name: "View Bottles" });
