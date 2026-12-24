@@ -59,9 +59,14 @@ describe("WinesScreen", () => {
     expect(await screen.findByTestId("wine-bottle-count-1")).toHaveTextContent(
       "6",
     );
-    expect(screen.getByTestId("wine-bottle-count-5")).toHaveTextContent("0");
     expect(screen.getByLabelText("6 active bottles")).toBeTruthy();
-    expect(screen.getByLabelText("0 active bottles")).toBeTruthy();
+  });
+
+  it("omits the count for wines with no active bottles", async () => {
+    renderWithProviders(<WinesScreen />);
+
+    expect(await screen.findByTestId("wine-item-5")).toBeTruthy();
+    expect(screen.queryByTestId("wine-bottle-count-5")).toBeNull();
   });
 
   it("lists wines without counts when the server doesn't send them", async () => {

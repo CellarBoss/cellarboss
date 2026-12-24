@@ -22,7 +22,7 @@ export function WineListItem({
   const commonStyles = useCommonStyles();
   const theme = useAppTheme();
   // Servers up to v0.10.4 don't send bottle counts with wines
-  const bottleCount = wine.bottles ? countActiveBottles(wine.bottles) : null;
+  const bottleCount = wine.bottles ? countActiveBottles(wine.bottles) : 0;
 
   const styles = StyleSheet.create({
     row: {
@@ -95,7 +95,7 @@ export function WineListItem({
           )}
         </View>
         <View style={styles.bottles}>
-          {bottleCount !== null && (
+          {bottleCount > 0 && (
             <Text
               testID={`wine-bottle-count-${wine.id}`}
               variant="titleMedium"

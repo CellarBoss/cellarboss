@@ -10,7 +10,7 @@ The Wines tab shows all wines in a searchable, sortable list.
 
 Each wine card displays the name, type indicator, winemaker, and region.
 
-The number beside the bottle icon shows how many active bottles you have across all vintages of the wine: those stored, ordered or in primeur.
+The number beside the bottle icon shows how many active bottles you have across all vintages of the wine: those stored, ordered or in primeur. Wines with no active bottles show the icon on its own.
 
 ### Sorting
 
