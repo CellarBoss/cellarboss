@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { DetailCard } from "./DetailCard";
 import { DetailRow } from "./DetailRow";
 import { DrinkingWindowDisplay } from "@/components/vintage/DrinkingWindowDisplay";
+import { LoadingText } from "@/components/page/LoadingText";
 
 type Props = {
   wine: Wine | undefined;
@@ -61,7 +62,7 @@ export function WineDetailCard({ wine, vintage, heading = "Wine" }: Props) {
     {
       loadingComponent: (
         <DetailCard heading={heading} icon={WineIcon}>
-          <p className="text-sm text-muted-foreground">Loading...</p>
+          <LoadingText />
         </DetailCard>
       ),
     },

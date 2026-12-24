@@ -8,6 +8,7 @@ import MultiSelector from "./MultipleSelector";
 import SingleSelector from "./SingleSelector";
 import HierarchicalSingleSelector from "./HierarchicalSingleSelector";
 import { useApiQuery } from "@/hooks/use-api-query";
+import { LoadingText } from "@/components/page/LoadingText";
 
 export type OptionGroup = {
   label: string;
@@ -47,7 +48,7 @@ export function DataSelector({
   });
 
   if (isLoading || (groupBy && groupLoading)) {
-    return <span>Loading...</span>;
+    return <LoadingText />;
   }
 
   if (!data) {

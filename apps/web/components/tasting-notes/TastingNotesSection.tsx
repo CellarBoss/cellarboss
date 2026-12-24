@@ -17,6 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useSettingsContext } from "@/contexts/settings-context";
 import { TastingNoteCard } from "./TastingNoteCard";
+import { LoadingText } from "@/components/page/LoadingText";
 
 const PAGE_SIZE = 10;
 
@@ -99,9 +100,7 @@ export function TastingNotesSection({
       <Card>
         <CardContent className="p-0">
           {notesQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground px-4 py-3">
-              Loading...
-            </p>
+            <LoadingText className="px-4 py-3" />
           ) : sortedNotes.length === 0 ? (
             <p className="text-sm text-muted-foreground px-4 py-3">
               No tasting notes yet.
