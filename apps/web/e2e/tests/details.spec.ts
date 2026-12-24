@@ -62,6 +62,17 @@ test.describe("Detail pages", () => {
     ).toBeVisible();
   });
 
+  test("vintage page shows the wine's grapes and type", async ({
+    adminPage: page,
+  }) => {
+    await page.goto("/vintages/1");
+
+    await expect(
+      page.getByRole("link", { name: "Cabernet Sauvignon" }),
+    ).toHaveAttribute("href", "/grapes/1");
+    await expect(page.getByText("Red", { exact: true })).toBeVisible();
+  });
+
   test("winemaker page lists its wines", async ({ adminPage: page }) => {
     await page.goto("/winemakers/2");
 

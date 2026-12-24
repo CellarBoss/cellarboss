@@ -3,9 +3,11 @@
 import { useParams, useRouter } from "next/navigation";
 import { getVintageById, deleteVintage } from "@/lib/api/vintages";
 import { getWines } from "@/lib/api/wines";
+import { getWineGrapes } from "@/lib/api/winegrapes";
 import { getWinemakers } from "@/lib/api/winemakers";
 import { getRegions } from "@/lib/api/regions";
 import { getCountries } from "@/lib/api/countries";
+import { getGrapes } from "@/lib/api/grapes";
 import { getBottlesByVintageId } from "@/lib/api/bottles";
 import { getStorages } from "@/lib/api/storages";
 import { getStorageAncestry } from "@cellarboss/common/storages";
@@ -38,6 +40,11 @@ export default function ViewVintagePage() {
     queryFn: getWines,
   });
 
+  const wineGrapesQuery = useApiQuery({
+    queryKey: ["winegrapes"],
+    queryFn: getWineGrapes,
+  });
+
   const winemakersQuery = useApiQuery({
     queryKey: ["winemakers"],
     queryFn: getWinemakers,
@@ -51,6 +58,11 @@ export default function ViewVintagePage() {
   const countriesQuery = useApiQuery({
     queryKey: ["countries"],
     queryFn: getCountries,
+  });
+
+  const grapesQuery = useApiQuery({
+    queryKey: ["grapes"],
+    queryFn: getGrapes,
   });
 
   const bottlesQuery = useApiQuery({
@@ -72,9 +84,11 @@ export default function ViewVintagePage() {
   const result = queryGate([
     vintageQuery,
     winesQuery,
+    wineGrapesQuery,
     winemakersQuery,
     regionsQuery,
     countriesQuery,
+    grapesQuery,
     bottlesQuery,
     storagesQuery,
     locationsQuery,
@@ -84,9 +98,11 @@ export default function ViewVintagePage() {
   const [
     vintage,
     allWines,
+    allWineGrapes,
     allWinemakers,
     allRegions,
     allCountries,
+    allGrapes,
     bottles,
     allStorages,
     allLocations,
@@ -102,6 +118,11 @@ export default function ViewVintagePage() {
   const country = region
     ? allCountries.find((c) => c.id === region.countryId)
     : undefined;
+
+  const grapeIds = allWineGrapes
+    .filter((wg) => wg.wineId === vintage.wineId)
+    .map((wg) => wg.grapeId);
+  const grapes = allGrapes.filter((g) => grapeIds.includes(g.id));
 
   const storageMap = new Map(allStorages.map((s) => [s.id, s]));
   const locationMap = new Map(allLocations.map((l) => [l.id, l]));
@@ -152,6 +173,8 @@ export default function ViewVintagePage() {
             winemaker={winemaker}
             region={region}
             country={country}
+            grapes={grapes}
+            wineType={wine?.type}
           />
 
           <RelatedResourceSection
