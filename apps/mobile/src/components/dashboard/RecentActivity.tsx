@@ -184,7 +184,9 @@ export function RecentActivity({
               >
                 <Icon
                   source={
-                    item.type === "purchase" ? "bottle-wine" : "star-outline"
+                    item.type === "purchase"
+                      ? "bottle-wine-outline"
+                      : "notebook-outline"
                   }
                   size={16}
                   color={

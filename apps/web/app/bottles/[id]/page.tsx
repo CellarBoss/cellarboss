@@ -3,9 +3,10 @@
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  CircleDot,
+  Tag,
   Calendar,
-  DollarSign,
+  Banknote,
+  Scaling,
   Refrigerator,
   MapPin,
   ChevronRight,
@@ -152,10 +153,10 @@ export default function ViewBottlePage() {
           <WineDetailCard wine={wine} vintage={vintage} />
 
           <DetailCard heading="Bottle" icon={BottleWine}>
-            <DetailRow icon={CircleDot}>
+            <DetailRow icon={Tag}>
               <Badge variant="secondary">{formatStatus(bottle.status)}</Badge>
             </DetailRow>
-            <DetailRow icon={BottleWine}>
+            <DetailRow icon={Scaling}>
               {formatBottleSize(bottle.size)}
             </DetailRow>
             <DetailRow icon={Calendar}>
@@ -163,7 +164,7 @@ export default function ViewBottlePage() {
                 ? formatDate(bottle.purchaseDate, String(dateFormat))
                 : "-"}
             </DetailRow>
-            <DetailRow icon={DollarSign}>
+            <DetailRow icon={Banknote}>
               {bottle.purchasePrice > 0
                 ? formatPrice(bottle.purchasePrice, String(currency))
                 : "-"}

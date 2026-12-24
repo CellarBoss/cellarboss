@@ -1,9 +1,8 @@
 import { View, Pressable, StyleSheet, Alert } from "react-native";
-import { Text, ActivityIndicator } from "react-native-paper";
+import { Text, ActivityIndicator, Icon } from "react-native-paper";
 import { useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import { Camera, Images } from "lucide-react-native";
 import { uploadRequest } from "@/lib/api/upload";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import type { Image as ImageType } from "@cellarboss/types";
@@ -126,11 +125,15 @@ export function ImageUpload({ vintageId }: Props) {
   return (
     <View style={styles.container}>
       <Pressable style={styles.btn} onPress={handleCamera}>
-        <Camera size={18} color={theme.colors.primary} />
+        <Icon source="camera-outline" size={18} color={theme.colors.primary} />
         <Text style={styles.btnText}>Take Photo</Text>
       </Pressable>
       <Pressable style={styles.btn} onPress={handleLibrary}>
-        <Images size={18} color={theme.colors.primary} />
+        <Icon
+          source="image-multiple-outline"
+          size={18}
+          color={theme.colors.primary}
+        />
         <Text style={styles.btnText}>Choose from Library</Text>
       </Pressable>
     </View>

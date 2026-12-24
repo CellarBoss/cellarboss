@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Barrel, User, Earth, Clock, Droplet, Grape } from "lucide-react";
+import { Wine as WineIcon, User, Earth, Droplet, Grape } from "lucide-react";
 import type { Wine, Vintage } from "@cellarboss/types";
 import { getWinemakers } from "@/lib/api/winemakers";
 import { getRegions } from "@/lib/api/regions";
@@ -72,7 +72,7 @@ export function WineDetailCard({ wine, vintage, heading = "Wine" }: Props) {
   const grapes = allGrapes.filter((g) => grapeIds.includes(g.id));
 
   return (
-    <DetailCard heading={heading} icon={Barrel}>
+    <DetailCard heading={heading} icon={WineIcon}>
       <h3 className="text-lg font-semibold">
         {wine && vintage ? (
           <Link href={`/wines/${wine.id}`} className="hover:underline">
@@ -146,12 +146,12 @@ export function WineDetailCard({ wine, vintage, heading = "Wine" }: Props) {
         </DetailRow>
       )}
       {vintage && (
-        <DetailRow icon={Clock}>
+        <div className="text-sm text-muted-foreground">
           <DrinkingWindowDisplay
             drinkFrom={vintage.drinkFrom}
             drinkUntil={vintage.drinkUntil}
           />
-        </DetailRow>
+        </div>
       )}
     </DetailCard>
   );

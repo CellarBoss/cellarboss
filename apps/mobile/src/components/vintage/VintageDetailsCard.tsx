@@ -150,7 +150,7 @@ export function VintageDetailsCard({
             {winemaker && (
               <View style={styles.detailRow}>
                 <Icon
-                  source="account"
+                  source="account-outline"
                   size={16}
                   color={theme.colors.onSurfaceVariant}
                 />

@@ -31,7 +31,7 @@ export default function ViewRegionScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/regions/${id}/edit`),
           },
         ]}

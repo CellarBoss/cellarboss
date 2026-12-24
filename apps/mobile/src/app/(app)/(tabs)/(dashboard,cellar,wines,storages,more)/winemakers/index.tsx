@@ -109,7 +109,7 @@ export default function WinemakersScreen() {
         currentSort={currentSort}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="account-group-outline"
+        emptyIcon="account-outline"
         emptyTitle="No winemakers yet"
         emptyMessage="Add your first winemaker to get started"
         emptyActionLabel="Add Winemaker"

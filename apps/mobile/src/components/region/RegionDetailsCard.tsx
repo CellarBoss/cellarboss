@@ -82,7 +82,7 @@ export function RegionDetailsCard({ region }: { region: Region }) {
             )}
             <View style={styles.detailRow}>
               <Icon
-                source="bottle-wine"
+                source="glass-wine"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />
@@ -91,7 +91,7 @@ export function RegionDetailsCard({ region }: { region: Region }) {
               </Text>
             </View>
           </View>
-          <Icon source="map-marker" size={40} color={theme.colors.primary} />
+          <Icon source="flag-outline" size={40} color={theme.colors.primary} />
         </View>
       </View>
     </>

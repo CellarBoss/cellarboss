@@ -145,7 +145,7 @@ export function WineDetailsCard({ wine }: { wine: Wine }) {
             {winemaker && (
               <View style={styles.detailRow}>
                 <Icon
-                  source="account"
+                  source="account-outline"
                   size={16}
                   color={theme.colors.onSurfaceVariant}
                 />
@@ -169,7 +169,7 @@ export function WineDetailsCard({ wine }: { wine: Wine }) {
             {wineGrapes.length > 0 && (
               <View style={styles.detailRow}>
                 <Icon
-                  source="fruit-grapes"
+                  source="fruit-grapes-outline"
                   size={16}
                   color={theme.colors.onSurfaceVariant}
                 />

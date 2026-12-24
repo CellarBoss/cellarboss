@@ -100,7 +100,7 @@ export default function RegionsScreen() {
         currentSort={currentSort}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="map-marker-outline"
+        emptyIcon="flag-outline"
         emptyTitle="No regions yet"
         emptyMessage="Add your first region to get started"
         emptyActionLabel="Add Region"

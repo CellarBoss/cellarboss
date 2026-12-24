@@ -32,7 +32,7 @@ export default function ViewBottleScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/bottles/${id}/edit`),
           },
         ]}

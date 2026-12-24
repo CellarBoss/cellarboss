@@ -113,7 +113,7 @@ export function LocationStoragesList({ locationId }: { locationId: number }) {
                 onPress={() => router.push(`/storages/${storage.id}`)}
               >
                 <Icon
-                  source="warehouse"
+                  source="fridge-outline"
                   size={20}
                   color={theme.colors.primary}
                 />

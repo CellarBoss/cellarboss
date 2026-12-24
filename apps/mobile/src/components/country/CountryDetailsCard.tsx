@@ -65,7 +65,7 @@ export function CountryDetailsCard({ country }: { country: Country }) {
             <Text variant="titleMedium">{country.name}</Text>
             <View style={styles.detailRow}>
               <Icon
-                source="map-marker"
+                source="flag-outline"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />

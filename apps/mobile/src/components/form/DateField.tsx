@@ -37,7 +37,7 @@ export function DateField({
           error={!!error}
           editable={false}
           pointerEvents="none"
-          right={<TextInput.Icon icon="calendar" />}
+          right={<TextInput.Icon icon="calendar-outline" />}
           outlineColor={theme.colors.outline}
           activeOutlineColor={theme.colors.primary}
         />

@@ -31,7 +31,7 @@ export default function ViewCountryScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/countries/${id}/edit`),
           },
         ]}

@@ -97,7 +97,7 @@ export default function TabLayout() {
           title: "Storages",
           tabBarButtonTestID: "storages-tab",
           tabBarIcon: ({ color, size }) => (
-            <Icon source="warehouse" size={size} color={color} />
+            <Icon source="fridge-outline" size={size} color={color} />
           ),
         }}
       />

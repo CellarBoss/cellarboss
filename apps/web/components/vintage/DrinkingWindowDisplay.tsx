@@ -1,4 +1,4 @@
-import { Check, Hourglass, AlertCircle } from "lucide-react";
+import { CircleCheck, Clock, CircleAlert } from "lucide-react";
 import {
   formatDrinkingWindow,
   formatDrinkingStatus,
@@ -20,15 +20,15 @@ export function DrinkingWindowDisplay({
         switch (status) {
           case "drinkable":
             return (
-              <Check className="inline-block h-3.5 w-3.5 text-green-500" />
+              <CircleCheck className="inline-block h-3.5 w-3.5 text-green-500" />
             );
           case "wait":
             return (
-              <Hourglass className="inline-block h-3.5 w-3.5 text-yellow-500" />
+              <Clock className="inline-block h-3.5 w-3.5 text-yellow-500" />
             );
           case "past":
             return (
-              <AlertCircle className="inline-block h-3.5 w-3.5 text-red-500" />
+              <CircleAlert className="inline-block h-3.5 w-3.5 text-red-500" />
             );
         }
       })()}{" "}

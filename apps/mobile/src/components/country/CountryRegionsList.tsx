@@ -119,7 +119,7 @@ export function CountryRegionsList({ countryId }: { countryId: number }) {
                 onPress={() => router.push(`/regions/${region.id}`)}
               >
                 <Icon
-                  source="map-marker"
+                  source="flag-outline"
                   size={20}
                   color={theme.colors.primary}
                 />

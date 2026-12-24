@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Wine, Grape, Banknote, Clock } from "lucide-react";
+import { Banknote, BottleWine, CircleCheck, Wine } from "lucide-react";
 import type { Bottle, Vintage } from "@cellarboss/types";
 import { StatCard } from "./StatCard";
 import { formatPrice, formatDrinkingStatus } from "@/lib/functions/format";
@@ -55,14 +55,14 @@ export function CellarOverviewStats({
         title="Total Bottles"
         value={stats.totalBottles}
         subtitle="Currently in cellar"
-        icon={Wine}
+        icon={BottleWine}
         accentColor="var(--chart-1)"
       />
       <StatCard
         title="Unique Wines"
         value={stats.uniqueWines}
         subtitle="Different wines stored"
-        icon={Grape}
+        icon={Wine}
         accentColor="var(--chart-2)"
       />
       <StatCard
@@ -76,7 +76,7 @@ export function CellarOverviewStats({
         title="Ready to Drink"
         value={stats.readyToDrink}
         subtitle="In their drinking window"
-        icon={Clock}
+        icon={CircleCheck}
         accentColor="var(--chart-4)"
       />
     </>

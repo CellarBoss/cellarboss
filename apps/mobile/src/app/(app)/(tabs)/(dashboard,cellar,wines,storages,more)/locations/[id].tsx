@@ -31,7 +31,7 @@ export default function ViewLocationScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/locations/${id}/edit`),
           },
         ]}

@@ -2,6 +2,7 @@ import type { ImportResolution } from "@cellarboss/types";
 import {
   CircleAlert,
   CircleCheck,
+  CirclePlus,
   RotateCcw,
   type LucideIcon,
 } from "lucide-react";
@@ -22,7 +23,7 @@ const statusIcons: Record<StatusKind, { Icon: LucideIcon; className: string }> =
       Icon: CircleCheck,
       className: "text-green-600 dark:text-green-500",
     },
-    new: { Icon: CircleCheck, className: "text-blue-600 dark:text-blue-400" },
+    new: { Icon: CirclePlus, className: "text-blue-600 dark:text-blue-400" },
     check: {
       Icon: CircleAlert,
       className: "text-amber-500 dark:text-amber-400",

@@ -170,7 +170,7 @@ export default function StoragesScreen() {
         currentSort={currentSort}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="warehouse"
+        emptyIcon="fridge-outline"
         emptyTitle="No storages yet"
         emptyMessage="Add your first storage to get started"
         emptyActionLabel="Add Storage"

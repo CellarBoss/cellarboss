@@ -78,7 +78,7 @@ export function BottleDetailsCard({ bottle }: { bottle: Bottle }) {
           </View>
           <View style={styles.infoItem}>
             <Icon
-              source="calendar"
+              source="calendar-outline"
               size={16}
               color={theme.colors.onSurfaceVariant}
             />
