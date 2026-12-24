@@ -62,16 +62,31 @@ test.describe("Detail pages", () => {
     ).toBeVisible();
   });
 
-  test("vintage page shows the wine's grapes and type", async ({
-    adminPage: page,
-  }) => {
-    await page.goto("/vintages/1");
+  for (const [name, url] of [
+    ["vintage", "/vintages/1"],
+    ["bottle", "/bottles/1"],
+  ]) {
+    test(`${name} page shows the details of its wine`, async ({
+      adminPage: page,
+    }) => {
+      await page.goto(url);
 
-    await expect(
-      page.getByRole("link", { name: "Cabernet Sauvignon" }),
-    ).toHaveAttribute("href", "/grapes/1");
-    await expect(page.getByText("Red", { exact: true })).toBeVisible();
-  });
+      await expect(
+        page.getByRole("heading", { name: /Château Margaux\s*2015/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Bordeaux" }),
+      ).toHaveAttribute("href", "/regions/1");
+      await expect(page.getByRole("link", { name: "France" })).toHaveAttribute(
+        "href",
+        "/countries/1",
+      );
+      await expect(
+        page.getByRole("link", { name: "Cabernet Sauvignon" }),
+      ).toHaveAttribute("href", "/grapes/1");
+      await expect(page.getByText("Red", { exact: true })).toBeVisible();
+    });
+  }
 
   test("winemaker page lists its wines", async ({ adminPage: page }) => {
     await page.goto("/winemakers/2");
