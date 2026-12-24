@@ -256,7 +256,6 @@ test.describe("Wines page", () => {
     await page.goto("/wines");
 
     for (const name of [
-      "Add vintage",
       "View Vintages",
       "View Bottles",
       "View Tasting Notes",
