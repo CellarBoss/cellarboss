@@ -11,7 +11,7 @@ describe("mock server embedded counts", () => {
     app = createMockApp(state);
   });
 
-  it("matches wine counts to the notes and bottles across its vintages", async () => {
+  it("matches wine counts to its vintages and their notes and bottles", async () => {
     const wines = await (await app.request("/api/wine")).json();
     for (const wine of wines) {
       const vintageIds = new Set(
@@ -20,6 +20,7 @@ describe("mock server embedded counts", () => {
       const expected = state.tastingNotes.filter((n) =>
         vintageIds.has(n.vintageId),
       ).length;
+      expect(wine.vintagesCount).toBe(vintageIds.size);
       expect(wine.tastingNotesCount).toBe(expected);
       for (const [status, count] of Object.entries(wine.bottles)) {
         expect(count).toBe(

@@ -152,7 +152,7 @@ test.describe("Wines page", () => {
     await expect(fieldCombobox(page, "Region")).toHaveText(/Burgundy/);
   });
 
-  test("shows embedded tasting note and bottle counts", async ({
+  test("shows embedded vintage, tasting note and bottle counts", async ({
     adminPage: page,
   }) => {
     const note = (id: number, vintageId: number) => ({
@@ -208,6 +208,9 @@ test.describe("Wines page", () => {
     await expect(page.getByRole("link", { name: "2 Stored" })).toBeVisible();
     await expect(page.getByRole("link", { name: "1 Ordered" })).toBeVisible();
     await expect(page.getByText("1 Drunk")).not.toBeVisible();
+
+    const vintagesButton = page.getByRole("button", { name: "Add vintage" });
+    await expect(vintagesButton).toHaveText("2");
 
     // Active bottles only: 2 stored + 1 ordered, leaving out the drunk one
     const bottlesButton = page.getByRole("button", { name: "View Bottles" });
@@ -268,5 +271,38 @@ test.describe("Wines page", () => {
       );
       expect(new Set(lefts).size, `${name} buttons at ${lefts}`).toBe(1);
     }
+  });
+
+  test("vintage button count follows a deletion, and it opens the new vintage form", async ({
+    adminPage: page,
+  }) => {
+    await setState({
+      vintages: [2015, 2016].map((year, i) => ({
+        id: i + 1,
+        wineId: 1,
+        year,
+        drinkFrom: null,
+        drinkUntil: null,
+      })),
+      tastingNotes: [],
+      bottles: [],
+    });
+    await page.goto("/wines?search=margaux&expanded=1");
+
+    const vintagesButton = page.getByRole("button", { name: "Add vintage" });
+    await expect(vintagesButton).toHaveText("2");
+
+    await page
+      .getByRole("row", { name: /^2016/ })
+      .getByRole("button", { name: "Delete" })
+      .click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: /delete|continue/i })
+      .click();
+    await expect(vintagesButton).toHaveText("1");
+
+    await vintagesButton.click();
+    await expect(page).toHaveURL("/vintages/new?wineId=1");
   });
 });

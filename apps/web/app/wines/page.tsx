@@ -276,6 +276,7 @@ export default function WinesPage() {
         return (
           <div className="flex gap-1 justify-center mx-5">
             <VintageButton
+              count={row.original.vintagesCount}
               onClick={() =>
                 router.push(`/vintages/new?wineId=${row.original.id}`)
               }

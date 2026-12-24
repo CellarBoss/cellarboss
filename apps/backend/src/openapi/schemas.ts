@@ -73,6 +73,7 @@ export const bottleCountsByStatusSchema = z.object(
 
 // Read models: GET responses embed aggregate counts, create/update do not
 export const wineDetailResponseSchema = wineResponseSchema.extend({
+  vintagesCount: z.number().describe("Number of vintages of this wine"),
   tastingNotesCount: z
     .number()
     .describe("Number of tasting notes across all vintages of this wine"),

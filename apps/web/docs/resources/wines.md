@@ -18,6 +18,8 @@ To add a wine from a shop's website, use **Import from link** on the list view. 
 | Region                  | The wine-growing region                                                               |
 | Actions                 | Shortcut buttons for common actions. Hover over the icon to see what each button does |
 
+The vintage button shows how many vintages of the wine you have recorded. Click it to add another.
+
 The bottle button shows how many active bottles you have across all vintages of the wine: those stored, ordered or in primeur. Click it to see them in the [bottles](/resources/bottles) list.
 
 ### Detail view

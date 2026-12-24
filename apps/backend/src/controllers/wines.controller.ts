@@ -5,9 +5,9 @@ import {
   bottleCountsByWineIds,
   emptyBottleCounts,
   tastingNoteCountsByWineIds,
+  vintageCountsByWineIds,
 } from "@utils/aggregates.js";
 import type {
-  BottleCounts,
   CreateWine,
   UpdateWine,
   Wine,
@@ -15,12 +15,8 @@ import type {
 } from "@cellarboss/types";
 
 export async function list(): Promise<WineDetail[]> {
-  const [rows, bottleCounts, noteCounts] = await Promise.all([
-    db.selectFrom("wine").selectAll().execute(),
-    bottleCountsByWineIds(),
-    tastingNoteCountsByWineIds(),
-  ]);
-  return rows.map((row) => toDetail(row, bottleCounts, noteCounts));
+  const rows = await db.selectFrom("wine").selectAll().execute();
+  return await withCounts(rows, undefined);
 }
 
 export async function getById(id: number): Promise<WineDetail | undefined> {
@@ -30,23 +26,26 @@ export async function getById(id: number): Promise<WineDetail | undefined> {
     .where("id", "=", id)
     .executeTakeFirst();
   if (!row) return undefined;
-  const [bottleCounts, noteCounts] = await Promise.all([
-    bottleCountsByWineIds([id]),
-    tastingNoteCountsByWineIds([id]),
-  ]);
-  return toDetail(row, bottleCounts, noteCounts);
+  const [detail] = await withCounts([row], [id]);
+  return detail;
 }
 
-function toDetail(
-  row: Wine,
-  bottleCounts: Map<number, BottleCounts>,
-  noteCounts: Map<number, number>,
-): WineDetail {
-  return {
+async function withCounts(
+  rows: Wine[],
+  wineIds: number[] | undefined,
+): Promise<WineDetail[]> {
+  if (rows.length === 0) return [];
+  const [vintageCounts, bottleCounts, noteCounts] = await Promise.all([
+    vintageCountsByWineIds(wineIds),
+    bottleCountsByWineIds(wineIds),
+    tastingNoteCountsByWineIds(wineIds),
+  ]);
+  return rows.map((row) => ({
     ...row,
+    vintagesCount: vintageCounts.get(row.id) ?? 0,
     tastingNotesCount: noteCounts.get(row.id) ?? 0,
     bottles: bottleCounts.get(row.id) ?? emptyBottleCounts(),
-  };
+  }));
 }
 
 /** Wine names only clash within the same winemaker. */

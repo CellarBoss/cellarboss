@@ -25,6 +25,7 @@ export function toWineDetail(state: MockState, wine: Wine): WineDetail {
   );
   return {
     ...wine,
+    vintagesCount: vintageIds.size,
     tastingNotesCount: state.tastingNotes.filter((n) =>
       vintageIds.has(n.vintageId),
     ).length,

@@ -88,6 +88,28 @@ export async function tastingNoteCountsByVintageIds(
 }
 
 /**
+ * Number of vintages of each wine.
+ * Pass `undefined` to count across all wines.
+ */
+export async function vintageCountsByWineIds(
+  wineIds?: number[],
+): Promise<Map<number, number>> {
+  const result = new Map<number, number>();
+  if (wineIds?.length === 0) return result;
+
+  let query = db
+    .selectFrom("vintage")
+    .select((eb) => ["wineId", eb.fn.count("id").as("count")])
+    .groupBy("wineId");
+  if (wineIds) query = query.where("wineId", "in", wineIds);
+
+  for (const row of await query.execute()) {
+    result.set(row.wineId, Number(row.count));
+  }
+  return result;
+}
+
+/**
  * Number of tasting notes across all vintages of each wine.
  * Pass `undefined` to count across all wines.
  */
