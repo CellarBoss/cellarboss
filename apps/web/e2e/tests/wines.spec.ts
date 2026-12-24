@@ -208,5 +208,65 @@ test.describe("Wines page", () => {
     await expect(page.getByRole("link", { name: "2 Stored" })).toBeVisible();
     await expect(page.getByRole("link", { name: "1 Ordered" })).toBeVisible();
     await expect(page.getByText("1 Drunk")).not.toBeVisible();
+
+    // Active bottles only: 2 stored + 1 ordered, leaving out the drunk one
+    const bottlesButton = page.getByRole("button", { name: "View Bottles" });
+    await expect(bottlesButton).toHaveText("3");
+    await bottlesButton.click();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname === "/bottles" &&
+        url.searchParams.get("wineId") === "1" &&
+        url.searchParams.get("status") === "ordered,stored,in-primeur",
+    );
+    await expect(
+      page.getByRole("checkbox", { name: "Select row" }),
+    ).toHaveCount(3);
+  });
+
+  test("row buttons line up whatever the counts", async ({
+    adminPage: page,
+  }) => {
+    // Vintage n belongs to wine n, holding 1, 12 and 123 bottles
+    const bottleCounts = [1, 12, 123];
+    await setState({
+      vintages: bottleCounts.map((_, i) => ({
+        id: i + 1,
+        wineId: i + 1,
+        year: 2015,
+        drinkFrom: null,
+        drinkUntil: null,
+      })),
+      tastingNotes: [],
+      bottles: bottleCounts.flatMap((count, i) =>
+        Array.from({ length: count }, (_, n) => ({
+          id: i * 1000 + n,
+          vintageId: i + 1,
+          status: "stored",
+          purchaseDate: "2024-01-01",
+          purchasePrice: 20,
+          storageId: null,
+          size: "standard",
+        })),
+      ),
+    });
+    await page.goto("/wines");
+
+    for (const name of [
+      "Add vintage",
+      "View Bottles",
+      "View Tasting Notes",
+      "Edit",
+      "Delete",
+    ]) {
+      const buttons = page
+        .getByRole("row")
+        .getByRole("button", { name, exact: true });
+      await expect(buttons).toHaveCount(3);
+      const lefts = await buttons.evaluateAll((els) =>
+        els.map((el) => Math.round(el.getBoundingClientRect().left)),
+      );
+      expect(new Set(lefts).size, `${name} buttons at ${lefts}`).toBe(1);
+    }
   });
 });

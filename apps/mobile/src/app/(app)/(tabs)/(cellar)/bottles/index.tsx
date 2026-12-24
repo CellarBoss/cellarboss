@@ -12,14 +12,16 @@ import { formatDrinkingStatus } from "@/lib/functions/format";
 import type { DrinkingStatus } from "@/lib/functions/format";
 import { useCommonStyles } from "@/styles/common";
 import {
-  DEFAULT_BOTTLE_STATUS_FILTER,
   STATUS_FILTER_OPTIONS,
   WINE_TYPE_FILTER_OPTIONS,
 } from "@/lib/constants/bottles";
 import { DRINKING_STATUS_LABELS } from "@/lib/constants/drinking-status";
 import { getStorageAncestry } from "@cellarboss/common/storages";
 import type { Bottle } from "@cellarboss/types";
-import type { WineType } from "@cellarboss/validators/constants";
+import {
+  ACTIVE_BOTTLE_STATUSES,
+  type WineType,
+} from "@cellarboss/validators/constants";
 
 const SORT_OPTIONS = [
   { label: "Purchase Date (Newest)", value: "purchaseDate-desc" },
@@ -154,7 +156,7 @@ export default function CellarScreen() {
       key: "status",
       label: "Status",
       options: STATUS_FILTER_OPTIONS,
-      defaultValues: DEFAULT_BOTTLE_STATUS_FILTER,
+      defaultValues: ACTIVE_BOTTLE_STATUSES,
       predicate: (bottle: Bottle, selectedValues: string[]) =>
         selectedValues.includes(bottle.status),
     },

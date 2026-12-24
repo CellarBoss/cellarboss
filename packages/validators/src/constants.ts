@@ -8,6 +8,17 @@ export const BOTTLE_STATUSES = [
 ] as const;
 export type BottleStatus = (typeof BOTTLE_STATUSES)[number];
 
+const INACTIVE_BOTTLE_STATUSES = new Set<BottleStatus>([
+  "drunk",
+  "sold",
+  "gifted",
+]);
+
+/** Statuses of bottles still owned, whether in the cellar or on their way. */
+export const ACTIVE_BOTTLE_STATUSES = BOTTLE_STATUSES.filter(
+  (status) => !INACTIVE_BOTTLE_STATUSES.has(status),
+);
+
 export const BOTTLE_SIZES = [
   "piccolo",
   "half",

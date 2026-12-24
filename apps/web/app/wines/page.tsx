@@ -31,6 +31,7 @@ import {
 } from "@/lib/constants/wine-colouring";
 import { VintageButton } from "@/components/buttons/VintageButton";
 import { WINE_TYPES } from "@cellarboss/validators/constants";
+import { WineBottlesButton } from "@/components/buttons/BottleButton";
 import { WineTastingNotesButton } from "@/components/buttons/TastingNotesButton";
 import { formatWineType } from "@/lib/functions/format";
 
@@ -279,6 +280,7 @@ export default function WinesPage() {
                 router.push(`/vintages/new?wineId=${row.original.id}`)
               }
             />
+            <WineBottlesButton wine={row.original} />
             <WineTastingNotesButton
               wineId={row.original.id}
               count={row.original.tastingNotesCount}

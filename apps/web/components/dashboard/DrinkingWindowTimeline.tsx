@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { Bottle, Vintage } from "@cellarboss/types";
+import { ACTIVE_BOTTLE_STATUSES } from "@cellarboss/validators/constants";
 import {
   Card,
   CardContent,
@@ -32,12 +33,6 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-const timelineBottleStatuses = new Set<Bottle["status"]>([
-  "stored",
-  "ordered",
-  "in-primeur",
-]);
-
 interface DrinkingWindowTimelineProps {
   bottles: Bottle[];
   vintages: Vintage[];
@@ -50,7 +45,7 @@ export function DrinkingWindowTimeline({
   const chartData = useMemo(() => {
     const vintageMap = new Map(vintages.map((v) => [v.id, v]));
     const timelineBottles = bottles.filter((b) =>
-      timelineBottleStatuses.has(b.status),
+      ACTIVE_BOTTLE_STATUSES.includes(b.status),
     );
     const currentYear = new Date().getFullYear();
 

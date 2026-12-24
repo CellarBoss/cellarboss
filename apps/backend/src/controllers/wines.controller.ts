@@ -1,8 +1,13 @@
 import { db } from "@utils/database.js";
 import { insertReturning, updateReturning } from "@utils/query-helpers.js";
 import { assertUniqueName } from "@utils/duplicates.js";
-import { tastingNoteCountsByWineIds } from "@utils/aggregates.js";
+import {
+  bottleCountsByWineIds,
+  emptyBottleCounts,
+  tastingNoteCountsByWineIds,
+} from "@utils/aggregates.js";
 import type {
+  BottleCounts,
   CreateWine,
   UpdateWine,
   Wine,
@@ -10,11 +15,12 @@ import type {
 } from "@cellarboss/types";
 
 export async function list(): Promise<WineDetail[]> {
-  const [rows, noteCounts] = await Promise.all([
+  const [rows, bottleCounts, noteCounts] = await Promise.all([
     db.selectFrom("wine").selectAll().execute(),
+    bottleCountsByWineIds(),
     tastingNoteCountsByWineIds(),
   ]);
-  return rows.map((row) => toDetail(row, noteCounts));
+  return rows.map((row) => toDetail(row, bottleCounts, noteCounts));
 }
 
 export async function getById(id: number): Promise<WineDetail | undefined> {
@@ -24,11 +30,23 @@ export async function getById(id: number): Promise<WineDetail | undefined> {
     .where("id", "=", id)
     .executeTakeFirst();
   if (!row) return undefined;
-  return toDetail(row, await tastingNoteCountsByWineIds([id]));
+  const [bottleCounts, noteCounts] = await Promise.all([
+    bottleCountsByWineIds([id]),
+    tastingNoteCountsByWineIds([id]),
+  ]);
+  return toDetail(row, bottleCounts, noteCounts);
 }
 
-function toDetail(row: Wine, noteCounts: Map<number, number>): WineDetail {
-  return { ...row, tastingNotesCount: noteCounts.get(row.id) ?? 0 };
+function toDetail(
+  row: Wine,
+  bottleCounts: Map<number, BottleCounts>,
+  noteCounts: Map<number, number>,
+): WineDetail {
+  return {
+    ...row,
+    tastingNotesCount: noteCounts.get(row.id) ?? 0,
+    bottles: bottleCounts.get(row.id) ?? emptyBottleCounts(),
+  };
 }
 
 /** Wine names only clash within the same winemaker. */

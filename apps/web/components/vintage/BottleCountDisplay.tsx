@@ -1,14 +1,11 @@
 import Link from "next/link";
 import type { VintageDetail } from "@cellarboss/types";
-import { BOTTLE_STATUSES } from "@cellarboss/validators/constants";
+import { ACTIVE_BOTTLE_STATUSES } from "@cellarboss/validators/constants";
 import { formatStatus } from "@/lib/functions/format";
 
-const HIDDEN_STATUSES = ["drunk", "gifted", "sold"];
-
 export function BottleCountDisplay({ vintage }: { vintage: VintageDetail }) {
-  const visible = BOTTLE_STATUSES.filter(
-    (status) =>
-      !HIDDEN_STATUSES.includes(status) && vintage.bottles[status] > 0,
+  const visible = ACTIVE_BOTTLE_STATUSES.filter(
+    (status) => vintage.bottles[status] > 0,
   );
 
   if (visible.length === 0)
