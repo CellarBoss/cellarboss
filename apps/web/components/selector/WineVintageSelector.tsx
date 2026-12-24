@@ -25,6 +25,7 @@ import { getWines } from "@/lib/api/wines";
 import { getWinemakers } from "@/lib/api/winemakers";
 import { getVintages } from "@/lib/api/vintages";
 import { parseIdParam } from "@/lib/functions/strings";
+import { LoadingText } from "@/components/page/LoadingText";
 
 type WineVintageSelectorProps = {
   field: AnyFieldApi;
@@ -77,7 +78,7 @@ export function WineVintageSelector({
         : initialWineId;
 
   if (winesLoading || winemakersLoading || vintagesLoading) {
-    return <span className="text-sm text-muted-foreground">Loading...</span>;
+    return <LoadingText />;
   }
 
   if (!wines || !winemakers || !vintages) {

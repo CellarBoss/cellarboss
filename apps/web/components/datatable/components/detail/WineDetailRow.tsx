@@ -25,6 +25,7 @@ import { BottleButton } from "@/components/buttons/BottleButton";
 import { DrinkingWindowDisplay } from "@/components/vintage/DrinkingWindowDisplay";
 import { BottleCountDisplay } from "@/components/vintage/BottleCountDisplay";
 import { VintageTastingNotesButton } from "@/components/buttons/TastingNotesButton";
+import { LoadingText } from "@/components/page/LoadingText";
 
 export default function WineDetailRow({ wine }: { wine: WineDetail }) {
   const queryClient = useQueryClient();
@@ -58,7 +59,9 @@ export default function WineDetailRow({ wine }: { wine: WineDetail }) {
     queryFn: () => getVintagesByWineId(wine.id),
   });
 
-  const result = queryGate([winemakerQuery, grapeQuery, wineGrapeQuery]);
+  const result = queryGate([winemakerQuery, grapeQuery, wineGrapeQuery], {
+    loadingComponent: <LoadingText />,
+  });
   if (!result.ready) return result.gate;
 
   const [winemaker, grapes, wineGrapes] = result.data;
@@ -127,7 +130,7 @@ export default function WineDetailRow({ wine }: { wine: WineDetail }) {
 
         <div className="text-sm">
           {vintageQuery.isLoading ? (
-            <p className="mt-1 text-muted-foreground italic">Loading...</p>
+            <LoadingText className="mt-1" />
           ) : vintageQuery.data && vintageQuery.data.length > 0 ? (
             <table className="mt-1 w-100 text-sm">
               <thead>
