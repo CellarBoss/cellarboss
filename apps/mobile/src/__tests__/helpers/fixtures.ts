@@ -1,5 +1,6 @@
 import type {
-  Wine,
+  BottleCounts,
+  WineDetail,
   Vintage,
   Bottle,
   WineMaker,
@@ -46,13 +47,26 @@ export const winemakers: WineMaker[] = [
   { id: 3, name: "Penfolds" },
 ];
 
-export const wines: Wine[] = [
+const bottleCounts = (overrides: Partial<BottleCounts>): BottleCounts => ({
+  ordered: 0,
+  stored: 0,
+  "in-primeur": 0,
+  drunk: 0,
+  sold: 0,
+  gifted: 0,
+  ...overrides,
+});
+
+export const wines: WineDetail[] = [
   {
     id: 1,
     name: "Romanée-Conti Grand Cru",
     wineMakerId: 1,
     regionId: 1,
     type: "red",
+    vintagesCount: 1,
+    tastingNotesCount: 0,
+    bottles: bottleCounts({ stored: 3, ordered: 2, "in-primeur": 1, drunk: 4 }),
   },
   {
     id: 2,
@@ -60,6 +74,9 @@ export const wines: Wine[] = [
     wineMakerId: 2,
     regionId: 2,
     type: "red",
+    vintagesCount: 1,
+    tastingNotesCount: 0,
+    bottles: bottleCounts({ stored: 1 }),
   },
   {
     id: 3,
@@ -67,6 +84,9 @@ export const wines: Wine[] = [
     wineMakerId: 3,
     regionId: 3,
     type: "red",
+    vintagesCount: 1,
+    tastingNotesCount: 0,
+    bottles: bottleCounts({ stored: 1 }),
   },
   {
     id: 4,
@@ -74,6 +94,9 @@ export const wines: Wine[] = [
     wineMakerId: 1,
     regionId: 1,
     type: "white",
+    vintagesCount: 1,
+    tastingNotesCount: 0,
+    bottles: bottleCounts({ ordered: 1 }),
   },
   {
     id: 5,
@@ -81,6 +104,9 @@ export const wines: Wine[] = [
     wineMakerId: 2,
     regionId: 2,
     type: "rose",
+    vintagesCount: 1,
+    tastingNotesCount: 0,
+    bottles: bottleCounts({ drunk: 1 }),
   },
 ];
 

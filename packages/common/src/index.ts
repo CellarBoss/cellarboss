@@ -26,6 +26,9 @@ export {
 // Preferences
 export { parsePreference } from "./preferences";
 
+// Bottles
+export { countActiveBottles } from "./bottles";
+
 // Storages
 export {
   buildDescendantsMap,
