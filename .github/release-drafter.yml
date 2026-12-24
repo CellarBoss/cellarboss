@@ -30,18 +30,20 @@ group-changes:
 
 categories:
   - title: New Features
-    labels:
-      - feature
+    when:
+      label: feature
   - title: Bug Fixes
-    labels:
-      - bug
+    when:
+      label: bug
   - title: Dependencies
-    labels:
-      - dependencies
+    when:
+      label: dependencies
   - title: Maintenance
-    labels:
-      - refactor
-      - chore
-      - documentation
-exclude-labels:
-  - skip-changelog
+    when:
+      labels:
+        - refactor
+        - chore
+        - documentation
+  - type: pre-exclude
+    when:
+      label: skip-changelog
