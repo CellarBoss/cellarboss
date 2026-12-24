@@ -9,7 +9,7 @@ export function BottleCountDisplay({ vintage }: { vintage: VintageDetail }) {
   );
 
   if (visible.length === 0)
-    return <span className="text-muted-foreground">0</span>;
+    return <span className="text-muted-foreground">None</span>;
 
   return (
     <span>
