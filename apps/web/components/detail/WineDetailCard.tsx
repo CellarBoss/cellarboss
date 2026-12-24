@@ -50,13 +50,22 @@ export function WineDetailCard({ wine, vintage, heading = "Wine" }: Props) {
     queryFn: getWineGrapes,
   });
 
-  const result = queryGate([
-    winemakersQuery,
-    regionsQuery,
-    countriesQuery,
-    grapesQuery,
-    wineGrapesQuery,
-  ]);
+  const result = queryGate(
+    [
+      winemakersQuery,
+      regionsQuery,
+      countriesQuery,
+      grapesQuery,
+      wineGrapesQuery,
+    ],
+    {
+      loadingComponent: (
+        <DetailCard heading={heading} icon={WineIcon}>
+          <p className="text-sm text-muted-foreground">Loading...</p>
+        </DetailCard>
+      ),
+    },
+  );
   if (!result.ready) return result.gate;
 
   const [allWinemakers, allRegions, allCountries, allGrapes, allWineGrapes] =
