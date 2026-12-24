@@ -118,7 +118,7 @@ export default function ViewVintageScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/vintages/${id}/edit`),
           },
         ]}

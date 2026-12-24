@@ -137,7 +137,7 @@ export default function ViewTastingNoteScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/tasting-notes/${id}/edit`),
           },
         ]}
@@ -154,7 +154,7 @@ export default function ViewTastingNoteScreen() {
               onPress={() => router.push(`/vintages/${vintage.id}`)}
             >
               <Icon
-                source="bottle-wine"
+                source="glass-wine"
                 size={20}
                 color={theme.colors.primary}
               />
@@ -179,7 +179,7 @@ export default function ViewTastingNoteScreen() {
           <View style={styles.metaRow}>
             <View style={styles.metaItem}>
               <Icon
-                source="account-outline"
+                source="account-circle-outline"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />

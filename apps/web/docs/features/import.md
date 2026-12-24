@@ -23,7 +23,7 @@ Each winemaker, country, region and grape is matched against what's already in y
 | Icon               | Note                            | Meaning                                                                                                                                     |
 | ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Green tick         | Matched                         | The page's value matches one you already have, and that one will be used.                                                                   |
-| Blue tick          | New                             | Nothing similar exists, so a new one will be created when you save.                                                                         |
+| Blue plus          | New                             | Nothing similar exists, so a new one will be created when you save.                                                                         |
 | Yellow exclamation | Check: close match for "…"      | The page's value is similar to one you already have, and that one is selected. Click **Create "…" instead** if it's really a different one. |
 | Yellow exclamation | Check                           | The page didn't say this clearly, so it's worth a look.                                                                                     |
 | Grey reset arrow   | Changed from what the page said | You picked a different value. Click **Reset to "…"** to go back to what the import found.                                                   |

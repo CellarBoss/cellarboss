@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import Link from "next/link";
-import { AlertTriangle } from "lucide-react";
+import { Hourglass } from "lucide-react";
 import type { Bottle, Vintage, Wine, WineMaker } from "@cellarboss/types";
 import {
   Card,
@@ -83,7 +83,7 @@ export function DrinkingSuggestions({
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
-          <AlertTriangle
+          <Hourglass
             className="h-5 w-5"
             style={{ color: "oklch(0.75 0.15 55)" }}
           />

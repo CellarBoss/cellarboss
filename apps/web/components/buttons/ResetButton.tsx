@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { PencilOff } from "lucide-react";
+import { Undo2 } from "lucide-react";
 
 type ResetButtonProps = {
   isProcessing: boolean;
@@ -15,7 +15,7 @@ export function ResetButton({ isProcessing, form }: ResetButtonProps) {
       onClick={() => form.reset()}
       className="cursor-pointer"
     >
-      <PencilOff />
+      <Undo2 />
       Reset
     </Button>
   );

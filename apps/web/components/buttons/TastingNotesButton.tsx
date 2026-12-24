@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { NotebookPen } from "lucide-react";
+import { NotebookText } from "lucide-react";
 import { IconButton } from "./IconButton";
 
 type TastingNotesButtonProps = {
@@ -47,7 +47,7 @@ export function TastingNotesButton({
 }: TastingNotesButtonProps) {
   return (
     <IconButton
-      icon={NotebookPen}
+      icon={NotebookText}
       tooltip="View Tasting Notes"
       count={count}
       onClick={onClick}

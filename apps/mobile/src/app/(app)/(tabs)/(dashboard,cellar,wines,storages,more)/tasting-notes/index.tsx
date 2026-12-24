@@ -127,7 +127,7 @@ export default function TastingNotesScreen() {
         currentSort={currentSort}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="note-text-outline"
+        emptyIcon="notebook-outline"
         emptyTitle="No tasting notes yet"
         emptyMessage="Add your first tasting note to get started"
         emptyActionLabel="Add Tasting Note"

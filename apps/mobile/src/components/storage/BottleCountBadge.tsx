@@ -27,7 +27,7 @@ export function BottleCountBadge({ count }: { count: number }) {
   return (
     <View style={styles.badge}>
       <Icon
-        source="bottle-wine"
+        source="bottle-wine-outline"
         size={14}
         color={theme.colors.onSurfaceVariant}
       />

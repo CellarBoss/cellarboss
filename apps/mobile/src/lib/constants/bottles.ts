@@ -21,7 +21,7 @@ export const BOTTLE_STATUS_ICONS: Record<BottleStatus, string> = {
   ordered: "truck-delivery",
   "in-primeur": "timer-sand",
   drunk: "glass-wine",
-  sold: "tag",
+  sold: "hand-coin",
   gifted: "gift",
 };
 

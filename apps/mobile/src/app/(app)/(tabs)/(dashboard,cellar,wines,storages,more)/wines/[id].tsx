@@ -32,7 +32,7 @@ export default function ViewWineScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/wines/${id}/edit`),
           },
         ]}

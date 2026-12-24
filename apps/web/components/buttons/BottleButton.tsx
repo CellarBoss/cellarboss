@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { BottleWine } from "lucide-react";
+import { BottleWine, Plus } from "lucide-react";
 import type { WineDetail } from "@cellarboss/types";
 import { ACTIVE_BOTTLE_STATUSES } from "@cellarboss/validators/constants";
 import { IconButton } from "./IconButton";
@@ -8,9 +8,7 @@ type BottleButtonProps = {
   onClick: () => void;
 };
 export function BottleButton({ onClick }: BottleButtonProps) {
-  return (
-    <IconButton icon={BottleWine} tooltip="Add bottle" onClick={onClick} />
-  );
+  return <IconButton icon={Plus} tooltip="Add bottle" onClick={onClick} />;
 }
 
 /** Active bottles across all vintages of a wine, linking to the filtered list. */

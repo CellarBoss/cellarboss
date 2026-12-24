@@ -171,7 +171,7 @@ export function BottleListItem({
         {storageHierarchy && storageHierarchy.length > 0 && (
           <View style={styles.storageRow}>
             <Icon
-              source="map-marker-outline"
+              source="fridge-outline"
               size={13}
               color={theme.colors.onSurfaceVariant}
             />
@@ -284,7 +284,7 @@ export function BottleListItem({
               }}
             />
             <IconButton
-              icon="swap-horizontal"
+              icon="tag-outline"
               iconColor="#fff"
               containerColor="#8B5CF6"
               size={20}
@@ -294,7 +294,7 @@ export function BottleListItem({
               }}
             />
             <IconButton
-              icon="archive-arrow-down"
+              icon="arrow-right"
               iconColor="#fff"
               containerColor="#0891B2"
               size={20}

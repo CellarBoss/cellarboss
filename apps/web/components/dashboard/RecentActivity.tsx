@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import Link from "next/link";
-import { Wine as WineIcon, Star } from "lucide-react";
+import { BottleWine, NotebookText } from "lucide-react";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import type {
   Bottle,
@@ -135,9 +135,9 @@ export function RecentActivity({
                   const isPurchase = event.type === "purchase";
                   const chartVar = isPurchase ? "--chart-1" : "--chart-4";
                   const icon = isPurchase ? (
-                    <WineIcon className="h-4 w-4" />
+                    <BottleWine className="h-4 w-4" />
                   ) : (
-                    <Star className="h-4 w-4" />
+                    <NotebookText className="h-4 w-4" />
                   );
                   const style = {
                     backgroundColor: `color-mix(in oklch, var(${chartVar}) 15%, transparent)`,

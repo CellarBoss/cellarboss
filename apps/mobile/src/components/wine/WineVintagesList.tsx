@@ -131,7 +131,7 @@ export function WineVintagesList({ wineId }: { wineId: number }) {
                 </Text>
                 <View style={styles.bottles}>
                   <Icon
-                    source="bottle-wine"
+                    source="bottle-wine-outline"
                     size={14}
                     color={theme.colors.onSurfaceVariant}
                   />

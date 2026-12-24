@@ -67,7 +67,7 @@ export function LocationDetailsCard({ location }: { location: Location }) {
             <Text variant="titleMedium">{location.name}</Text>
             <View style={styles.detailRow}>
               <Icon
-                source="warehouse"
+                source="fridge-outline"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />
@@ -77,7 +77,7 @@ export function LocationDetailsCard({ location }: { location: Location }) {
             </View>
           </View>
           <Icon
-            source="map-marker-radius-outline"
+            source="map-marker-outline"
             size={40}
             color={theme.colors.primary}
           />

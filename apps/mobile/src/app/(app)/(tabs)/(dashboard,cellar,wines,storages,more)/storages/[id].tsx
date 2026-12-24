@@ -250,7 +250,7 @@ export default function ViewStorageScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/storages/${id}/edit`),
           },
         ]}
@@ -293,7 +293,7 @@ export default function ViewStorageScreen() {
               {location && (
                 <View style={styles.detailItem}>
                   <Icon
-                    source="map-marker"
+                    source="map-marker-outline"
                     size={16}
                     color={theme.colors.onSurfaceVariant}
                   />
@@ -305,7 +305,7 @@ export default function ViewStorageScreen() {
               {childStorages.length > 0 && (
                 <View style={styles.detailItem}>
                   <Icon
-                    source="file-tree"
+                    source="file-tree-outline"
                     size={16}
                     color={theme.colors.onSurfaceVariant}
                   />
@@ -319,7 +319,7 @@ export default function ViewStorageScreen() {
               )}
               <View style={styles.detailItem}>
                 <Icon
-                  source="bottle-wine"
+                  source="bottle-wine-outline"
                   size={16}
                   color={theme.colors.onSurfaceVariant}
                 />
@@ -331,7 +331,11 @@ export default function ViewStorageScreen() {
                 </Text>
               </View>
             </View>
-            <Icon source="warehouse" size={40} color={theme.colors.primary} />
+            <Icon
+              source="fridge-outline"
+              size={40}
+              color={theme.colors.primary}
+            />
           </View>
         </View>
 

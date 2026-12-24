@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Download, Loader2 } from "lucide-react";
+import { Link as LinkIcon, Loader2 } from "lucide-react";
 import type { ImportPreview } from "@cellarboss/types";
 import { PageHeader } from "@/components/page/PageHeader";
 import { BackButton } from "@/components/buttons/BackButton";
@@ -73,7 +73,7 @@ export default function ImportWinePage() {
                 {state.step === "loading" ? (
                   <Loader2 className="animate-spin" />
                 ) : (
-                  <Download />
+                  <LinkIcon />
                 )}
                 Get details
               </Button>

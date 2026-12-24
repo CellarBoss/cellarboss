@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   BottleWine,
-  ClipboardList,
+  NotebookText,
   Settings,
   Grape,
   User,
@@ -11,7 +11,7 @@ import {
   MapPin,
   Earth,
   Flag,
-  Barrel,
+  Wine,
   UserCircle,
   LogOut,
   Users,
@@ -55,8 +55,8 @@ import {
 
 const wineItems = [
   { title: "Bottles", url: "/bottles", icon: BottleWine },
-  { title: "Wines", url: "/wines", icon: Barrel },
-  { title: "Tasting Notes", url: "/tasting-notes", icon: ClipboardList },
+  { title: "Wines", url: "/wines", icon: Wine },
+  { title: "Tasting Notes", url: "/tasting-notes", icon: NotebookText },
   { title: "Grapes", url: "/grapes", icon: Grape },
   { title: "Winemakers", url: "/winemakers", icon: User },
 ];
