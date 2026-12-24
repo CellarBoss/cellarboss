@@ -15,9 +15,6 @@ import {
 import { getBottleById, deleteBottle, updateBottle } from "@/lib/api/bottles";
 import { getVintages } from "@/lib/api/vintages";
 import { getWines } from "@/lib/api/wines";
-import { getWinemakers } from "@/lib/api/winemakers";
-import { getRegions } from "@/lib/api/regions";
-import { getCountries } from "@/lib/api/countries";
 import { getStorages } from "@/lib/api/storages";
 import { getStorageAncestry } from "@cellarboss/common/storages";
 import { getLocations } from "@/lib/api/locations";
@@ -69,21 +66,6 @@ export default function ViewBottlePage() {
     queryFn: getWines,
   });
 
-  const winemakersQuery = useApiQuery({
-    queryKey: ["winemakers"],
-    queryFn: getWinemakers,
-  });
-
-  const regionsQuery = useApiQuery({
-    queryKey: ["regions"],
-    queryFn: getRegions,
-  });
-
-  const countriesQuery = useApiQuery({
-    queryKey: ["countries"],
-    queryFn: getCountries,
-  });
-
   const storagesQuery = useApiQuery({
     queryKey: ["storages"],
     queryFn: getStorages,
@@ -98,37 +80,17 @@ export default function ViewBottlePage() {
     bottleQuery,
     vintagesQuery,
     winesQuery,
-    winemakersQuery,
-    regionsQuery,
-    countriesQuery,
     storagesQuery,
     locationsQuery,
   ]);
   if (!result.ready) return result.gate;
 
-  const [
-    bottle,
-    allVintages,
-    allWines,
-    allWinemakers,
-    allRegions,
-    allCountries,
-    allStorages,
-    allLocations,
-  ] = result.data;
+  const [bottle, allVintages, allWines, allStorages, allLocations] =
+    result.data;
 
   const vintage = allVintages.find((v) => v.id === bottle.vintageId);
   const wine = vintage
     ? allWines.find((w) => w.id === vintage.wineId)
-    : undefined;
-  const winemaker = wine
-    ? allWinemakers.find((wm) => wm.id === wine.wineMakerId)
-    : undefined;
-  const region = wine?.regionId
-    ? allRegions.find((r) => r.id === wine.regionId)
-    : undefined;
-  const country = region
-    ? allCountries.find((c) => c.id === region.countryId)
     : undefined;
 
   const storageMap = new Map(allStorages.map((s) => [s.id, s]));
@@ -188,13 +150,7 @@ export default function ViewBottlePage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-6">
-          <WineDetailCard
-            wine={wine}
-            vintage={vintage}
-            winemaker={winemaker}
-            region={region}
-            country={country}
-          />
+          <WineDetailCard wine={wine} vintage={vintage} />
 
           <DetailCard heading="Bottle" icon={BottleWine}>
             <DetailRow icon={Tag}>
