@@ -29,7 +29,7 @@ import {
   WINE_TYPE_COLORS,
   WINE_TYPE_LABELS,
 } from "@/lib/constants/wine-colouring";
-import { WineVintagesButton } from "@/components/buttons/VintageButton";
+import { VintageButton } from "@/components/buttons/VintageButton";
 import { WINE_TYPES } from "@cellarboss/validators/constants";
 import { WineBottlesButton } from "@/components/buttons/BottleButton";
 import { WineTastingNotesButton } from "@/components/buttons/TastingNotesButton";
@@ -275,9 +275,11 @@ export default function WinesPage() {
       cell: ({ row }) => {
         return (
           <div className="flex gap-1 justify-center mx-5">
-            <WineVintagesButton
-              wineId={row.original.id}
+            <VintageButton
               count={row.original.vintagesCount}
+              onClick={() =>
+                router.push(`/vintages/new?wineId=${row.original.id}`)
+              }
             />
             <WineBottlesButton wine={row.original} />
             <WineTastingNotesButton

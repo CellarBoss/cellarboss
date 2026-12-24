@@ -209,7 +209,7 @@ test.describe("Wines page", () => {
     await expect(page.getByRole("link", { name: "1 Ordered" })).toBeVisible();
     await expect(page.getByText("1 Drunk")).not.toBeVisible();
 
-    const vintagesButton = page.getByRole("button", { name: "View Vintages" });
+    const vintagesButton = page.getByRole("button", { name: "Add vintage" });
     await expect(vintagesButton).toHaveText("2");
 
     // Active bottles only: 2 stored + 1 ordered, leaving out the drunk one
@@ -256,7 +256,7 @@ test.describe("Wines page", () => {
     await page.goto("/wines");
 
     for (const name of [
-      "View Vintages",
+      "Add vintage",
       "View Bottles",
       "View Tasting Notes",
       "Edit",
@@ -273,7 +273,7 @@ test.describe("Wines page", () => {
     }
   });
 
-  test("vintages button opens the wine, and its count follows a deletion", async ({
+  test("vintage button count follows a deletion, and it opens the new vintage form", async ({
     adminPage: page,
   }) => {
     await setState({
@@ -289,7 +289,7 @@ test.describe("Wines page", () => {
     });
     await page.goto("/wines?search=margaux&expanded=1");
 
-    const vintagesButton = page.getByRole("button", { name: "View Vintages" });
+    const vintagesButton = page.getByRole("button", { name: "Add vintage" });
     await expect(vintagesButton).toHaveText("2");
 
     await page
@@ -303,7 +303,6 @@ test.describe("Wines page", () => {
     await expect(vintagesButton).toHaveText("1");
 
     await vintagesButton.click();
-    await expect(page).toHaveURL("/wines/1");
-    await expect(page.getByText("Vintages(1)")).toBeVisible();
+    await expect(page).toHaveURL("/vintages/new?wineId=1");
   });
 });

@@ -1,23 +1,17 @@
-import { useRouter } from "next/navigation";
 import { Calendar } from "lucide-react";
 import { IconButton } from "./IconButton";
 
-/** Number of vintages of a wine, linking to the wine page that lists them. */
-export function WineVintagesButton({
-  wineId,
-  count,
-}: {
-  wineId: number;
+type VintageButtonProps = {
   count: number;
-}) {
-  const router = useRouter();
-
+  onClick: () => void;
+};
+export function VintageButton({ count, onClick }: VintageButtonProps) {
   return (
     <IconButton
       icon={Calendar}
-      tooltip="View Vintages"
+      tooltip="Add vintage"
       count={count}
-      onClick={() => router.push(`/wines/${wineId}`)}
+      onClick={onClick}
     />
   );
 }
