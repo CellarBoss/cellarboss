@@ -91,7 +91,7 @@ Expo Router uses file-system routing. Route groups:
 | Dashboard | `(tabs)/index`    | `view-dashboard-outline` |
 | Cellar    | `(tabs)/bottles`  | `bottle-wine-outline`    |
 | Wines     | `(tabs)/wines`    | `glass-wine`             |
-| Storages  | `(tabs)/storages` | `warehouse`              |
+| Storages  | `(tabs)/storages` | `fridge-outline`         |
 | More      | `(tabs)/more`     | `dots-horizontal`        |
 
 ### Hidden routes (accessible via the More screen)

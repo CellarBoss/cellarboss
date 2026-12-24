@@ -65,7 +65,7 @@ export function WinemakerDetailsCard({ winemaker }: { winemaker: WineMaker }) {
             <Text variant="titleMedium">{winemaker.name}</Text>
             <View style={styles.detailRow}>
               <Icon
-                source="bottle-wine"
+                source="glass-wine"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />
@@ -74,7 +74,11 @@ export function WinemakerDetailsCard({ winemaker }: { winemaker: WineMaker }) {
               </Text>
             </View>
           </View>
-          <Icon source="account" size={40} color={theme.colors.primary} />
+          <Icon
+            source="account-outline"
+            size={40}
+            color={theme.colors.primary}
+          />
         </View>
       </View>
     </>

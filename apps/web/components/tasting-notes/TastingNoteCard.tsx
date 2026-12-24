@@ -4,7 +4,7 @@ import { EditButton } from "@/components/buttons/EditButton";
 import { DeleteButton } from "@/components/buttons/DeleteButton";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Barrel, Calendar, User } from "lucide-react";
+import { Wine as WineIcon, CalendarRange, User } from "lucide-react";
 import { formatDateTime } from "@/lib/functions/format";
 import { scoreColor } from "@cellarboss/common";
 
@@ -56,7 +56,7 @@ export function TastingNoteCard({
       {vintageContext && (
         <Badge variant="outline" asChild>
           <Link href={`/vintages/${vintageContext.vintageId}`}>
-            <Calendar className="w-3 h-3" />
+            <CalendarRange className="w-3 h-3" />
             {vintageContext.label}
           </Link>
         </Badge>
@@ -83,7 +83,7 @@ export function TastingNoteCard({
       <div className="flex gap-6 mt-2">
         <div className="flex flex-col gap-1.5 text-sm text-muted-foreground shrink-0 min-w-40 border-r pr-6">
           <span className="inline-flex items-center gap-1.5">
-            <Barrel className="h-3.5 w-3.5 shrink-0" />
+            <WineIcon className="h-3.5 w-3.5 shrink-0" />
             <Link
               href={`/wines/${wineContext.wineId}`}
               className="hover:underline text-primary"
@@ -92,7 +92,7 @@ export function TastingNoteCard({
             </Link>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5 shrink-0" />
+            <CalendarRange className="h-3.5 w-3.5 shrink-0" />
             <Link
               href={`/vintages/${wineContext.vintageId}`}
               className="hover:underline text-primary"

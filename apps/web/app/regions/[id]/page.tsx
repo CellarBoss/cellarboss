@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Earth, Flag, Barrel } from "lucide-react";
+import { Earth, Flag, Wine as WineIcon } from "lucide-react";
 import { getRegionById, deleteRegion } from "@/lib/api/regions";
 import { getCountries } from "@/lib/api/countries";
 import { getWines } from "@/lib/api/wines";
@@ -96,7 +96,7 @@ export default function ViewRegionPage() {
             </Link>
           </DetailRow>
         )}
-        <DetailRow icon={Barrel}>
+        <DetailRow icon={WineIcon}>
           {wines.length} {wines.length === 1 ? "wine" : "wines"}
         </DetailRow>
       </DetailCard>

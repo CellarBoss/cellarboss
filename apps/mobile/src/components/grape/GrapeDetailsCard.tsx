@@ -65,7 +65,7 @@ export function GrapeDetailsCard({ grape }: { grape: Grape }) {
             <Text variant="titleMedium">{grape.name}</Text>
             <View style={styles.detailRow}>
               <Icon
-                source="bottle-wine"
+                source="glass-wine"
                 size={16}
                 color={theme.colors.onSurfaceVariant}
               />

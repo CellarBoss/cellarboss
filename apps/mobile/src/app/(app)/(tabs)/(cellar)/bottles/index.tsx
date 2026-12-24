@@ -230,7 +230,7 @@ export default function CellarScreen() {
         filterConfigs={filterConfigs}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="bottle-wine"
+        emptyIcon="bottle-wine-outline"
         emptyTitle="No bottles yet"
         emptyMessage="Add your first bottle to get started"
         emptyActionLabel="Add Bottle"

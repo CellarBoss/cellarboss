@@ -62,7 +62,7 @@ export default function MoreScreen() {
           <List.Item
             testID="menu-tasting-notes"
             title="Tasting Notes"
-            left={(props) => <List.Icon {...props} icon="note-text-outline" />}
+            left={(props) => <List.Icon {...props} icon="notebook-outline" />}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/tasting-notes")}
           />
@@ -75,16 +75,14 @@ export default function MoreScreen() {
           <List.Item
             testID="menu-winemakers"
             title="Winemakers"
-            left={(props) => (
-              <List.Icon {...props} icon="account-group-outline" />
-            )}
+            left={(props) => <List.Icon {...props} icon="account-outline" />}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/winemakers")}
           />
           <List.Item
             testID="menu-regions"
             title="Regions"
-            left={(props) => <List.Icon {...props} icon="map-marker-outline" />}
+            left={(props) => <List.Icon {...props} icon="flag-outline" />}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/regions")}
           />
@@ -113,16 +111,14 @@ export default function MoreScreen() {
           <List.Item
             testID="menu-storages"
             title="Storages"
-            left={(props) => <List.Icon {...props} icon="warehouse" />}
+            left={(props) => <List.Icon {...props} icon="fridge-outline" />}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/storages")}
           />
           <List.Item
             testID="menu-locations"
             title="Locations"
-            left={(props) => (
-              <List.Icon {...props} icon="map-marker-radius-outline" />
-            )}
+            left={(props) => <List.Icon {...props} icon="map-marker-outline" />}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/locations")}
           />
@@ -136,7 +132,9 @@ export default function MoreScreen() {
             testID="menu-profile"
             title="Profile"
             description={user?.email}
-            left={(props) => <List.Icon {...props} icon="account-outline" />}
+            left={(props) => (
+              <List.Icon {...props} icon="account-circle-outline" />
+            )}
             right={(props) => <List.Icon {...props} icon="chevron-right" />}
             onPress={() => router.push("/profile")}
           />
@@ -206,7 +204,9 @@ export default function MoreScreen() {
                   versionQuery.data?.version &&
                   normalizeVersion(versionQuery.data.version)
                 }
-                left={(props) => <List.Icon {...props} icon="tag-outline" />}
+                left={(props) => (
+                  <List.Icon {...props} icon="information-outline" />
+                )}
               />
             </List.Section>
           </>
@@ -223,7 +223,9 @@ export default function MoreScreen() {
                 ? normalizeVersion(Application.nativeApplicationVersion)
                 : "Unknown"
             }
-            left={(props) => <List.Icon {...props} icon="wrench-outline" />}
+            left={(props) => (
+              <List.Icon {...props} icon="information-outline" />
+            )}
           />
         </List.Section>
       </ScrollView>

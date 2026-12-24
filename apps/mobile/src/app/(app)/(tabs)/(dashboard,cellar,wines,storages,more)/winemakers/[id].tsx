@@ -31,7 +31,7 @@ export default function ViewWinemakerScreen() {
         showBack
         actions={[
           {
-            icon: "pencil",
+            icon: "pencil-outline",
             onPress: () => router.push(`/winemakers/${id}/edit`),
           },
         ]}

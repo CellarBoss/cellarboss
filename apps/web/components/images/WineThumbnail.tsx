@@ -5,7 +5,7 @@ import type { Vintage, Image } from "@cellarboss/types";
 import { useQueries } from "@tanstack/react-query";
 import { ApiQueryError } from "@cellarboss/common";
 import { getImagesByVintageId } from "@/lib/api/images";
-import { Wine as WineIcon } from "lucide-react";
+import { BottleWine } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import NextImage from "next/image";
 
@@ -65,7 +65,7 @@ export function WineThumbnail({ vintages, className }: Props) {
             className="object-cover"
           />
         ) : (
-          <WineIcon className="w-10 h-10" />
+          <BottleWine className="w-10 h-10" />
         )}
       </div>
 

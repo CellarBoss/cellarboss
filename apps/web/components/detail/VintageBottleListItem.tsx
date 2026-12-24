@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calendar, ChevronRight, MapPin, Warehouse } from "lucide-react";
+import { Calendar, ChevronRight, MapPin, Refrigerator } from "lucide-react";
 import type { Bottle } from "@cellarboss/types";
 import type { BottleSize, WineType } from "@cellarboss/validators/constants";
 import { Badge } from "@/components/ui/badge";
@@ -56,7 +56,7 @@ export function VintageBottleListItem({
         )}
         {storagePath && (
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Warehouse className="h-3 w-3 shrink-0" />
+            <Refrigerator className="h-3 w-3 shrink-0" />
             <span className="truncate">{storagePath}</span>
           </span>
         )}

@@ -1,4 +1,4 @@
-import { Calendar } from "lucide-react";
+import { CalendarRange } from "lucide-react";
 import { IconButton } from "./IconButton";
 
 type VintageButtonProps = {
@@ -8,7 +8,7 @@ type VintageButtonProps = {
 export function VintageButton({ count, onClick }: VintageButtonProps) {
   return (
     <IconButton
-      icon={Calendar}
+      icon={CalendarRange}
       tooltip="Add vintage"
       count={count}
       onClick={onClick}

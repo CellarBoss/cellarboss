@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { User, Mail, Shield, Calendar } from "lucide-react";
+import { UserCircle, Mail, Shield, Calendar } from "lucide-react";
 import { getUserById, deleteUser } from "@/lib/api/users";
 import { PageHeader } from "@/components/page/PageHeader";
 import { DetailCard } from "@/components/detail/DetailCard";
@@ -51,7 +51,7 @@ export default function ViewUserPage() {
         }
       />
 
-      <DetailCard heading="User Details" icon={User}>
+      <DetailCard heading="User Details" icon={UserCircle}>
         <h3 className="text-lg font-semibold">{user.name}</h3>
         <DetailRow icon={Mail}>{user.email}</DetailRow>
         <DetailRow icon={Shield}>

@@ -110,7 +110,7 @@ export default function LocationsScreen() {
         currentSort={currentSort}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="map-marker-radius-outline"
+        emptyIcon="map-marker-outline"
         emptyTitle="No locations yet"
         emptyMessage="Add your first location to get started"
         emptyActionLabel="Add Location"
@@ -142,7 +142,7 @@ export default function LocationsScreen() {
                   {location.name}
                 </Text>
                 {storageCount > 0 && (
-                  <CountBadge icon="warehouse" count={storageCount} />
+                  <CountBadge icon="fridge-outline" count={storageCount} />
                 )}
               </View>
             </Pressable>

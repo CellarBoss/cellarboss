@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Link as LinkIcon } from "lucide-react";
 
 type ImportButtonProps = {
   onClick: () => Promise<void>;
@@ -12,7 +12,7 @@ export function ImportButton({ onClick }: ImportButtonProps) {
       onClick={onClick}
       className="cursor-pointer"
     >
-      <Download /> Import from link
+      <LinkIcon /> Import from link
     </Button>
   );
 }

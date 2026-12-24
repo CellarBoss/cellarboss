@@ -8,7 +8,7 @@ import {
   Dimensions,
 } from "react-native";
 import { Image } from "expo-image";
-import { Text, ActivityIndicator } from "react-native-paper";
+import { Text, ActivityIndicator, Icon } from "react-native-paper";
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { useImageSource } from "@/hooks/use-image-source";
@@ -16,7 +16,6 @@ import { api } from "@/lib/api/client";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import type { Image as ImageType } from "@cellarboss/types";
 import { useState } from "react";
-import { X, Trash2, Star } from "lucide-react-native";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const THUMB_SIZE = (SCREEN_WIDTH - 48) / 3; // 3 columns with padding
@@ -166,7 +165,7 @@ export function ImageGallery({ vintageId }: Props) {
             />
             {item.isFavourite && (
               <View style={styles.favouriteBadge}>
-                <Star size={10} color="gold" fill="gold" />
+                <Icon source="star" size={10} color="gold" />
               </View>
             )}
           </Pressable>
@@ -195,23 +194,23 @@ export function ImageGallery({ vintageId }: Props) {
                   ]}
                   onPress={() => handleToggleFavourite(lightboxImage)}
                 >
-                  <Star
+                  <Icon
+                    source={lightboxImage.isFavourite ? "star" : "star-outline"}
                     size={18}
                     color={lightboxImage.isFavourite ? "gold" : "#fff"}
-                    fill={lightboxImage.isFavourite ? "gold" : "none"}
                   />
                 </Pressable>
                 <Pressable
                   style={[styles.actionBtn, styles.deleteBtn]}
                   onPress={() => handleDelete(lightboxImage)}
                 >
-                  <Trash2 size={18} color="#fff" />
+                  <Icon source="delete" size={18} color="#fff" />
                 </Pressable>
                 <Pressable
                   style={styles.actionBtn}
                   onPress={() => setLightboxImage(null)}
                 >
-                  <X size={18} color="#fff" />
+                  <Icon source="close" size={18} color="#fff" />
                 </Pressable>
               </View>
             </>

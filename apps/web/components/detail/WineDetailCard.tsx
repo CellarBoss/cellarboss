@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Barrel, User, Earth, Clock } from "lucide-react";
+import { Wine as WineIcon, User, Earth } from "lucide-react";
 import type {
   Wine,
   Vintage,
@@ -34,7 +34,7 @@ export function WineDetailCard({
         : "NV";
 
   return (
-    <DetailCard heading="Wine" icon={Barrel}>
+    <DetailCard heading="Wine" icon={WineIcon}>
       <h3 className="text-lg font-semibold">
         {wine ? (
           <Link href={`/wines/${wine.id}`} className="hover:underline">
@@ -68,12 +68,12 @@ export function WineDetailCard({
         </DetailRow>
       )}
       {vintage && (
-        <DetailRow icon={Clock}>
+        <div className="text-sm text-muted-foreground">
           <DrinkingWindowDisplay
             drinkFrom={vintage.drinkFrom}
             drinkUntil={vintage.drinkUntil}
           />
-        </DetailRow>
+        </div>
       )}
     </DetailCard>
   );

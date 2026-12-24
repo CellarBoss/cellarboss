@@ -124,7 +124,7 @@ export function StorageDetailsCard({ storageId }: { storageId: number }) {
             {location && (
               <View style={styles.detailRow}>
                 <Icon
-                  source="map-marker"
+                  source="map-marker-outline"
                   size={16}
                   color={theme.colors.onSurfaceVariant}
                 />
@@ -134,7 +134,11 @@ export function StorageDetailsCard({ storageId }: { storageId: number }) {
               </View>
             )}
           </View>
-          <Icon source="warehouse" size={40} color={theme.colors.primary} />
+          <Icon
+            source="fridge-outline"
+            size={40}
+            color={theme.colors.primary}
+          />
         </View>
       </View>
     </>
