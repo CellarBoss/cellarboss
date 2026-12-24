@@ -152,7 +152,7 @@ test.describe("Wines page", () => {
     await expect(fieldCombobox(page, "Region")).toHaveText(/Burgundy/);
   });
 
-  test("shows embedded tasting note and bottle counts", async ({
+  test("shows embedded vintage, tasting note and bottle counts", async ({
     adminPage: page,
   }) => {
     const note = (id: number, vintageId: number) => ({
@@ -209,6 +209,9 @@ test.describe("Wines page", () => {
     await expect(page.getByRole("link", { name: "1 Ordered" })).toBeVisible();
     await expect(page.getByText("1 Drunk")).not.toBeVisible();
 
+    const vintagesButton = page.getByRole("button", { name: "View Vintages" });
+    await expect(vintagesButton).toHaveText("2");
+
     // Active bottles only: 2 stored + 1 ordered, leaving out the drunk one
     const bottlesButton = page.getByRole("button", { name: "View Bottles" });
     await expect(bottlesButton).toHaveText("3");
@@ -254,6 +257,7 @@ test.describe("Wines page", () => {
 
     for (const name of [
       "Add vintage",
+      "View Vintages",
       "View Bottles",
       "View Tasting Notes",
       "Edit",
@@ -268,5 +272,39 @@ test.describe("Wines page", () => {
       );
       expect(new Set(lefts).size, `${name} buttons at ${lefts}`).toBe(1);
     }
+  });
+
+  test("vintages button opens the wine, and its count follows a deletion", async ({
+    adminPage: page,
+  }) => {
+    await setState({
+      vintages: [2015, 2016].map((year, i) => ({
+        id: i + 1,
+        wineId: 1,
+        year,
+        drinkFrom: null,
+        drinkUntil: null,
+      })),
+      tastingNotes: [],
+      bottles: [],
+    });
+    await page.goto("/wines?search=margaux&expanded=1");
+
+    const vintagesButton = page.getByRole("button", { name: "View Vintages" });
+    await expect(vintagesButton).toHaveText("2");
+
+    await page
+      .getByRole("row", { name: /^2016/ })
+      .getByRole("button", { name: "Delete" })
+      .click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: /delete|continue/i })
+      .click();
+    await expect(vintagesButton).toHaveText("1");
+
+    await vintagesButton.click();
+    await expect(page).toHaveURL("/wines/1");
+    await expect(page.getByText("Vintages(1)")).toBeVisible();
   });
 });

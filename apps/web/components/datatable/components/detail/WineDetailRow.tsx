@@ -188,6 +188,9 @@ export default function WineDetailRow({ wine }: { wine: WineDetail }) {
                               queryClient.invalidateQueries({
                                 queryKey: ["vintages", wine.id],
                               });
+                              queryClient.invalidateQueries({
+                                queryKey: ["wines"],
+                              });
                               return true;
                             }}
                           />
