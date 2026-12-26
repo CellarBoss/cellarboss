@@ -3,10 +3,11 @@ import { Text, Icon } from "react-native-paper";
 import { useCommonStyles } from "@/styles/common";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { WINE_TYPE_COLORS } from "@/lib/constants/wines";
-import type { Wine } from "@cellarboss/types";
+import { countActiveBottles } from "@cellarboss/common";
+import type { WineDetail } from "@cellarboss/types";
 
 type WineListItemProps = {
-  wine: Wine;
+  wine: WineDetail;
   winemakerName: string;
   regionDisplay: string;
   onPress: () => void;
@@ -20,6 +21,8 @@ export function WineListItem({
 }: WineListItemProps) {
   const commonStyles = useCommonStyles();
   const theme = useAppTheme();
+  // Servers up to v0.10.4 don't send bottle counts with wines
+  const bottleCount = wine.bottles ? countActiveBottles(wine.bottles) : 0;
 
   const styles = StyleSheet.create({
     row: {
@@ -40,6 +43,14 @@ export function WineListItem({
     },
     detailText: {
       flex: 1,
+      color: theme.colors.onSurfaceVariant,
+    },
+    bottles: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+    },
+    bottleCount: {
       color: theme.colors.onSurfaceVariant,
     },
   });
@@ -83,11 +94,23 @@ export function WineListItem({
             </View>
           )}
         </View>
-        <Icon
-          source="bottle-wine"
-          size={40}
-          color={WINE_TYPE_COLORS[wine.type]}
-        />
+        <View style={styles.bottles}>
+          {bottleCount > 0 && (
+            <Text
+              testID={`wine-bottle-count-${wine.id}`}
+              variant="titleMedium"
+              style={styles.bottleCount}
+              accessibilityLabel={`${bottleCount} active ${bottleCount === 1 ? "bottle" : "bottles"}`}
+            >
+              {bottleCount}
+            </Text>
+          )}
+          <Icon
+            source="bottle-wine"
+            size={40}
+            color={WINE_TYPE_COLORS[wine.type]}
+          />
+        </View>
       </View>
     </Pressable>
   );

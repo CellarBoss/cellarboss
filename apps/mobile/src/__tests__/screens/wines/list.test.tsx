@@ -52,6 +52,33 @@ describe("WinesScreen", () => {
     });
   });
 
+  it("shows the number of active bottles for each wine", async () => {
+    renderWithProviders(<WinesScreen />);
+
+    // Stored, ordered and in-primeur bottles count; drunk ones don't
+    expect(await screen.findByTestId("wine-bottle-count-1")).toHaveTextContent(
+      "6",
+    );
+    expect(screen.getByLabelText("6 active bottles")).toBeTruthy();
+  });
+
+  it("omits the count for wines with no active bottles", async () => {
+    renderWithProviders(<WinesScreen />);
+
+    expect(await screen.findByTestId("wine-item-5")).toBeTruthy();
+    expect(screen.queryByTestId("wine-bottle-count-5")).toBeNull();
+  });
+
+  it("lists wines without counts when the server doesn't send them", async () => {
+    const { bottles: _bottles, ...oldServerWine } = wines[0];
+    mockApi.wines.getAll.mockResolvedValue(mockOk([oldServerWine]));
+
+    renderWithProviders(<WinesScreen />);
+
+    expect(await screen.findByText("Romanée-Conti Grand Cru")).toBeTruthy();
+    expect(screen.queryByTestId("wine-bottle-count-1")).toBeNull();
+  });
+
   it("shows empty state when no wines", async () => {
     mockApi.wines.getAll.mockResolvedValue(mockOk([]));
 
