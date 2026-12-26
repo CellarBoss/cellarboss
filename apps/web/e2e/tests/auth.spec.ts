@@ -1,4 +1,9 @@
-import { test, expect } from "../fixtures/auth";
+import {
+  test,
+  expect,
+  SESSION_COOKIE_NAME,
+  setMockSession,
+} from "../fixtures/auth";
 
 test.describe("Authentication", () => {
   test("redirects unauthenticated user to login page", async ({ page }) => {
@@ -30,6 +35,34 @@ test.describe("Authentication", () => {
     await page.goto("/wines");
     await expect(page).not.toHaveURL(/\/login/);
   });
+
+  for (const keepSignedIn of [true, false]) {
+    test(`sign-in ${keepSignedIn ? "persists" : "ends with the browser session"} when "Keep me signed in" is ${keepSignedIn ? "ticked" : "left unticked"}`, async ({
+      page,
+      context,
+    }) => {
+      await setMockSession("admin");
+      await page.goto("/login?callbackUrl=%2Fwines");
+      await page.getByLabel("Email").fill("admin@cellarboss.test");
+      await page.getByLabel("Password").fill("password");
+      const checkbox = page.getByLabel("Keep me signed in");
+      await expect(checkbox).not.toBeChecked();
+      if (keepSignedIn) await checkbox.click();
+      await page.getByRole("button", { name: "Sign in" }).click();
+      await expect(page).toHaveURL(/\/wines$/);
+
+      const cookie = (await context.cookies()).find(
+        ({ name }) => name === SESSION_COOKIE_NAME,
+      );
+      const daysLeft = (cookie!.expires - Date.now() / 1000) / 86400;
+      if (keepSignedIn) {
+        expect(daysLeft).toBeCloseTo(30, 1);
+      } else {
+        // Playwright reports -1 for a cookie that ends with the browser session
+        expect(cookie!.expires).toBe(-1);
+      }
+    });
+  }
 
   test("logout button clears session and redirects to login", async ({
     adminPage: page,

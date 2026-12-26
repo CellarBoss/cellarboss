@@ -4,7 +4,13 @@ import type { Context, Next } from "hono";
 
 export async function requireAuth(c: Context, next: Next) {
   try {
-    const session = await auth.api.getSession({ headers: c.req.raw.headers });
+    // Only GET /api/auth/get-session may renew a session, because its response
+    // carries the renewed cookie. Renewing here would extend the session in the
+    // database while the client's cookie kept its old expiry.
+    const session = await auth.api.getSession({
+      headers: c.req.raw.headers,
+      query: { disableRefresh: true },
+    });
 
     if (!session) {
       return c.json({ error: "Unauthorized" }, 401);
