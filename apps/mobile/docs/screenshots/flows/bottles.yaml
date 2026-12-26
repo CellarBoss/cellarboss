@@ -31,6 +31,6 @@ appId: org.cellarboss.mobile
 - tapOn: "Château Margaux 2015"
 - waitForAnimationToEnd
 - tapOn:
-    id: "header-action-pencil"
+    id: "header-action-pencil-outline"
 - waitForAnimationToEnd
 - takeScreenshot: bottles-edit
