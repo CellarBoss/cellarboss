@@ -231,8 +231,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/validators
       '@hono/mcp':
-        specifier: 0.4.0
-        version: 0.4.0(@modelcontextprotocol/sdk@1.32.3(supports-color@8.1.1)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.3))(hono@5.0.3)(zod@4.6.7)
+        specifier: 0.4.1
+        version: 0.4.1(@modelcontextprotocol/sdk@1.32.3(supports-color@8.1.1)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.3))(hono@5.0.3)(zod@4.6.7)
       '@hono/node-server':
         specifier: 2.1.13
         version: 2.1.13(hono@5.0.3)
@@ -2186,8 +2186,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@hono/mcp@0.4.0':
-    resolution: {integrity: sha512-wRpk4sCU04xpW1HM7Ln6bHfp8pQypfn0pwt2uxB9f2YykqHRJo+gnJfO1kc2XVfBkwiF/s2ReI3TKIGd9xwfqw==}
+  '@hono/mcp@0.4.1':
+    resolution: {integrity: sha512-CabN+Kl0J/mOd2B0zX8Vp091u4J9Ouo9YYNRAvY1X8iS7YouKUdWbJXX0Tjoq76i+RkTyXW6sgigG/pnj/4I5A==}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.32.2
       hono: '*'
@@ -10672,7 +10672,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@hono/mcp@0.4.0(@modelcontextprotocol/sdk@1.32.3(supports-color@8.1.1)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.3))(hono@5.0.3)(zod@4.6.7)':
+  '@hono/mcp@0.4.1(@modelcontextprotocol/sdk@1.32.3(supports-color@8.1.1)(zod@4.6.7))(hono-rate-limiter@0.5.5(hono@5.0.3))(hono@5.0.3)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.3(supports-color@8.1.1)(zod@4.6.7)
       hono: 5.0.3
