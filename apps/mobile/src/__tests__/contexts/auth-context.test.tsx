@@ -7,11 +7,13 @@ import { AuthProvider, useAuth } from "@/contexts/auth-context";
 const mockSignIn = jest.fn();
 const mockGetSession = jest.fn();
 const mockSignOut = jest.fn();
+const mockCancelSessionCheck = jest.fn();
 
 jest.mock("@/lib/auth/auth-service", () => ({
   signIn: (...args: unknown[]) => mockSignIn(...args),
   getSession: () => mockGetSession(),
   signOut: () => mockSignOut(),
+  cancelSessionCheck: () => mockCancelSessionCheck(),
 }));
 
 // Mock secure store
@@ -180,6 +182,7 @@ describe("AuthContext", () => {
       await result.current.resetServer();
     });
 
+    expect(mockCancelSessionCheck).toHaveBeenCalled();
     expect(mockClearServerUrl).toHaveBeenCalled();
     expect(mockClearAuthStorage).toHaveBeenCalled();
     expect(result.current.status).toBe("needs-setup");

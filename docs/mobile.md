@@ -110,7 +110,7 @@ Tapping a tab resets that tab's navigation stack back to its root screen.
 4. **`authenticated`** — Session cookie validated via `GET /api/auth/get-session`.
 5. **`unreachable`** — A session is stored but the server gave no usable answer → `ErrorScreen` with retry and change-server actions. The stored session is kept.
 
-`get-session` is also called whenever the app returns to the foreground. It is the only endpoint that renews the session, so this keeps a long-running app signed in.
+While signed in, the app also calls `get-session` each time it returns to the foreground. It is the only endpoint that renews the session, so launching or returning to the app keeps you signed in; API requests alone don't. From `unreachable`, only **Try Again** checks again.
 
 The setup screen checks `GET /api/version` so it can tell an unreachable server apart from a URL that points at something other than the backend (usually the web app).
 

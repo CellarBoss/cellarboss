@@ -116,6 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetServer = useCallback(async () => {
+    authService.cancelSessionCheck();
     await Promise.all([clearServerUrl(), clearAuthStorage()]);
     setState({ status: "needs-setup" });
   }, []);

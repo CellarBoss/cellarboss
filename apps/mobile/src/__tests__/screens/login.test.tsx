@@ -14,9 +14,11 @@ const mockUseAppTheme = jest.fn();
 // Mock auth context
 const mockSignIn = jest.fn();
 const mockResetServer = jest.fn();
+let mockStatus = "unauthenticated";
 
 jest.mock("@/contexts/auth-context", () => ({
   useAuth: () => ({
+    status: mockStatus,
     signIn: mockSignIn,
     resetServer: mockResetServer,
   }),
@@ -35,6 +37,7 @@ jest.mock("@/lib/auth/secure-store", () => ({
 describe("LoginScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockStatus = "unauthenticated";
     mockSignIn.mockReset();
     mockResetServer.mockResolvedValue(undefined);
     mockUseAppTheme.mockReturnValue(lightTheme);
@@ -124,5 +127,11 @@ describe("LoginScreen", () => {
       expect(mockResetServer).toHaveBeenCalled();
       expect(mockRouter.replace).toHaveBeenCalledWith("/(auth)/setup");
     });
+  });
+
+  it("redirects to setup when the server has been reset", () => {
+    mockStatus = "needs-setup";
+    render(<LoginScreen />);
+    expect(screen.getByTestId("redirect")).toHaveTextContent("/(auth)/setup");
   });
 });

@@ -24,7 +24,7 @@ Click your profile icon in the top navigation bar and select **Log Out**. You wi
 
 Your session is maintained via a secure cookie. How long it lasts depends on **Keep me signed in**:
 
-- **Ticked** — you stay signed in until you go 30 days without using CellarBoss.
+- **Ticked** — you stay signed in until you go 30 days without opening CellarBoss.
 - **Unticked** — you are signed out when you close the browser, or after 24 hours.
 
 If your session expires, you will be redirected to the login page on your next action.

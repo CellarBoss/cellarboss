@@ -1,3 +1,4 @@
+import * as SecureStore from "expo-secure-store";
 import {
   signIn,
   signOut,
@@ -227,6 +228,56 @@ describe("auth-service", () => {
       expect(await getSession()).toEqual({ ok: false, reason: "unreachable" });
       expect(await getAuthHeaders()).toEqual({ Cookie: SESSION_COOKIE });
     });
+  });
+
+  it("keeps the session when secure storage can't be read", async () => {
+    await signInSuccessfully();
+    jest
+      .mocked(SecureStore.getItemAsync)
+      .mockImplementation((key) =>
+        key === "cellarboss_cookie"
+          ? Promise.reject(new Error("Keystore unavailable"))
+          : Promise.resolve(mockStore.get(key) ?? null),
+      );
+
+    expect(await getSession()).toEqual({ ok: false, reason: "unreachable" });
+
+    jest
+      .mocked(SecureStore.getItemAsync)
+      .mockImplementation((key) => Promise.resolve(mockStore.get(key) ?? null));
+  });
+
+  it("doesn't store a renewed cookie that arrives after signing out", async () => {
+    await signInSuccessfully();
+    let respond = (_: Response) => {};
+    mockFetch.mockImplementation((url: string, init: RequestInit) => {
+      if (!String(url).endsWith("/get-session")) {
+        return Promise.resolve(jsonResponse({ success: true }));
+      }
+      return new Promise<Response>((resolve, reject) => {
+        respond = resolve;
+        init.signal?.addEventListener("abort", () =>
+          reject(new Error("Aborted")),
+        );
+      });
+    });
+
+    const check = getSession();
+    while (
+      !mockFetch.mock.calls.some(([u]) => String(u).endsWith("/get-session"))
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    await signOut();
+    respond(
+      jsonResponse(
+        { user: mockUser, session: { id: "session-1" } },
+        { headers: { "set-cookie": SESSION_SET_COOKIE } },
+      ),
+    );
+    await check;
+
+    expect(await getAuthHeaders()).toEqual({});
   });
 
   describe("signOut", () => {

@@ -32,6 +32,16 @@ export type SessionResult =
 
 const SESSION_CHECK_TIMEOUT_MS = 10_000;
 
+let sessionCheck: AbortController | null = null;
+
+/**
+ * Abandon a session check that is still running. Call this before clearing the
+ * stored session, or a late response could store its renewed cookie again.
+ */
+export function cancelSessionCheck(): void {
+  sessionCheck?.abort();
+}
+
 export type ServerCheckResult = "ok" | "unreachable" | "not-cellarboss";
 
 /**
@@ -76,13 +86,25 @@ export async function signIn(
 export async function getSession(): Promise<SessionResult> {
   const client = await getAuthClient();
 
-  if (!client || !(await getAuthHeaders()).Cookie) {
+  if (!client) {
     return { ok: false, reason: "signed-out" };
   }
 
+  cancelSessionCheck();
+  const controller = new AbortController();
+  sessionCheck = controller;
+  const timeout = setTimeout(
+    () => controller.abort(),
+    SESSION_CHECK_TIMEOUT_MS,
+  );
+
   try {
+    if (!(await getAuthHeaders()).Cookie) {
+      return { ok: false, reason: "signed-out" };
+    }
+
     const { data, error } = await client.getSession({
-      fetchOptions: { timeout: SESSION_CHECK_TIMEOUT_MS },
+      fetchOptions: { signal: controller.signal },
     });
 
     if (data?.user) {
@@ -93,6 +115,8 @@ export async function getSession(): Promise<SessionResult> {
     return { ok: false, reason: signedOut ? "signed-out" : "unreachable" };
   } catch {
     return { ok: false, reason: "unreachable" };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -101,6 +125,7 @@ export async function getSession(): Promise<SessionResult> {
  * the request, so the app forgets the session even if the server call fails.
  */
 export async function signOut(): Promise<void> {
+  cancelSessionCheck();
   const client = await getAuthClient();
 
   try {

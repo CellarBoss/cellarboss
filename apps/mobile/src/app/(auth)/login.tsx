@@ -10,7 +10,7 @@ import {
   ScrollView,
 } from "react-native";
 import { useAuthStyles } from "@/styles/auth";
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useAuth } from "@/contexts/auth-context";
 import { getSavedEmail, getServerUrl } from "@/lib/auth/secure-store";
 import { useAppTheme } from "@/hooks/use-app-theme";
@@ -19,7 +19,7 @@ export default function LoginScreen() {
   const styles = useAuthStyles();
   const theme = useAppTheme();
   const router = useRouter();
-  const { signIn, resetServer } = useAuth();
+  const { status, signIn, resetServer } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [serverUrl, setServerUrlDisplay] = useState("");
@@ -59,6 +59,11 @@ export default function LoginScreen() {
   async function handleChangeServer() {
     await resetServer();
     router.replace("/(auth)/setup");
+  }
+
+  // The server can also be reset outside this screen (see AuthGate)
+  if (status === "needs-setup") {
+    return <Redirect href="/(auth)/setup" />;
   }
 
   return (
