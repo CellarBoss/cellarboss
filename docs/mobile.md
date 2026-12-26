@@ -108,6 +108,9 @@ Tapping a tab resets that tab's navigation stack back to its root screen.
 2. **`needs-setup`** — No server URL stored → redirect to Setup screen. User enters their CellarBoss server URL; the app tests connectivity before saving it.
 3. **`unauthenticated`** — Server URL present but no valid session → redirect to Login screen.
 4. **`authenticated`** — Session cookie validated via `GET /api/auth/get-session`.
+5. **`unreachable`** — A session is stored but the server gave no usable answer → `ErrorScreen` with retry and change-server actions. The stored session is kept.
+
+`get-session` is also called whenever the app returns to the foreground. It is the only endpoint that renews the session, so this keeps a long-running app signed in.
 
 The setup screen checks `GET /api/version` so it can tell an unreachable server apart from a URL that points at something other than the backend (usually the web app).
 
@@ -117,7 +120,7 @@ Every auth request sends `Origin: cellarboss://`. The backend trusts that scheme
 
 The server URL is also stored in `expo-secure-store`. Changing server clears the stored session.
 
-Auth state is a discriminated union: `loading | needs-setup | unauthenticated | authenticated`.
+Auth state is a discriminated union: `loading | needs-setup | unauthenticated | unreachable | authenticated`.
 
 ## API Client
 

@@ -191,28 +191,41 @@ describe("auth-service", () => {
       expect(new Headers(init.headers).get("cookie")).toBe(SESSION_COOKIE);
     });
 
-    it("returns not ok when there is no session", async () => {
-      respondWith({ "/api/auth/get-session": () => jsonResponse(null) });
-
-      expect(await getSession()).toEqual({ ok: false });
+    it("is signed out without asking the server when nothing is stored", async () => {
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
+      expect(mockFetch).not.toHaveBeenCalled();
     });
 
-    it("returns not ok when the server rejects the session", async () => {
+    it("is signed out when the server has no session", async () => {
+      await signInSuccessfully();
+      respondWith({ "/api/auth/get-session": () => jsonResponse(null) });
+
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
+    });
+
+    it("is signed out when the server rejects the session", async () => {
+      await signInSuccessfully();
       respondWith({
         "/api/auth/get-session": () =>
           jsonResponse({ message: "Unauthorized" }, { status: 401 }),
       });
 
-      expect(await getSession()).toEqual({ ok: false });
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
     });
 
-    it("returns not ok when the server can't be reached", async () => {
-      respondWith({
-        "/api/auth/get-session": () =>
-          Promise.reject(new Error("Network request failed")),
-      });
+    it.each<[string, () => Response | Promise<never>]>([
+      [
+        "can't be reached",
+        () => Promise.reject(new Error("Network request failed")),
+      ],
+      ["has an error", () => jsonResponse({}, { status: 502 })],
+      ["answers with an HTML page", () => htmlResponse()],
+    ])("keeps the session when the server %s", async (_, respond) => {
+      await signInSuccessfully();
+      respondWith({ "/api/auth/get-session": respond });
 
-      expect(await getSession()).toEqual({ ok: false });
+      expect(await getSession()).toEqual({ ok: false, reason: "unreachable" });
+      expect(await getAuthHeaders()).toEqual({ Cookie: SESSION_COOKIE });
     });
   });
 

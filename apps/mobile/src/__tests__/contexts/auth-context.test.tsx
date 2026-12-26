@@ -1,5 +1,6 @@
 import { renderHook, act, waitFor } from "@testing-library/react-native";
 import type { ReactNode } from "react";
+import { AppState, type AppStateStatus } from "react-native";
 import { AuthProvider, useAuth } from "@/contexts/auth-context";
 
 // Mock auth service
@@ -59,7 +60,7 @@ describe("AuthContext", () => {
 
   it("transitions to unauthenticated when session invalid", async () => {
     mockGetServerUrl.mockResolvedValue("https://cellar.example.com");
-    mockGetSession.mockResolvedValue({ ok: false });
+    mockGetSession.mockResolvedValue({ ok: false, reason: "signed-out" });
 
     const { result } = renderHook(() => useAuth(), { wrapper });
 
@@ -108,7 +109,7 @@ describe("AuthContext", () => {
 
   it("signIn failure returns error and stays in current state", async () => {
     mockGetServerUrl.mockResolvedValue("https://cellar.example.com");
-    mockGetSession.mockResolvedValue({ ok: false });
+    mockGetSession.mockResolvedValue({ ok: false, reason: "signed-out" });
     mockSignIn.mockResolvedValue({ ok: false, error: "Invalid credentials" });
 
     const { result } = renderHook(() => useAuth(), { wrapper });
@@ -182,5 +183,65 @@ describe("AuthContext", () => {
     expect(mockClearServerUrl).toHaveBeenCalled();
     expect(mockClearAuthStorage).toHaveBeenCalled();
     expect(result.current.status).toBe("needs-setup");
+  });
+
+  it("reports an unreachable server, and retry checks again", async () => {
+    const user = { id: "1", email: "a@b.com", name: "Test", role: "admin" };
+    mockGetServerUrl.mockResolvedValue("https://cellar.example.com");
+    mockGetSession.mockResolvedValueOnce({ ok: false, reason: "unreachable" });
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => {
+      expect(result.current.status).toBe("unreachable");
+    });
+
+    mockGetSession.mockResolvedValue({ ok: true, user });
+    act(() => result.current.retry());
+    expect(result.current.status).toBe("loading");
+
+    await waitFor(() => {
+      expect(result.current.status).toBe("authenticated");
+    });
+  });
+
+  describe("returning to the foreground", () => {
+    async function foregroundWith(session: unknown) {
+      const listeners = new Set<(state: AppStateStatus) => void>();
+      const spy = jest
+        .spyOn(AppState, "addEventListener")
+        .mockImplementation((_, listener) => {
+          const typed = listener as (state: AppStateStatus) => void;
+          listeners.add(typed);
+          return { remove: () => listeners.delete(typed) } as never;
+        });
+      const user = { id: "1", email: "a@b.com", name: "Test", role: "admin" };
+      mockGetServerUrl.mockResolvedValue("https://cellar.example.com");
+      mockGetSession.mockResolvedValueOnce({ ok: true, user });
+
+      const { result } = renderHook(() => useAuth(), { wrapper });
+      await waitFor(() => {
+        expect(result.current.status).toBe("authenticated");
+      });
+
+      mockGetSession.mockResolvedValue(session);
+      await act(async () => {
+        listeners.forEach((listener) => listener("active"));
+      });
+      expect(mockGetSession).toHaveBeenCalledTimes(2);
+      spy.mockRestore();
+      return result.current.status;
+    }
+
+    it("signs out when the session has ended", async () => {
+      expect(await foregroundWith({ ok: false, reason: "signed-out" })).toBe(
+        "unauthenticated",
+      );
+    });
+
+    it("stays signed in when the server can't be reached", async () => {
+      expect(await foregroundWith({ ok: false, reason: "unreachable" })).toBe(
+        "authenticated",
+      );
+    });
   });
 });

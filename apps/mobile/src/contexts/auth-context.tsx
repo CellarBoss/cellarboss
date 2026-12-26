@@ -6,6 +6,7 @@ import {
   useCallback,
   type ReactNode,
 } from "react";
+import { AppState } from "react-native";
 import type { AuthUser } from "@/lib/auth/auth-service";
 import * as authService from "@/lib/auth/auth-service";
 import { clearAuthStorage } from "@/lib/auth/auth-client";
@@ -15,6 +16,7 @@ type AuthState =
   | { status: "loading" }
   | { status: "needs-setup" }
   | { status: "unauthenticated" }
+  | { status: "unreachable" }
   | { status: "authenticated"; user: AuthUser };
 
 type AuthContextValue = AuthState & {
@@ -23,6 +25,7 @@ type AuthContextValue = AuthState & {
     password: string,
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
   signOut: () => Promise<void>;
+  retry: () => void;
   markServerConfigured: () => void;
   resetServer: () => Promise<void>;
 };
@@ -31,8 +34,9 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ status: "loading" });
+  const [attempt, setAttempt] = useState(0);
 
-  // On mount: check if server is configured, then validate session
+  // On mount and on retry: check if server is configured, then validate session
   useEffect(() => {
     let cancelled = false;
 
@@ -51,7 +55,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (result.ok) {
         setState({ status: "authenticated", user: result.user });
       } else {
-        setState({ status: "unauthenticated" });
+        setState({
+          status:
+            result.reason === "unreachable" ? "unreachable" : "unauthenticated",
+        });
       }
     }
 
@@ -59,6 +66,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
+  }, [attempt]);
+
+  // Android can keep the app in memory for weeks, so also check the session
+  // when it returns to the foreground. Only this check renews the session.
+  const isAuthenticated = state.status === "authenticated";
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+
+    const subscription = AppState.addEventListener("change", async (next) => {
+      if (next !== "active") return;
+
+      const result = await authService.getSession();
+      if (!cancelled && !result.ok && result.reason === "signed-out") {
+        setState({ status: "unauthenticated" });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.remove();
+    };
+  }, [isAuthenticated]);
+
+  const retry = useCallback(() => {
+    setState({ status: "loading" });
+    setAttempt((n) => n + 1);
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
@@ -90,6 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ...state,
     signIn,
     signOut,
+    retry,
     markServerConfigured,
     resetServer,
   };

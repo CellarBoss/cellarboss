@@ -1,5 +1,5 @@
 import { setSavedEmail } from "./secure-store";
-import { getAuthClient } from "./auth-client";
+import { getAuthClient, getAuthHeaders } from "./auth-client";
 
 export type AuthUser = {
   id: string;
@@ -26,7 +26,11 @@ function toAuthUser(user: ClientUser): AuthUser {
 
 type SignInResult = { ok: true; user: AuthUser } | { ok: false; error: string };
 
-type SessionResult = { ok: true; user: AuthUser } | { ok: false };
+export type SessionResult =
+  | { ok: true; user: AuthUser }
+  | { ok: false; reason: "signed-out" | "unreachable" };
+
+const SESSION_CHECK_TIMEOUT_MS = 10_000;
 
 export type ServerCheckResult = "ok" | "unreachable" | "not-cellarboss";
 
@@ -64,26 +68,31 @@ export async function signIn(
 }
 
 /**
- * Validate the stored session with the server.
- * Returns the user if valid, or { ok: false } if expired/invalid.
+ * Validate the stored session with the server, which also renews it.
+ * "signed-out" means there is no session, or the server says it has ended.
+ * "unreachable" means the server gave no usable answer, so the stored session
+ * may still be valid.
  */
 export async function getSession(): Promise<SessionResult> {
   const client = await getAuthClient();
 
-  if (!client) {
-    return { ok: false };
+  if (!client || !(await getAuthHeaders()).Cookie) {
+    return { ok: false, reason: "signed-out" };
   }
 
   try {
-    const { data } = await client.getSession();
+    const { data, error } = await client.getSession({
+      fetchOptions: { timeout: SESSION_CHECK_TIMEOUT_MS },
+    });
 
-    if (!data?.user) {
-      return { ok: false };
+    if (data?.user) {
+      return { ok: true, user: toAuthUser(data.user) };
     }
 
-    return { ok: true, user: toAuthUser(data.user) };
+    const signedOut = error ? error.status === 401 : data === null;
+    return { ok: false, reason: signedOut ? "signed-out" : "unreachable" };
   } catch {
-    return { ok: false };
+    return { ok: false, reason: "unreachable" };
   }
 }
 
