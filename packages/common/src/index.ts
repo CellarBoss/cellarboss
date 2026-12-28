@@ -32,6 +32,7 @@ export { countActiveBottles } from "./bottles";
 // Storages
 export {
   buildDescendantsMap,
+  countStoredBottlesByStorage,
   getStorageAncestry,
   INCLUDE_SUB_STORAGES_PREFERENCE,
 } from "./storages";

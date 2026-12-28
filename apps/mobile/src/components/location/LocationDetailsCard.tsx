@@ -19,8 +19,9 @@ export function LocationDetailsCard({ location }: { location: Location }) {
   if (!result.ready) return result.gate;
 
   const [storages] = result.data;
+  // Top-level storages only, matching the list below
   const storageCount = storages.filter(
-    (s) => s.locationId === location.id,
+    (s) => s.locationId === location.id && s.parent == null,
   ).length;
 
   const styles = StyleSheet.create({

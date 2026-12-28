@@ -93,20 +93,23 @@ export default function ViewCountryPage() {
         addLabel="Add region"
         emptyMessage="No regions yet"
       >
-        {regions.map((region) => (
-          <RelatedResourceItem
-            key={region.id}
-            href={`/regions/${region.id}`}
-            icon={Flag}
-            badge={
-              <Badge variant="secondary">
-                {wineCountByRegion.get(region.id) ?? 0} wines
-              </Badge>
-            }
-          >
-            {region.name}
-          </RelatedResourceItem>
-        ))}
+        {regions.map((region) => {
+          const wineCount = wineCountByRegion.get(region.id) ?? 0;
+          return (
+            <RelatedResourceItem
+              key={region.id}
+              href={`/regions/${region.id}`}
+              icon={Flag}
+              badge={
+                <Badge variant="secondary">
+                  {wineCount} {wineCount === 1 ? "wine" : "wines"}
+                </Badge>
+              }
+            >
+              {region.name}
+            </RelatedResourceItem>
+          );
+        })}
       </RelatedResourceSection>
     </section>
   );

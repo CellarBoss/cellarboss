@@ -1,4 +1,4 @@
-import type { Storage } from "@cellarboss/types";
+import type { Bottle, Storage } from "@cellarboss/types";
 
 /** Preference key for including sub-storage bottles on a storage's page. */
 export const INCLUDE_SUB_STORAGES_PREFERENCE =
@@ -34,6 +34,27 @@ export function buildDescendantsMap(
     result.set(s.id, desc);
   }
   return result;
+}
+
+/** Number of stored bottles in each storage, including all its sub-storages. */
+export function countStoredBottlesByStorage(
+  bottles: Pick<Bottle, "status" | "storageId">[],
+  storages: Storage[],
+): Map<number, number> {
+  const directCounts = new Map<number, number>();
+  for (const { status, storageId } of bottles) {
+    if (status === "stored" && storageId !== null) {
+      directCounts.set(storageId, (directCounts.get(storageId) ?? 0) + 1);
+    }
+  }
+
+  const totals = new Map<number, number>();
+  for (const [storageId, descendantIds] of buildDescendantsMap(storages)) {
+    let total = 0;
+    for (const id of descendantIds) total += directCounts.get(id) ?? 0;
+    totals.set(storageId, total);
+  }
+  return totals;
 }
 
 /**
