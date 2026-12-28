@@ -151,6 +151,24 @@ describe("AuthContext", () => {
     expect(mockSignOut).toHaveBeenCalled();
   });
 
+  it("ignores a second signOut while one is running", async () => {
+    const user = { id: "1", email: "a@b.com", name: "Test", role: "admin" };
+    mockGetServerUrl.mockResolvedValue("https://cellar.example.com");
+    mockGetSession.mockResolvedValue({ ok: true, user });
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => {
+      expect(result.current.status).toBe("authenticated");
+    });
+
+    await act(async () => {
+      await Promise.all([result.current.signOut(), result.current.signOut()]);
+    });
+
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+    expect(result.current.status).toBe("unauthenticated");
+  });
+
   it("markServerConfigured transitions to unauthenticated", async () => {
     mockGetServerUrl.mockResolvedValue(null);
 

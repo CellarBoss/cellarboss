@@ -117,6 +117,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    if (signingOut.current) return;
+
     // Signing out clears the session before the request finishes. Without this,
     // a foreground check would open the login screen too early.
     signingOut.current = true;
