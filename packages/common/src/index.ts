@@ -27,7 +27,11 @@ export {
 export { parsePreference } from "./preferences";
 
 // Bottles
-export { countActiveBottles } from "./bottles";
+export {
+  countActiveBottles,
+  formatPendingBottles,
+  isActiveBottle,
+} from "./bottles";
 
 // Storages
 export {
