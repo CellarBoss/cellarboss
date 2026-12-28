@@ -1,4 +1,4 @@
-import { mockRouter } from "../helpers/mock-navigation";
+import { mockRouter, mockSearchParams } from "../helpers/mock-navigation";
 import "../helpers/mock-haptics";
 import "../helpers/mock-safe-area";
 import { mockApi } from "../helpers/mock-api-client";
@@ -74,6 +74,22 @@ describe("CellarScreen", () => {
 
     fireEvent.press(screen.getByTestId("fab-add"));
     expect(mockRouter.push).toHaveBeenCalledWith("/bottles/new");
+  });
+
+  it("lists only the status it was opened with", async () => {
+    mockApi.bottles.getAll.mockResolvedValue(
+      mockOk([bottles[0], { ...bottles[1], status: "in-primeur" }]),
+    );
+    mockSearchParams.status = "stored";
+
+    renderWithProviders(<CellarScreen />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Romanée-Conti Grand Cru/)).toBeTruthy();
+    });
+    expect(screen.queryByText(/Château Margaux Premier Grand Cru/)).toBeNull();
+
+    delete mockSearchParams.status;
   });
 
   it("filters bottles by search", async () => {

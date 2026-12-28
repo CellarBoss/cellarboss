@@ -29,6 +29,12 @@ export { parsePreference } from "./preferences";
 // Bottles
 export { countActiveBottles } from "./bottles";
 
+// Drink soon
+export {
+  getDrinkSoonSuggestions,
+  type DrinkSoonSuggestion,
+} from "./drink-soon";
+
 // Storages
 export {
   buildDescendantsMap,

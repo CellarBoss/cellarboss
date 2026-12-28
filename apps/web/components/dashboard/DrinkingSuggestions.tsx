@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { Hourglass } from "lucide-react";
+import { getDrinkSoonSuggestions } from "@cellarboss/common/drink-soon";
 import type { Bottle, Vintage, Wine, WineMaker } from "@cellarboss/types";
 import {
   Card,
@@ -25,58 +26,27 @@ export function DrinkingSuggestions({
   winemakers,
 }: DrinkingSuggestionsProps) {
   const suggestions = useMemo(() => {
-    const vintageMap = new Map(vintages.map((v) => [v.id, v]));
     const wineMap = new Map(wines.map((w) => [w.id, w]));
     const winemakerMap = new Map(winemakers.map((wm) => [wm.id, wm]));
-    const currentYear = new Date().getFullYear();
-    const urgentCutoff = currentYear + 2;
 
-    const storedBottles = bottles.filter((b) => b.status === "stored");
-
-    // Group by vintage to avoid repeating the same wine
-    const seen = new Set<number>();
-    const urgent: Array<{
-      vintageId: number;
-      wineId: number;
-      wineName: string;
-      year: number | null;
-      wineMakerId: number | undefined;
-      winemakerName: string;
-      drinkUntil: number;
-      bottleCount: number;
-    }> = [];
-
-    for (const bottle of storedBottles) {
-      const vintage = vintageMap.get(bottle.vintageId);
-      if (!vintage || vintage.drinkUntil === null) continue;
-      if (vintage.drinkUntil > urgentCutoff) continue;
-      if (vintage.drinkFrom !== null && currentYear < vintage.drinkFrom)
-        continue;
-
-      if (seen.has(vintage.id)) {
-        const existing = urgent.find((u) => u.vintageId === vintage.id);
-        if (existing) existing.bottleCount++;
-        continue;
-      }
-      seen.add(vintage.id);
-
+    return getDrinkSoonSuggestions(
+      bottles,
+      vintages,
+      new Date().getFullYear(),
+    ).map(({ vintage, drinkUntil, bottleCount }) => {
       const wine = wineMap.get(vintage.wineId);
-      if (!wine) continue;
-      const winemaker = winemakerMap.get(wine.wineMakerId);
-
-      urgent.push({
+      const winemaker = wine ? winemakerMap.get(wine.wineMakerId) : undefined;
+      return {
         vintageId: vintage.id,
-        wineId: wine.id,
-        wineName: wine.name,
+        wineId: vintage.wineId,
+        wineName: wine?.name ?? "Unknown Wine",
         year: vintage.year,
         wineMakerId: winemaker?.id,
         winemakerName: winemaker?.name || "Unknown",
-        drinkUntil: vintage.drinkUntil,
-        bottleCount: 1,
-      });
-    }
-
-    return urgent.sort((a, b) => a.drinkUntil - b.drinkUntil).slice(0, 5);
+        drinkUntil,
+        bottleCount,
+      };
+    });
   }, [bottles, vintages, wines, winemakers]);
 
   return (

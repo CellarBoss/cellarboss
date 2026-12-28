@@ -103,7 +103,7 @@ export function WineTypeBreakdown({
     <Card className="flex flex-col">
       <CardHeader className="pb-0">
         <CardTitle>Wine Types</CardTitle>
-        <CardDescription>Bottles by wine type</CardDescription>
+        <CardDescription>Stored bottles by wine type</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -126,7 +126,7 @@ export function WineTypeBreakdown({
               onClick={(_data, index) => {
                 const item = chartData[index];
                 if (item?.type) {
-                  router.push(`/bottles?type=${item.type}`);
+                  router.push(`/bottles?status=stored&type=${item.type}`);
                 }
               }}
             >

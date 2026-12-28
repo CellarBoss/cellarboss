@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react-native";
+import { mockRouter } from "../../helpers/mock-navigation";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { PaperProvider } from "react-native-paper";
 import { CellarOverviewStats } from "@/components/dashboard/CellarOverviewStats";
 import { bottles, vintages } from "../../helpers/fixtures";
@@ -21,6 +22,15 @@ describe("CellarOverviewStats", () => {
     // 5 stored bottles (id 1-4, 6), id 5 is "drunk"
     expect(screen.getByText("5")).toBeTruthy();
     expect(screen.getByText("Bottles Stored")).toBeTruthy();
+  });
+
+  it("opens the stored bottles it counted", () => {
+    renderStats();
+    fireEvent.press(screen.getByText("Bottles Stored"));
+    expect(mockRouter.push).toHaveBeenCalledWith({
+      pathname: "/bottles",
+      params: { status: "stored", openedAt: expect.any(String) },
+    });
   });
 
   it("shows unique wines label", () => {

@@ -20,7 +20,7 @@ export function DrinkingWindowTimeline({
   const theme = useAppTheme();
   const currentYear = new Date().getFullYear();
   const vintageMap = new Map(vintages.map((v) => [v.id, v]));
-  const storedBottles = bottles.filter((b) =>
+  const activeBottles = bottles.filter((b) =>
     ACTIVE_BOTTLE_STATUSES.includes(b.status),
   );
 
@@ -31,7 +31,7 @@ export function DrinkingWindowTimeline({
     let tooYoung = 0;
     let pastPeak = 0;
 
-    for (const bottle of storedBottles) {
+    for (const bottle of activeBottles) {
       const vintage = vintageMap.get(bottle.vintageId);
       if (!vintage) continue;
       const { drinkFrom, drinkUntil } = vintage;
@@ -109,7 +109,10 @@ export function DrinkingWindowTimeline({
 
   return (
     <Card style={styles.card}>
-      <Card.Title title="Drinking Window" />
+      <Card.Title
+        title="Drinking Window"
+        subtitle="Including ordered and in primeur bottles"
+      />
       <Card.Content>
         <ScrollView
           horizontal

@@ -19,7 +19,7 @@ Four stat cards are displayed at the top of the dashboard:
 
 ### Wine Type Breakdown
 
-A donut chart showing the proportion of bottles by wine type (red, white, rosé, etc.). Click any segment to navigate to the bottles page filtered by that type.
+A donut chart showing the proportion of bottles by wine type (red, white, rosé, etc.). Click any segment to navigate to the stored bottles of that type.
 
 ### Country Distribution
 
@@ -27,7 +27,7 @@ A bar chart showing how many bottles you have from each country. Click a bar to 
 
 ### Drinking Window Timeline
 
-A stacked bar chart showing how your bottles are distributed across drinking windows, grouped by year. Each bar is split into **Ready**, **Too Young**, and **Past Peak** segments.
+A stacked bar chart showing how your bottles are distributed across drinking windows, grouped by year, including ordered and in primeur bottles. Each bar is split into **Ready**, **Too Young**, and **Past Peak** segments.
 
 ### Cellar Value Over Time
 
