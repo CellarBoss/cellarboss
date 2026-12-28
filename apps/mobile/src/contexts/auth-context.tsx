@@ -4,6 +4,7 @@ import {
   useState,
   useEffect,
   useCallback,
+  useRef,
   type ReactNode,
 } from "react";
 import { AppState } from "react-native";
@@ -35,6 +36,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
+  const signingOut = useRef(false);
 
   // On mount and on retry: check if server is configured, then validate session
   useEffect(() => {
@@ -62,7 +64,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    bootstrap();
+    bootstrap().catch(() => {
+      // Secure storage failed. Offer a retry instead of loading forever.
+      if (!cancelled) setState({ status: "unreachable" });
+    });
     return () => {
       cancelled = true;
     };
@@ -76,10 +81,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     const subscription = AppState.addEventListener("change", async (next) => {
-      if (next !== "active") return;
+      if (next !== "active" || signingOut.current) return;
 
       const result = await authService.getSession();
-      if (!cancelled && !result.ok && result.reason === "signed-out") {
+      if (
+        !cancelled &&
+        !signingOut.current &&
+        !result.ok &&
+        result.reason === "signed-out"
+      ) {
         setState({ status: "unauthenticated" });
       }
     });
@@ -107,7 +117,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await authService.signOut();
+    // Signing out clears the session before the request finishes. Without this,
+    // a foreground check would open the login screen too early.
+    signingOut.current = true;
+    try {
+      await authService.signOut();
+    } finally {
+      signingOut.current = false;
+    }
     setState({ status: "unauthenticated" });
   }, []);
 
@@ -116,7 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetServer = useCallback(async () => {
-    authService.cancelSessionCheck();
+    await authService.cancelSessionCheck();
     await Promise.all([clearServerUrl(), clearAuthStorage()]);
     setState({ status: "needs-setup" });
   }, []);

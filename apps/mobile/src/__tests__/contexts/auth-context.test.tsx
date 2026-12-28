@@ -207,8 +207,18 @@ describe("AuthContext", () => {
     });
   });
 
+  it("offers a retry when secure storage can't be read", async () => {
+    mockGetServerUrl.mockRejectedValue(new Error("Keystore unavailable"));
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    await waitFor(() => {
+      expect(result.current.status).toBe("unreachable");
+    });
+  });
+
   describe("returning to the foreground", () => {
-    async function foregroundWith(session: unknown) {
+    async function foregroundWith(session: unknown, whileSigningOut = false) {
       const listeners = new Set<(state: AppStateStatus) => void>();
       const spy = jest
         .spyOn(AppState, "addEventListener")
@@ -227,10 +237,14 @@ describe("AuthContext", () => {
       });
 
       mockGetSession.mockResolvedValue(session);
+      if (whileSigningOut) {
+        mockSignOut.mockReturnValue(new Promise(() => {}));
+        act(() => void result.current.signOut());
+      }
       await act(async () => {
         listeners.forEach((listener) => listener("active"));
       });
-      expect(mockGetSession).toHaveBeenCalledTimes(2);
+      expect(mockGetSession).toHaveBeenCalledTimes(whileSigningOut ? 1 : 2);
       spy.mockRestore();
       return result.current.status;
     }
@@ -239,6 +253,12 @@ describe("AuthContext", () => {
       expect(await foregroundWith({ ok: false, reason: "signed-out" })).toBe(
         "unauthenticated",
       );
+    });
+
+    it("waits for a sign-out that is still running", async () => {
+      expect(
+        await foregroundWith({ ok: false, reason: "signed-out" }, true),
+      ).toBe("authenticated");
     });
 
     it("stays signed in when the server can't be reached", async () => {

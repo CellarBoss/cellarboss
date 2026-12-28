@@ -280,6 +280,34 @@ describe("auth-service", () => {
     expect(await getAuthHeaders()).toEqual({});
   });
 
+  it("doesn't keep a renewed cookie that was being processed at sign-out", async () => {
+    await signInSuccessfully();
+    let finishBody = () => {};
+    const bodyReady = new Promise<void>((resolve) => (finishBody = resolve));
+    const readBody = jest.fn(async () => {
+      await bodyReady;
+      return JSON.stringify({ user: mockUser, session: { id: "session-1" } });
+    });
+    respondWith({
+      "/api/auth/get-session": () =>
+        Object.assign(
+          jsonResponse(null, { headers: { "set-cookie": SESSION_SET_COOKIE } }),
+          { text: readBody },
+        ),
+    });
+
+    const check = getSession();
+    while (!readBody.mock.calls.length) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    const signedOut = signOut();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    finishBody();
+    await Promise.all([check, signedOut]);
+
+    expect(await getAuthHeaders()).toEqual({});
+  });
+
   describe("signOut", () => {
     it("signs out on the server and forgets the session", async () => {
       await signInSuccessfully();
