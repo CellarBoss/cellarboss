@@ -1,4 +1,9 @@
 import { betterAuth } from "better-auth";
+import {
+  createAuthMiddleware,
+  getSessionFromCtx,
+  isAPIError,
+} from "better-auth/api";
 import { admin, bearer } from "better-auth/plugins";
 import { getDialect } from "@db";
 import { env } from "./env";
@@ -35,6 +40,33 @@ export function getTrustedOrigins(cors: string | undefined): string[] {
   return [...parseOrigins(cors || "http://localhost:3000"), MOBILE_APP_ORIGIN];
 }
 
+/**
+ * Ends a user's sessions once an admin has set their password, which Better
+ * Auth doesn't do itself, so whoever was signed in needs the new password. An
+ * admin who resets their own password stays signed in where they did it.
+ */
+const endSessionsAfterPasswordReset = createAuthMiddleware(async (ctx) => {
+  if (ctx.path !== "/admin/set-user-password") return;
+  if (isAPIError(ctx.context.returned)) return;
+
+  const current = await getSessionFromCtx(ctx);
+  await ctx.context.adapter.deleteMany({
+    model: "session",
+    where: [
+      { field: "userId", value: ctx.body.userId },
+      ...(current
+        ? [
+            {
+              field: "token",
+              operator: "ne" as const,
+              value: current.session.token,
+            },
+          ]
+        : []),
+    ],
+  });
+});
+
 export const auth = betterAuth({
   basePath: "/api/auth",
   secret: env.BETTER_AUTH_SECRET,
@@ -51,6 +83,9 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days, renewed as the session is used
+  },
+  hooks: {
+    after: endSessionsAfterPasswordReset,
   },
   plugins: [
     admin({

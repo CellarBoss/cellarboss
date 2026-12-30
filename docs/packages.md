@@ -111,7 +111,7 @@ Used by tests to configure server state without going through the normal API:
 The auth routes behave like Better Auth where clients depend on it:
 
 - `POST /api/auth/sign-in/email` returns `{ redirect, token, user }` for the configured session and sets the `better-auth.session_token` cookie. It returns 401 when no session is configured.
-- `POST /api/auth/sign-out` clears the session and expires the cookie.
+- `POST /api/auth/sign-out` clears the session and expires the cookie. It returns 403 for a cookie without an `Origin`, and 400 for a JSON request without a valid body.
 - Any non-GET `/api/auth/*` request with an untrusted `Origin` header gets 403 `INVALID_ORIGIN`. `cellarboss://` and `localhost`/`127.0.0.1` origins are trusted, and requests without an `Origin` are let through.
 - `GET /api/version` returns `{ version: "development" }`, which the mobile setup screen uses to recognise a CellarBoss backend.
 

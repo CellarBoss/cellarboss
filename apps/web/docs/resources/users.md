@@ -40,6 +40,8 @@ Click the name of the user to view the user's account details.
 
 Click the **Edit** button to modify the user's information.
 
+Setting a new password signs the user out everywhere, so they need the new password to sign back in.
+
 ::: info
 Only administrators can manage users. Standard users do not have access to this page.
 :::
