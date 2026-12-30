@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { webEnv } from "@/lib/env";
+import { buildImagePath } from "@/lib/functions/image-path";
 
 async function proxyToBackend(
   req: NextRequest,
@@ -13,7 +14,11 @@ async function proxyToBackend(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const backendPath = pathSegments.join("/");
+  const backendPath = buildImagePath(pathSegments);
+  if (!backendPath) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const backendUrl = `${webEnv.CELLARBOSS_SERVER}/api/image/${backendPath}`;
 
   const reqHeaders = new Headers();
