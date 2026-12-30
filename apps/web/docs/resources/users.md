@@ -40,7 +40,7 @@ Click the name of the user to view the user's account details.
 
 Click the **Edit** button to modify the user's information.
 
-Setting a new password signs the user out everywhere, so they need the new password to sign back in.
+Setting a new password signs the user out everywhere, so they need the new password to sign back in. If you set your own password here, you stay signed in on the device you are using.
 
 ::: info
 Only administrators can manage users. Standard users do not have access to this page.

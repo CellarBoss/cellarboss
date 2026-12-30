@@ -35,6 +35,14 @@ describe("allowSignInAttempt", () => {
     expect(allowSignInAttempt(EMAIL.toUpperCase(), START + 100)).toBe(false);
   });
 
+  it("keeps an account blocked while many others are tried", () => {
+    useUpAttempts();
+    for (let i = 0; i < 20_000; i++) {
+      allowSignInAttempt(`made-up-${i}`, START + 50);
+    }
+    expect(allowSignInAttempt(EMAIL, START + 100)).toBe(false);
+  });
+
   it("doesn't affect other accounts", () => {
     useUpAttempts();
     expect(allowSignInAttempt("other@example.com", START + 100)).toBe(true);
