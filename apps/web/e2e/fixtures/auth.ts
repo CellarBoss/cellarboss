@@ -9,7 +9,7 @@ import type { MockState } from "@cellarboss/mock-server";
 export type SessionRole = "admin" | "user";
 
 // The cookie checked by apps/web/proxy.ts for authentication
-const SESSION_COOKIE_NAME = "better-auth.session_token";
+export const SESSION_COOKIE_NAME = "better-auth.session_token";
 const MOCK_SERVER_URL = "http://localhost:5173";
 
 export async function setMockSession(role: SessionRole) {

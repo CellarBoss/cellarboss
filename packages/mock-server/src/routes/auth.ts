@@ -2,6 +2,7 @@ import type { Hono } from "hono";
 import type { MockState } from "../index";
 
 const SESSION_COOKIE = "better-auth.session_token";
+const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // matches the backend
 
 // The backend trusts the web origins in CORS plus the mobile app's scheme
 // (apps/backend/src/utils/auth.ts). Locally the web app runs on localhost.
@@ -49,7 +50,11 @@ export function registerAuthRoutes(app: Hono, state: MockState) {
 
   // Sign-in endpoint (for login form tests)
   app.post("/api/auth/sign-in/email", async (c) => {
-    const body = await c.req.json<{ email?: string; password?: string }>();
+    const body = await c.req.json<{
+      email?: string;
+      password?: string;
+      rememberMe?: boolean;
+    }>();
     if (body.email === "wrong@email.com" || body.password === "wrongpassword") {
       return c.json({ error: "Invalid credentials" }, 401);
     }
@@ -65,9 +70,12 @@ export function registerAuthRoutes(app: Hono, state: MockState) {
     // Same shape and cookie as Better Auth, so cookie-based clients (the
     // mobile app's Expo client) store a session to send on later requests
     const { token } = state.session.session;
+    // Without rememberMe the browser drops the cookie when it closes
+    const maxAge =
+      body.rememberMe === false ? "" : ` Max-Age=${SESSION_MAX_AGE};`;
     c.header(
       "Set-Cookie",
-      `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax`,
+      `${SESSION_COOKIE}=${token};${maxAge} Path=/; HttpOnly; SameSite=Lax`,
     );
     return c.json({ redirect: false, token, user: state.session.user });
   });

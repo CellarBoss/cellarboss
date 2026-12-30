@@ -1,5 +1,5 @@
 import { setSavedEmail } from "./secure-store";
-import { getAuthClient } from "./auth-client";
+import { getAuthClient, getAuthHeaders } from "./auth-client";
 
 export type AuthUser = {
   id: string;
@@ -26,9 +26,28 @@ function toAuthUser(user: ClientUser): AuthUser {
 
 type SignInResult = { ok: true; user: AuthUser } | { ok: false; error: string };
 
-type SessionResult = { ok: true; user: AuthUser } | { ok: false };
+export type SessionResult =
+  | { ok: true; user: AuthUser }
+  | { ok: false; reason: "signed-out" | "unreachable" };
+
+const SESSION_CHECK_TIMEOUT_MS = 10_000;
 
 export type ServerCheckResult = "ok" | "unreachable" | "not-cellarboss";
+
+let sessionCheck: {
+  controller: AbortController;
+  done: Promise<SessionResult>;
+} | null = null;
+
+/**
+ * Abandon a session check that is still running and wait for it to stop. Call
+ * this before clearing the stored session, or a late response could store its
+ * renewed cookie again.
+ */
+export async function cancelSessionCheck(): Promise<void> {
+  sessionCheck?.controller.abort();
+  await sessionCheck?.done;
+}
 
 /**
  * Sign in with email and password.
@@ -64,26 +83,50 @@ export async function signIn(
 }
 
 /**
- * Validate the stored session with the server.
- * Returns the user if valid, or { ok: false } if expired/invalid.
+ * Validate the stored session with the server, which also renews it.
+ * "signed-out" means there is no session, or the server says it has ended.
+ * "unreachable" means the server gave no usable answer, so the stored session
+ * may still be valid.
  */
-export async function getSession(): Promise<SessionResult> {
-  const client = await getAuthClient();
+export function getSession(): Promise<SessionResult> {
+  const previous = cancelSessionCheck();
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    SESSION_CHECK_TIMEOUT_MS,
+  );
+  const done = previous
+    .then(() => checkSession(controller.signal))
+    .finally(() => clearTimeout(timeout));
 
-  if (!client) {
-    return { ok: false };
-  }
+  sessionCheck = { controller, done };
+  return done;
+}
 
+async function checkSession(signal: AbortSignal): Promise<SessionResult> {
   try {
-    const { data } = await client.getSession();
+    const client = await getAuthClient();
 
-    if (!data?.user) {
-      return { ok: false };
+    if (!client || !(await getAuthHeaders()).Cookie) {
+      return { ok: false, reason: "signed-out" };
     }
 
-    return { ok: true, user: toAuthUser(data.user) };
+    if (signal.aborted) {
+      return { ok: false, reason: "unreachable" };
+    }
+
+    const { data, error } = await client.getSession({
+      fetchOptions: { signal },
+    });
+
+    if (data?.user) {
+      return { ok: true, user: toAuthUser(data.user) };
+    }
+
+    const signedOut = error ? error.status === 401 : data === null;
+    return { ok: false, reason: signedOut ? "signed-out" : "unreachable" };
   } catch {
-    return { ok: false };
+    return { ok: false, reason: "unreachable" };
   }
 }
 
@@ -92,6 +135,7 @@ export async function getSession(): Promise<SessionResult> {
  * the request, so the app forgets the session even if the server call fails.
  */
 export async function signOut(): Promise<void> {
+  await cancelSessionCheck();
   const client = await getAuthClient();
 
   try {

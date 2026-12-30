@@ -16,6 +16,7 @@ import {
   useThemePreference,
 } from "@/contexts/theme-context";
 import { useAppTheme } from "@/hooks/use-app-theme";
+import { ErrorScreen } from "@/components/ErrorScreen";
 
 // TODO: Support multiple languages and read the user's preferred language from the server settings
 registerTranslation("en", en);
@@ -33,6 +34,16 @@ function AuthGate() {
       >
         <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
+    );
+  }
+
+  if (auth.status === "unreachable") {
+    return (
+      <ErrorScreen
+        message="Can't reach your CellarBoss server. Check your connection and try again."
+        onRetry={auth.retry}
+        secondaryAction={{ label: "Change server", onPress: auth.resetServer }}
+      />
     );
   }
 

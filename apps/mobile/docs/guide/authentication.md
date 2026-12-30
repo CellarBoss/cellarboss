@@ -18,4 +18,6 @@ To sign out, navigate to the **More** tab and tap **Sign Out** at the bottom of 
 
 ## Session Management
 
-Your session token is stored securely on the device. If your session expires, you will be returned to the login screen automatically.
+Your session is stored securely on the device, and you stay signed in until you go 30 days without opening the app. If your session expires, you will be returned to the login screen automatically.
+
+If the app can't reach your server when it opens, it keeps you signed in and offers **Try Again** and **Change server**.

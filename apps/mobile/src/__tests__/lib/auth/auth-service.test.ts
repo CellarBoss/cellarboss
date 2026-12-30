@@ -1,3 +1,4 @@
+import * as SecureStore from "expo-secure-store";
 import {
   signIn,
   signOut,
@@ -191,29 +192,120 @@ describe("auth-service", () => {
       expect(new Headers(init.headers).get("cookie")).toBe(SESSION_COOKIE);
     });
 
-    it("returns not ok when there is no session", async () => {
-      respondWith({ "/api/auth/get-session": () => jsonResponse(null) });
-
-      expect(await getSession()).toEqual({ ok: false });
+    it("is signed out without asking the server when nothing is stored", async () => {
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
+      expect(mockFetch).not.toHaveBeenCalled();
     });
 
-    it("returns not ok when the server rejects the session", async () => {
+    it("is signed out when the server has no session", async () => {
+      await signInSuccessfully();
+      respondWith({ "/api/auth/get-session": () => jsonResponse(null) });
+
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
+    });
+
+    it("is signed out when the server rejects the session", async () => {
+      await signInSuccessfully();
       respondWith({
         "/api/auth/get-session": () =>
           jsonResponse({ message: "Unauthorized" }, { status: 401 }),
       });
 
-      expect(await getSession()).toEqual({ ok: false });
+      expect(await getSession()).toEqual({ ok: false, reason: "signed-out" });
     });
 
-    it("returns not ok when the server can't be reached", async () => {
-      respondWith({
-        "/api/auth/get-session": () =>
-          Promise.reject(new Error("Network request failed")),
+    it.each<[string, () => Response | Promise<never>]>([
+      [
+        "can't be reached",
+        () => Promise.reject(new Error("Network request failed")),
+      ],
+      ["has an error", () => jsonResponse({}, { status: 502 })],
+      ["answers with an HTML page", () => htmlResponse()],
+    ])("keeps the session when the server %s", async (_, respond) => {
+      await signInSuccessfully();
+      respondWith({ "/api/auth/get-session": respond });
+
+      expect(await getSession()).toEqual({ ok: false, reason: "unreachable" });
+      expect(await getAuthHeaders()).toEqual({ Cookie: SESSION_COOKIE });
+    });
+  });
+
+  it("keeps the session when secure storage can't be read", async () => {
+    await signInSuccessfully();
+    jest
+      .mocked(SecureStore.getItemAsync)
+      .mockImplementation((key) =>
+        key === "cellarboss_cookie"
+          ? Promise.reject(new Error("Keystore unavailable"))
+          : Promise.resolve(mockStore.get(key) ?? null),
+      );
+
+    expect(await getSession()).toEqual({ ok: false, reason: "unreachable" });
+
+    jest
+      .mocked(SecureStore.getItemAsync)
+      .mockImplementation((key) => Promise.resolve(mockStore.get(key) ?? null));
+  });
+
+  it("doesn't store a renewed cookie that arrives after signing out", async () => {
+    await signInSuccessfully();
+    let respond = (_: Response) => {};
+    mockFetch.mockImplementation((url: string, init: RequestInit) => {
+      if (!String(url).endsWith("/get-session")) {
+        return Promise.resolve(jsonResponse({ success: true }));
+      }
+      return new Promise<Response>((resolve, reject) => {
+        respond = resolve;
+        init.signal?.addEventListener("abort", () =>
+          reject(new Error("Aborted")),
+        );
       });
-
-      expect(await getSession()).toEqual({ ok: false });
     });
+
+    const check = getSession();
+    while (
+      !mockFetch.mock.calls.some(([u]) => String(u).endsWith("/get-session"))
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    await signOut();
+    respond(
+      jsonResponse(
+        { user: mockUser, session: { id: "session-1" } },
+        { headers: { "set-cookie": SESSION_SET_COOKIE } },
+      ),
+    );
+    await check;
+
+    expect(await getAuthHeaders()).toEqual({});
+  });
+
+  it("doesn't keep a renewed cookie that was being processed at sign-out", async () => {
+    await signInSuccessfully();
+    let finishBody = () => {};
+    const bodyReady = new Promise<void>((resolve) => (finishBody = resolve));
+    const readBody = jest.fn(async () => {
+      await bodyReady;
+      return JSON.stringify({ user: mockUser, session: { id: "session-1" } });
+    });
+    respondWith({
+      "/api/auth/get-session": () =>
+        Object.assign(
+          jsonResponse(null, { headers: { "set-cookie": SESSION_SET_COOKIE } }),
+          { text: readBody },
+        ),
+    });
+
+    const check = getSession();
+    while (!readBody.mock.calls.length) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    const signedOut = signOut();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    finishBody();
+    await Promise.all([check, signedOut]);
+
+    expect(await getAuthHeaders()).toEqual({});
   });
 
   describe("signOut", () => {

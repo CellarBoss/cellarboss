@@ -5,9 +5,14 @@ import { useAppTheme } from "@/hooks/use-app-theme";
 type ErrorScreenProps = {
   message: string;
   onRetry?: () => void;
+  secondaryAction?: { label: string; onPress: () => void };
 };
 
-export function ErrorScreen({ message, onRetry }: ErrorScreenProps) {
+export function ErrorScreen({
+  message,
+  onRetry,
+  secondaryAction,
+}: ErrorScreenProps) {
   const theme = useAppTheme();
 
   const styles = StyleSheet.create({
@@ -46,6 +51,11 @@ export function ErrorScreen({ message, onRetry }: ErrorScreenProps) {
       {onRetry && (
         <Button mode="contained" onPress={onRetry} style={styles.button}>
           Try Again
+        </Button>
+      )}
+      {secondaryAction && (
+        <Button mode="text" onPress={secondaryAction.onPress}>
+          {secondaryAction.label}
         </Button>
       )}
     </View>

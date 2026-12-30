@@ -25,4 +25,16 @@ describe("ErrorScreen", () => {
     render(<ErrorScreen message="Error" />);
     expect(screen.queryByText("Try Again")).toBeNull();
   });
+
+  it("renders and runs the secondary action", () => {
+    const onPress = jest.fn();
+    render(
+      <ErrorScreen
+        message="Error"
+        secondaryAction={{ label: "Change server", onPress }}
+      />,
+    );
+    fireEvent.press(screen.getByText("Change server"));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
 });

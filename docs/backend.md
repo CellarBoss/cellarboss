@@ -74,7 +74,7 @@ The API is OpenAPI-first, using `@hono/zod-openapi` for spec generation. CRUD ro
 
 ### Middleware
 
-- `requireAuth` — checks the session via Better Auth
+- `requireAuth` — checks the session via Better Auth. It never renews the session: only `GET /api/auth/get-session` does, because its response carries the renewed cookie
 - `requireAdmin` — checks the user has the `admin` role
 - Error handler — maps Kysely errors and constraint violations to HTTP responses
 
