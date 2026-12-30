@@ -11,7 +11,7 @@ import { errorHandler } from "@middleware/error.middleware.js";
 import { honoLogLayer, type HonoLogLayerVariables } from "@loglayer/hono";
 import { logger } from "@utils/logger.js";
 
-const app = new OpenAPIHono<{ Variables: HonoLogLayerVariables }>();
+export const app = new OpenAPIHono<{ Variables: HonoLogLayerVariables }>();
 
 app.onError(errorHandler);
 app.use(

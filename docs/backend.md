@@ -181,3 +181,5 @@ Test setup (`src/tests/setup.ts`) provides:
 - Mock session creation helpers
 - Test app factories (authenticated/unauthenticated Hono instances)
 - Fixture helpers for creating test data (countries, regions, wines, etc.)
+
+`access.test.ts` calls every endpoint, including Better Auth's, signed out and as a standard user. A new endpoint fails it until it requires sign-in or is added to one of the lists at the top of the file. Only add an endpoint to a public list if strangers are meant to use it.
