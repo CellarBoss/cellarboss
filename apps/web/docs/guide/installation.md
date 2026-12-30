@@ -135,3 +135,7 @@ volumes:
 
 When CellarBoss backend is run for the first time, your chosen database will be seeded with a default user, and some initial data.
 See [Authentication](/guide/authentication) for details on how to log in.
+
+::: warning
+The default user has a publicly known password. [Change it](/guide/authentication#first-login) as soon as CellarBoss is running.
+:::

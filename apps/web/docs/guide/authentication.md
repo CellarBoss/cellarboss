@@ -10,11 +10,17 @@ Enter your email address and password, then click **Sign In**.
 
 Tick **Keep me signed in** to stay signed in on this browser. Leave it unticked on a shared computer.
 
-::: info
-For a fresh installation of CellarBoss, an administrator account will be automatically created with the username `admin@cellarboss.org` and password `adminpassword`
-:::
-
 ![Login page](/screenshots/login.png)
+
+### First Login
+
+For a fresh installation of CellarBoss, an administrator account will be automatically created with the username `admin@cellarboss.org` and password `adminpassword`.
+
+::: warning
+Change this password straight away, before making CellarBoss available to other people or over the internet. The default password is public, so anyone who can reach your instance could use it to log in as an administrator.
+
+Log in, open your [Profile](/guide/profile), enter the current password and a new one, then click **Save**.
+:::
 
 ## Logging Out
 
