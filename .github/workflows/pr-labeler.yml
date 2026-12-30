@@ -4,9 +4,8 @@ on:
   push:
     branches:
       - main
+  # No branch filter, so stacked PRs that target another PR's branch are labelled.
   pull_request:
-    branches:
-      - main
     types:
       - opened
       - edited

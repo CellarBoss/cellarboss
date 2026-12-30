@@ -44,6 +44,8 @@ categories:
         - refactor
         - chore
         - documentation
+  # No `when`, so this catches anything the categories above don't match.
+  - title: Other
   - type: pre-exclude
     when:
       label: skip-changelog
