@@ -17,7 +17,7 @@
     "@cellarboss/types": "workspace:*",
     "@cellarboss/validators": "workspace:*",
     "@hono/node-server": "2.2.0",
-    "hono": "5.0.5"
+    "hono": "5.0.6"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
