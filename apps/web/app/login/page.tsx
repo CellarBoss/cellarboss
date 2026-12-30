@@ -46,7 +46,11 @@ function LoginForm() {
       );
 
       if (error) {
-        setError("Invalid username or password: " + error.message);
+        setError(
+          error.status === 429 && error.message
+            ? error.message
+            : "Invalid username or password: " + error.message,
+        );
         return;
       }
 

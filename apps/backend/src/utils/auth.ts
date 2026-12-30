@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import {
+  APIError,
   createAuthMiddleware,
   getSessionFromCtx,
   isAPIError,
@@ -7,6 +8,7 @@ import {
 import { admin, bearer } from "better-auth/plugins";
 import { getDialect } from "@db";
 import { env } from "./env";
+import { allowSignInAttempt, clearSignInAttempts } from "./sign-in-limit";
 
 /**
  * Origin sent by the CellarBoss mobile app, built from the Expo `scheme` in
@@ -40,31 +42,48 @@ export function getTrustedOrigins(cors: string | undefined): string[] {
   return [...parseOrigins(cors || "http://localhost:3000"), MOBILE_APP_ORIGIN];
 }
 
-/**
- * Ends a user's sessions once an admin has set their password, which Better
- * Auth doesn't do itself, so whoever was signed in needs the new password. An
- * admin who resets their own password stays signed in where they did it.
- */
-const endSessionsAfterPasswordReset = createAuthMiddleware(async (ctx) => {
-  if (ctx.path !== "/admin/set-user-password") return;
+const SIGN_IN_PATH = "/sign-in/email";
+
+const beforeAuthRequest = createAuthMiddleware(async (ctx) => {
+  if (ctx.path !== SIGN_IN_PATH) return;
+
+  const email: unknown = ctx.body?.email;
+  if (typeof email === "string" && !allowSignInAttempt(email)) {
+    throw new APIError("TOO_MANY_REQUESTS", {
+      code: "TOO_MANY_SIGN_IN_ATTEMPTS",
+      message: "Too many sign-in attempts. Please wait a moment and try again.",
+    });
+  }
+});
+
+const afterAuthRequest = createAuthMiddleware(async (ctx) => {
   if (isAPIError(ctx.context.returned)) return;
 
-  const current = await getSessionFromCtx(ctx);
-  await ctx.context.adapter.deleteMany({
-    model: "session",
-    where: [
-      { field: "userId", value: ctx.body.userId },
-      ...(current
-        ? [
-            {
-              field: "token",
-              operator: "ne" as const,
-              value: current.session.token,
-            },
-          ]
-        : []),
-    ],
-  });
+  if (ctx.path === SIGN_IN_PATH) {
+    clearSignInAttempts(ctx.body.email);
+  }
+
+  // Better Auth keeps a user's sessions when an admin sets their password. End
+  // them, so whoever was signed in needs the new password. An admin who resets
+  // their own password stays signed in where they did it.
+  if (ctx.path === "/admin/set-user-password") {
+    const current = await getSessionFromCtx(ctx);
+    await ctx.context.adapter.deleteMany({
+      model: "session",
+      where: [
+        { field: "userId", value: ctx.body.userId },
+        ...(current
+          ? [
+              {
+                field: "token",
+                operator: "ne" as const,
+                value: current.session.token,
+              },
+            ]
+          : []),
+      ],
+    });
+  }
 });
 
 export const auth = betterAuth({
@@ -84,8 +103,17 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days, renewed as the session is used
   },
+  rateLimit: {
+    customRules: {
+      // Better Auth limits sign-in by client address, which it can't tell
+      // reliably here: visitors through the web app all look the same, and
+      // direct callers can make one up. sign-in-limit.ts limits by account.
+      [SIGN_IN_PATH]: false,
+    },
+  },
   hooks: {
-    after: endSessionsAfterPasswordReset,
+    before: beforeAuthRequest,
+    after: afterAuthRequest,
   },
   plugins: [
     admin({

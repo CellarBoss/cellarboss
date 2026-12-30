@@ -74,6 +74,7 @@ The API is OpenAPI-first, using `@hono/zod-openapi` for spec generation. CRUD ro
 
 ### Middleware
 
+- Sign-in allows 5 failed attempts per account every 30 seconds (`src/utils/sign-in-limit.ts`), whatever address they come from. This replaces Better Auth's limit by client address for sign-in only. Counts are kept in memory
 - Setting a password through `/api/auth/admin/set-user-password` ends that user's sessions, through an `after` hook in `src/utils/auth.ts`
 - `requireAuth` — checks the session via Better Auth. It never renews the session: only `GET /api/auth/get-session` does, because its response carries the renewed cookie
 - `requireAdmin` — checks the user has the `admin` role
