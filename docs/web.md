@@ -81,6 +81,8 @@ pnpm test:watch       # watch mode
 - Coverage: v8 provider, excludes `lib/api/` and test files
 - Path alias: `@` maps to the project root
 
+`lib/__tests__/api-proxies.test.ts` checks that the route handlers which forward requests can't reach other parts of the backend. A new `route.ts` fails it until it's added to one of the lists in that file.
+
 ## E2E Testing
 
 End-to-end tests use Playwright with a Hono-based mock API server.
