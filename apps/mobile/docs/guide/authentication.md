@@ -12,6 +12,10 @@ After connecting to your server, enter your email address and password, then tap
 Use the same credentials as the web application. For a fresh installation, the default administrator account is `admin@cellarboss.org` with password `adminpassword`.
 :::
 
+::: warning
+Change the default password straight away. You can do this from the **Profile** page of the web application.
+:::
+
 ## Logging Out
 
 To sign out, navigate to the **More** tab and tap **Sign Out** at the bottom of the menu.
