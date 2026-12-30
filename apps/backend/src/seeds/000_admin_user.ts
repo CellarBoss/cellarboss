@@ -31,5 +31,8 @@ export async function seed(db: UntypedKysely): Promise<void> {
     },
   });
 
-  console.log(`Seeded admin user: ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}`);
+  // Logs are often stored or shared, so never include the password here
+  console.log(
+    `Seeded admin user: ${ADMIN_EMAIL}. Change its default password straight away.`,
+  );
 }
