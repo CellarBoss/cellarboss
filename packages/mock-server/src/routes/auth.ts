@@ -42,7 +42,18 @@ export function registerAuthRoutes(app: Hono, state: MockState) {
   });
 
   // Called by /logout route handler
-  app.post("/api/auth/sign-out", (c) => {
+  app.post("/api/auth/sign-out", async (c) => {
+    // Better Auth refuses these, which leaves the session signed in
+    if (c.req.header("cookie") && !c.req.header("origin")) {
+      return c.json({ code: "MISSING_OR_NULL_ORIGIN" }, 403);
+    }
+    if (c.req.header("content-type")?.includes("application/json")) {
+      try {
+        await c.req.json();
+      } catch {
+        return c.json({ code: "BAD_REQUEST" }, 400);
+      }
+    }
     state.session = null;
     c.header("Set-Cookie", `${SESSION_COOKIE}=; Path=/; Max-Age=0`);
     return c.json({ success: true });

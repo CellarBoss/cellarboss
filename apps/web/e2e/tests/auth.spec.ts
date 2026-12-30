@@ -77,6 +77,10 @@ test.describe("Authentication", () => {
     // Should redirect to the login page
     await expect(page).toHaveURL(/\/login/);
 
+    // The session should have ended on the server too
+    const session = await page.request.get("/api/auth/get-session");
+    expect(await session.json()).toBeNull();
+
     // Session cookie should be cleared — navigating to a protected page
     // should redirect back to login
     await page.goto("/wines");

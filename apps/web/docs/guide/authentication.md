@@ -12,6 +12,8 @@ Tick **Keep me signed in** to stay signed in on this browser. Leave it unticked 
 
 ![Login page](/screenshots/login.png)
 
+After 5 failed attempts to log in to an account, you need to wait up to 30 seconds before trying that account again.
+
 ### First Login
 
 For a fresh installation of CellarBoss, an administrator account will be automatically created with the username `admin@cellarboss.org` and password `adminpassword`.

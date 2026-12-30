@@ -71,6 +71,19 @@ describe("mock server auth", () => {
       expect(state.session).toBeNull();
       expect(res.headers.get("set-cookie")).toContain("Max-Age=0");
     });
+
+    it.each([
+      ["a cookie but no Origin", { cookie: "a=b" }, 403],
+      ["JSON without a body", { "content-type": "application/json" }, 400],
+    ])("refuses %s", async (_, headers, status) => {
+      const res = await app.request("/api/auth/sign-out", {
+        method: "POST",
+        headers,
+      });
+
+      expect(res.status).toBe(status);
+      expect(state.session).not.toBeNull();
+    });
   });
 
   describe("origin check", () => {
