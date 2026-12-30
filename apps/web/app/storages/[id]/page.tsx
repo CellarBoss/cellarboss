@@ -24,7 +24,7 @@ import { RelatedResourceItem } from "@/components/detail/RelatedResourceItem";
 import { BottleListItem } from "@/components/detail/BottleListItem";
 import { EditButton } from "@/components/buttons/EditButton";
 import { DeleteButton } from "@/components/buttons/DeleteButton";
-import { Badge } from "@/components/ui/badge";
+import { BottleCountBadge } from "@/components/storage/BottleCountBadge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { usePreferencesContext } from "@/contexts/preferences-context";
@@ -34,6 +34,7 @@ import { queryGate } from "@/lib/functions/query-gate";
 import { parsePreference } from "@cellarboss/common/preferences";
 import {
   buildDescendantsMap,
+  countStoredBottlesByStorage,
   getStorageAncestry,
   INCLUDE_SUB_STORAGES_PREFERENCE,
 } from "@cellarboss/common/storages";
@@ -160,16 +161,10 @@ export default function ViewStoragePage() {
     getWineName(a.vintageId).localeCompare(getWineName(b.vintageId)),
   );
 
-  // Count bottles per child storage
-  const bottleCountByStorage = new Map<number, number>();
-  for (const bottle of allBottles) {
-    if (bottle.storageId !== null && bottle.status === "stored") {
-      bottleCountByStorage.set(
-        bottle.storageId,
-        (bottleCountByStorage.get(bottle.storageId) ?? 0) + 1,
-      );
-    }
-  }
+  const bottleCountByStorage = countStoredBottlesByStorage(
+    allBottles,
+    allStorages,
+  );
 
   return (
     <section>
@@ -253,9 +248,9 @@ export default function ViewStoragePage() {
               href={`/storages/${child.id}`}
               icon={Refrigerator}
               badge={
-                <Badge variant="secondary">
-                  {bottleCountByStorage.get(child.id) ?? 0} bottles
-                </Badge>
+                <BottleCountBadge
+                  count={bottleCountByStorage.get(child.id) ?? 0}
+                />
               }
             >
               {child.name}

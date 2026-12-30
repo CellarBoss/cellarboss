@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { buildDescendantsMap, getStorageAncestry } from "../storages";
+import {
+  buildDescendantsMap,
+  countStoredBottlesByStorage,
+  getStorageAncestry,
+} from "../storages";
 import type { Storage } from "@cellarboss/types";
 
 const storages: Storage[] = [
@@ -10,6 +14,28 @@ const storages: Storage[] = [
   { id: 5, name: "Box", parent: 4, locationId: 1 },
 ];
 const storageMap = new Map(storages.map((s) => [s.id, s]));
+
+describe("countStoredBottlesByStorage", () => {
+  it("adds stored bottles in sub-storages to every storage above them", () => {
+    const counts = countStoredBottlesByStorage(
+      [
+        { status: "stored", storageId: 5 },
+        { status: "stored", storageId: 4 },
+        { status: "stored", storageId: 1 },
+        { status: "stored", storageId: null },
+        { status: "drunk", storageId: 5 },
+      ],
+      storages,
+    );
+    expect(Object.fromEntries(counts)).toEqual({
+      1: 3,
+      2: 2,
+      3: 0,
+      4: 2,
+      5: 1,
+    });
+  });
+});
 
 describe("buildDescendantsMap", () => {
   it("includes self in descendants set", () => {

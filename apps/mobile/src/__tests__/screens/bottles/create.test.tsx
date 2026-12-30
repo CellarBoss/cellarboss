@@ -3,8 +3,10 @@ import "../../helpers/mock-haptics";
 import "../../helpers/mock-safe-area";
 import { mockApi } from "../../helpers/mock-api-client";
 import { mockOk, mockError } from "../../helpers/mock-api";
+import { QueryClient } from "@tanstack/react-query";
 import { screen, waitFor, fireEvent } from "@testing-library/react-native";
 import { renderWithProviders } from "../../helpers/test-utils";
+import { bottles } from "../../helpers/fixtures";
 import { selectWineVintage } from "../../helpers/form-helpers";
 
 import NewBottleScreen from "@/app/(app)/(tabs)/(dashboard,cellar,wines,storages,more)/bottles/new";
@@ -75,6 +77,20 @@ describe("NewBottleScreen", () => {
 
     await waitFor(() => {
       expect(screen.getByText("Saved successfully!")).toBeTruthy();
+    });
+  });
+
+  it("refreshes the cached bottles after a save", async () => {
+    const invalidate = jest.spyOn(QueryClient.prototype, "invalidateQueries");
+    mockApi.bottles.create.mockResolvedValue(mockOk(bottles[0]));
+
+    renderWithProviders(<NewBottleScreen />);
+
+    await fillRequiredFields();
+    fireEvent.press(screen.getByText("Save"));
+
+    await waitFor(() => {
+      expect(invalidate).toHaveBeenCalledWith({ queryKey: ["bottles"] });
     });
   });
 

@@ -76,7 +76,7 @@ export default function LocationsScreen() {
 
   const storageCountByLocation = new Map<number, number>();
   for (const storage of storages) {
-    if (storage.locationId != null) {
+    if (storage.locationId != null && storage.parent == null) {
       storageCountByLocation.set(
         storage.locationId,
         (storageCountByLocation.get(storage.locationId) ?? 0) + 1,

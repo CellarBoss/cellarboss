@@ -17,6 +17,7 @@ import { BottleCountBadge } from "@/components/storage/BottleCountBadge";
 import { parsePreference } from "@cellarboss/common/preferences";
 import {
   buildDescendantsMap,
+  countStoredBottlesByStorage,
   getStorageAncestry,
   INCLUDE_SUB_STORAGES_PREFERENCE,
 } from "@cellarboss/common/storages";
@@ -232,6 +233,11 @@ export default function ViewStorageScreen() {
     ? allDescendantBottles
     : directBottles;
 
+  const bottleCountByStorage = countStoredBottlesByStorage(
+    bottles,
+    allStorages,
+  );
+
   function getWineName(bottle: { vintageId: number }): string {
     const vintage = vintageMap.get(bottle.vintageId);
     if (!vintage) return "Unknown Wine";
@@ -357,12 +363,7 @@ export default function ViewStorageScreen() {
                       {child.name}
                     </Text>
                     <BottleCountBadge
-                      count={
-                        bottles.filter(
-                          (b) =>
-                            b.storageId === child.id && b.status === "stored",
-                        ).length
-                      }
+                      count={bottleCountByStorage.get(child.id) ?? 0}
                     />
                   </Pressable>
                 );

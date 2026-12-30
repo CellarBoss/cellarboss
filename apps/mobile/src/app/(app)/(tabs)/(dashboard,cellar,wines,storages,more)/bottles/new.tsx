@@ -60,6 +60,7 @@ export default function NewBottleScreen() {
   const saveAndInvalidate = async (data: Record<string, string>) => {
     const result = await processSave(data);
     if (result.ok) {
+      queryClient.invalidateQueries({ queryKey: ["bottles"] });
       invalidateVintageCounts(queryClient, [Number(data.vintageId)]);
     }
     return result;

@@ -37,6 +37,7 @@ export default function EditBottleScreen() {
       size: data.size as Bottle["size"],
     });
     if (result.ok) {
+      queryClient.invalidateQueries({ queryKey: ["bottles"] });
       invalidateVintageCounts(queryClient, [
         bottle.vintageId,
         Number(data.vintageId),

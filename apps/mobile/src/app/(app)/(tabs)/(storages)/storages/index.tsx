@@ -13,6 +13,7 @@ import { queryGate } from "@/lib/functions/query-gate";
 import { useCommonStyles } from "@/styles/common";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { BottleCountBadge } from "@/components/storage/BottleCountBadge";
+import { countStoredBottlesByStorage } from "@cellarboss/common/storages";
 import type { Storage } from "@cellarboss/types";
 
 type TreeNode = Storage & { subRows: TreeNode[] };
@@ -120,15 +121,7 @@ export default function StoragesScreen() {
 
   const locationMap = new Map(locations.map((l) => [l.id, l]));
 
-  const bottleCountByStorage = new Map<number, number>();
-  for (const bottle of bottles) {
-    if (bottle.status === "stored" && bottle.storageId != null) {
-      bottleCountByStorage.set(
-        bottle.storageId,
-        (bottleCountByStorage.get(bottle.storageId) ?? 0) + 1,
-      );
-    }
-  }
+  const bottleCountByStorage = countStoredBottlesByStorage(bottles, storages);
 
   function getLocationName(storage: Storage): string {
     if (!storage.locationId) return "";

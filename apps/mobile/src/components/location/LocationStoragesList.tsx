@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { api } from "@/lib/api/client";
 import { queryGate } from "@/lib/functions/query-gate";
+import { countStoredBottlesByStorage } from "@cellarboss/common/storages";
 import { shadows } from "@/lib/theme";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { BottleCountBadge } from "@/components/storage/BottleCountBadge";
@@ -26,15 +27,7 @@ export function LocationStoragesList({ locationId }: { locationId: number }) {
 
   const [storages, bottles] = result.data;
 
-  const bottleCountByStorage = new Map<number, number>();
-  for (const bottle of bottles) {
-    if (bottle.status === "stored" && bottle.storageId != null) {
-      bottleCountByStorage.set(
-        bottle.storageId,
-        (bottleCountByStorage.get(bottle.storageId) ?? 0) + 1,
-      );
-    }
-  }
+  const bottleCountByStorage = countStoredBottlesByStorage(bottles, storages);
 
   const filtered = storages
     .filter((s) => s.locationId === locationId && s.parent == null)

@@ -190,6 +190,19 @@ test.describe("Storage page sub-storage bottles", () => {
     await expect(page.getByText("Chardonnay 2020")).toBeVisible();
   });
 
+  test("bottle counts include every sub-storage", async ({
+    adminPage: page,
+  }) => {
+    await page.goto("/locations/1");
+    await page.getByRole("link", { name: "Fridge 3 bottles" }).click();
+
+    await page.getByRole("link", { name: "Top Shelf 2 bottles" }).click();
+
+    await expect(
+      page.getByRole("link", { name: "Left Box 1 bottle", exact: true }),
+    ).toBeVisible();
+  });
+
   test("toggle is hidden when a storage has no sub-storages", async ({
     adminPage: page,
   }) => {

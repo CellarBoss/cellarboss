@@ -12,7 +12,8 @@ import { RelatedResourceSection } from "@/components/detail/RelatedResourceSecti
 import { RelatedResourceItem } from "@/components/detail/RelatedResourceItem";
 import { EditButton } from "@/components/buttons/EditButton";
 import { DeleteButton } from "@/components/buttons/DeleteButton";
-import { Badge } from "@/components/ui/badge";
+import { BottleCountBadge } from "@/components/storage/BottleCountBadge";
+import { countStoredBottlesByStorage } from "@cellarboss/common/storages";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { queryGate } from "@/lib/functions/query-gate";
 
@@ -46,15 +47,10 @@ export default function ViewLocationPage() {
     .filter((s) => s.locationId === locationId && s.parent === null)
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  const bottleCountByStorage = new Map<number, number>();
-  for (const bottle of allBottles) {
-    if (bottle.storageId !== null && bottle.status === "stored") {
-      bottleCountByStorage.set(
-        bottle.storageId,
-        (bottleCountByStorage.get(bottle.storageId) ?? 0) + 1,
-      );
-    }
-  }
+  const bottleCountByStorage = countStoredBottlesByStorage(
+    allBottles,
+    allStorages,
+  );
 
   return (
     <section>
@@ -99,9 +95,9 @@ export default function ViewLocationPage() {
             href={`/storages/${storage.id}`}
             icon={Refrigerator}
             badge={
-              <Badge variant="secondary">
-                {bottleCountByStorage.get(storage.id) ?? 0} bottles
-              </Badge>
+              <BottleCountBadge
+                count={bottleCountByStorage.get(storage.id) ?? 0}
+              />
             }
           >
             {storage.name}
