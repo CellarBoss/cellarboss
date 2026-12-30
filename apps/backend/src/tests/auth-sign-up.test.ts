@@ -30,6 +30,7 @@ const ADMIN = { email: "admin@cellarboss.org", password: "adminpassword" };
 let auth: typeof AuthType;
 let db: typeof DbType;
 let sqliteFilePath: string;
+let seedOutput: string;
 
 function post(route: string, body: object, token?: string) {
   return auth.handler(
@@ -78,7 +79,10 @@ describe.runIf(databaseType === "sqlite")("account creation", () => {
     ({ db } = await import("@utils/database.js"));
 
     const { seed } = await import("../seeds/000_admin_user.js");
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
     await seed(db as unknown as UntypedKysely);
+    seedOutput = log.mock.calls.flat().join("\n");
+    log.mockRestore();
   }, 30_000);
 
   afterAll(async () => {
@@ -94,6 +98,11 @@ describe.runIf(databaseType === "sqlite")("account creation", () => {
   it("seeds an admin who can sign in", async () => {
     const { user } = await signIn(ADMIN);
     expect(user.role).toBe("admin");
+  });
+
+  it("keeps the seeded admin's password out of the logs", () => {
+    expect(seedOutput).toContain(ADMIN.email);
+    expect(seedOutput).not.toContain(ADMIN.password);
   });
 
   it("rejects public sign-up", async () => {
