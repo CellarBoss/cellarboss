@@ -60,7 +60,14 @@ export function CellarOverviewStats({
         value={totalBottles}
         subtitle="in cellar"
         color={theme.colors.primary}
-        onPress={() => router.push("/bottles")}
+        onPress={() =>
+          // The cellar tab stays open in the background, so a new value each
+          // time makes it apply the filter again
+          router.push({
+            pathname: "/bottles",
+            params: { status: "stored", openedAt: String(Date.now()) },
+          })
+        }
       />
       <StatCard
         title="Unique Wines"

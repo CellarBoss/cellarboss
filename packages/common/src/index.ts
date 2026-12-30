@@ -33,6 +33,12 @@ export {
   isActiveBottle,
 } from "./bottles";
 
+// Drink soon
+export {
+  getDrinkSoonSuggestions,
+  type DrinkSoonSuggestion,
+} from "./drink-soon";
+
 // Storages
 export {
   buildDescendantsMap,

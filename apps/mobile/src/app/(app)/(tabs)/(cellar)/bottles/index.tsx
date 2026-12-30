@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { AddFAB } from "@/components/AddFAB";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { DataList } from "@/components/DataList";
 import { BottleListItem } from "@/components/bottle/BottleListItem";
@@ -36,6 +36,11 @@ const SORT_OPTIONS = [
 export default function CellarScreen() {
   const commonStyles = useCommonStyles();
   const router = useRouter();
+  // Set when opened from a dashboard stat, to list the bottles it counted
+  const { status, openedAt } = useLocalSearchParams<{
+    status?: string;
+    openedAt?: string;
+  }>();
   const queryClient = useQueryClient();
   const [currentSort, setCurrentSort] = useState("purchaseDate-desc");
   const [refreshing, setRefreshing] = useState(false);
@@ -156,7 +161,7 @@ export default function CellarScreen() {
       key: "status",
       label: "Status",
       options: STATUS_FILTER_OPTIONS,
-      defaultValues: ACTIVE_BOTTLE_STATUSES,
+      defaultValues: status ? [status] : ACTIVE_BOTTLE_STATUSES,
       predicate: (bottle: Bottle, selectedValues: string[]) =>
         selectedValues.includes(bottle.status),
     },
@@ -218,6 +223,7 @@ export default function CellarScreen() {
   return (
     <SafeAreaView style={commonStyles.screenContainer} edges={["top"]}>
       <DataList
+        key={openedAt}
         data={sortedBottles}
         keyExtractor={(item) => String(item.id)}
         searchPlaceholder="Search bottles..."

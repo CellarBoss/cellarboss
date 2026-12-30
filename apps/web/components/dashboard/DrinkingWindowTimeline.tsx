@@ -95,7 +95,8 @@ export function DrinkingWindowTimeline({
       <CardHeader>
         <CardTitle>Drinking Window Timeline</CardTitle>
         <CardDescription>
-          When your bottles are ready to drink over the next 10 years
+          When your bottles are ready to drink over the next 10 years, including
+          ordered and in primeur
         </CardDescription>
       </CardHeader>
       <CardContent>

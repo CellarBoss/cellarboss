@@ -190,7 +190,23 @@ test.describe("Dashboard page", () => {
     await page.goto("/");
 
     await expect(page.getByText("Wine Types")).toBeVisible();
-    await expect(page.getByText("Bottles by wine type")).toBeVisible();
+    await expect(page.getByText("Stored bottles by wine type")).toBeVisible();
+  });
+
+  test("wine type chart opens the stored bottles it counted", async ({
+    adminPage: page,
+  }) => {
+    await page.goto("/");
+
+    // The middle of a donut segment's box can be empty, so skip real clicks
+    await page.locator(".recharts-pie-sector").first().dispatchEvent("click");
+
+    await expect(page).toHaveURL(
+      (url) =>
+        url.pathname === "/bottles" &&
+        url.searchParams.get("status") === "stored" &&
+        url.searchParams.has("type"),
+    );
   });
 
   test("shows drinking window timeline", async ({ adminPage: page }) => {
