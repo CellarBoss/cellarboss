@@ -45,6 +45,9 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    // Accounts are only created by an admin (or the seed). Without this,
+    // anyone who can reach the server can register and read the cellar.
+    disableSignUp: true,
   },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days, renewed as the session is used
