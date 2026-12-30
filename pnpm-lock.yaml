@@ -237,8 +237,8 @@ importers:
         specifier: 2.2.0
         version: 2.2.0(hono@5.0.5)
       '@hono/zod-openapi':
-        specifier: 1.7.0
-        version: 1.7.0(hono@5.0.5)(zod@4.6.7)
+        specifier: 1.7.1
+        version: 1.7.1(hono@5.0.5)(zod@4.6.7)
       '@hono/zod-validator':
         specifier: 0.9.3
         version: 0.9.3(hono@5.0.5)(zod@4.6.7)
@@ -2200,8 +2200,8 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@hono/zod-openapi@1.7.0':
-    resolution: {integrity: sha512-D+RiCtLq3mMAgbxBnIggm/e8gXaT3vyN7YWmW2VqCVm9k2VZuFMSHB+5IEQ7CjdUbUzDBXco7LLLvZbTw6HVGg==}
+  '@hono/zod-openapi@1.7.1':
+    resolution: {integrity: sha512-gUPCziW7Aq+t2W1axxj4q6KtJGTiRCuNVEf0WIofAbgFKmyorBWXxpgxfbaHosbWkQZDGmXJ0Rd53swdD1lvkA==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       hono: '>=4.13.18'
@@ -10628,7 +10628,7 @@ snapshots:
     dependencies:
       hono: 5.0.5
 
-  '@hono/zod-openapi@1.7.0(hono@5.0.5)(zod@4.6.7)':
+  '@hono/zod-openapi@1.7.1(hono@5.0.5)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.3.0(zod@4.6.7)
       '@hono/zod-validator': 0.9.3(hono@5.0.5)(zod@4.6.7)
