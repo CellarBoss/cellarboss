@@ -19,21 +19,20 @@ export async function seed(db: UntypedKysely): Promise<void> {
     return;
   }
 
-  // Create user via better-auth so the password is properly hashed
-  await auth.api.signUpEmail({
+  // Create user via better-auth so the password is properly hashed. Public
+  // sign-up is disabled, so use the admin endpoint: called on the server
+  // without request headers, it doesn't need a session.
+  await auth.api.createUser({
     body: {
       email: ADMIN_EMAIL,
       password: ADMIN_PASSWORD,
       name: ADMIN_NAME,
+      role: "admin",
     },
   });
 
-  // Set role to admin (input: false prevents setting it via sign-up)
-  await db
-    .updateTable("user")
-    .set({ role: "admin" })
-    .where("email", "=", ADMIN_EMAIL)
-    .execute();
-
-  console.log(`Seeded admin user: ${ADMIN_EMAIL} / ${ADMIN_PASSWORD}`);
+  // Logs are often stored or shared, so never include the password here
+  console.log(
+    `Seeded admin user: ${ADMIN_EMAIL}. Change its default password straight away.`,
+  );
 }
