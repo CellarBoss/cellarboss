@@ -34,7 +34,7 @@ const vintages: VintageDetail[] = [
     drinkFrom: null,
     drinkUntil: null,
     tastingNotesCount: 0,
-    bottles: counts({ ordered: 1 }),
+    bottles: counts({ ordered: 1, "in-primeur": 4, drunk: 2 }),
   },
 ];
 
@@ -44,14 +44,15 @@ describe("WineVintagesList", () => {
     mockApi.vintages.getByWineId.mockResolvedValue(mockOk(vintages));
   });
 
-  it("shows the stored bottle count embedded in each vintage", async () => {
+  it("shows the active bottles in each vintage and which are not stored yet", async () => {
     renderWithProviders(<WineVintagesList wineId={1} />);
 
     await waitFor(() => {
       expect(screen.getByText("2015")).toBeTruthy();
     });
     expect(screen.getByText("3")).toBeTruthy();
-    expect(screen.getByText("0")).toBeTruthy();
+    expect(screen.getByText("5")).toBeTruthy();
+    expect(screen.getByText("1 ordered, 4 in primeur")).toBeTruthy();
     expect(mockApi.bottles.getAll).not.toHaveBeenCalled();
   });
 

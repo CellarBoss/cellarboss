@@ -1,4 +1,4 @@
-import { test, expect } from "../fixtures/auth";
+import { test, expect, setState } from "../fixtures/auth";
 
 // Detail pages against the mock server's default data: Château Margaux (red,
 // Bordeaux, France, Cabernet Sauvignon) with a 2015 vintage that has one
@@ -35,7 +35,7 @@ test.describe("Detail pages", () => {
   }) => {
     await page.goto("/wines/1");
 
-    // The vintage row reads as its drinking window and stored bottle count
+    // The vintage row reads as its drinking window and active bottle count
     const vintage = page.getByRole("link", { name: "2022 until 2035 1" });
     await expect(vintage).toHaveAttribute("href", "/vintages/1");
     await expect(
@@ -59,6 +59,34 @@ test.describe("Detail pages", () => {
     );
     await expect(
       page.getByRole("link", { name: /Home Cellar Rack A > Shelf 1 Stored/ }),
+    ).toBeVisible();
+  });
+
+  test("wine and vintage pages count active bottles", async ({
+    adminPage: page,
+  }) => {
+    await setState({
+      bottles: ["stored", "stored", "in-primeur", "drunk"].map((status, i) => ({
+        id: i + 1,
+        vintageId: 1,
+        status,
+        purchaseDate: "2024-01-01",
+        purchasePrice: 20,
+        storageId: null,
+        size: "standard",
+      })),
+    });
+    await page.goto("/wines/1");
+
+    await page
+      .getByRole("link", { name: "2022 until 2035 1 in primeur 3" })
+      .click();
+
+    await expect(
+      page.getByRole("heading", { name: /^Bottles\s*\(3\)/ }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^Past bottles\s*\(1\)/ }),
     ).toBeVisible();
   });
 

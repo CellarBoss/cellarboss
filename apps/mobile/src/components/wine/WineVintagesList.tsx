@@ -5,6 +5,10 @@ import { useApiQuery } from "@/hooks/use-api-query";
 import { api } from "@/lib/api/client";
 import { queryGate } from "@/lib/functions/query-gate";
 import { formatDrinkingStatus } from "@/lib/functions/format";
+import {
+  countActiveBottles,
+  formatPendingBottles,
+} from "@cellarboss/common/bottles";
 import { shadows } from "@/lib/theme";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import {
@@ -67,9 +71,16 @@ export function WineVintagesList({ wineId }: { wineId: number }) {
       color: theme.colors.onSurface,
       width: 48,
     },
-    status: {
+    details: {
       flex: 1,
+      gap: 2,
+    },
+    status: {
       fontSize: 13,
+    },
+    pending: {
+      fontSize: 12,
+      color: theme.colors.onSurfaceVariant,
     },
     bottles: {
       flexDirection: "row",
@@ -109,6 +120,7 @@ export function WineVintagesList({ wineId }: { wineId: number }) {
               vintage.drinkUntil,
               currentYear,
             );
+            const pending = formatPendingBottles(vintage.bottles);
             const isLast = index === sorted.length - 1;
 
             return (
@@ -120,15 +132,24 @@ export function WineVintagesList({ wineId }: { wineId: number }) {
                 <Text style={styles.year}>
                   {vintage.year !== null ? vintage.year : "NV"}
                 </Text>
-                <Text
-                  style={[
-                    styles.status,
-                    { color: getDrinkingStatusColors(theme)[status] },
-                  ]}
-                  numberOfLines={1}
-                >
-                  {DRINKING_STATUS_LABELS[status]}
-                </Text>
+                <View style={styles.details}>
+                  {!!DRINKING_STATUS_LABELS[status] && (
+                    <Text
+                      style={[
+                        styles.status,
+                        { color: getDrinkingStatusColors(theme)[status] },
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {DRINKING_STATUS_LABELS[status]}
+                    </Text>
+                  )}
+                  {!!pending && (
+                    <Text style={styles.pending} numberOfLines={1}>
+                      {pending}
+                    </Text>
+                  )}
+                </View>
                 <View style={styles.bottles}>
                   <Icon
                     source="bottle-wine-outline"
@@ -136,7 +157,7 @@ export function WineVintagesList({ wineId }: { wineId: number }) {
                     color={theme.colors.onSurfaceVariant}
                   />
                   <Text style={styles.bottleCount}>
-                    {vintage.bottles.stored}
+                    {countActiveBottles(vintage.bottles)}
                   </Text>
                 </View>
               </Pressable>

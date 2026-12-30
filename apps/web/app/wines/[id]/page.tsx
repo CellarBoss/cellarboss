@@ -4,7 +4,6 @@ import { useParams, useRouter } from "next/navigation";
 import { BottleWine } from "lucide-react";
 import { getWineById, deleteWine } from "@/lib/api/wines";
 import { getVintagesByWineId } from "@/lib/api/vintages";
-import { getBottles } from "@/lib/api/bottles";
 import { PageHeader } from "@/components/page/PageHeader";
 import { WineDetailCard } from "@/components/detail/WineDetailCard";
 import { RelatedResourceSection } from "@/components/detail/RelatedResourceSection";
@@ -15,6 +14,8 @@ import { Badge } from "@/components/ui/badge";
 import { TastingNotesSection } from "@/components/tasting-notes/TastingNotesSection";
 import { WineImageGallery } from "@/components/images/WineImageGallery";
 import { DrinkingWindowDisplay } from "@/components/vintage/DrinkingWindowDisplay";
+import { PendingBottlesNote } from "@/components/vintage/PendingBottlesNote";
+import { countActiveBottles } from "@cellarboss/common/bottles";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { queryGate } from "@/lib/functions/query-gate";
 
@@ -35,30 +36,14 @@ export default function ViewWinePage() {
     enabled: !!wineId,
   });
 
-  const bottlesQuery = useApiQuery({
-    queryKey: ["bottles"],
-    queryFn: getBottles,
-  });
-
-  const result = queryGate([wineQuery, vintagesQuery, bottlesQuery]);
+  const result = queryGate([wineQuery, vintagesQuery]);
   if (!result.ready) return result.gate;
 
-  const [wine, vintages, allBottles] = result.data;
+  const [wine, vintages] = result.data;
 
   const sortedVintages = [...vintages].sort(
     (a, b) => (b.year ?? 0) - (a.year ?? 0),
   );
-
-  const vintageIds = new Set(vintages.map((v) => v.id));
-  const bottleCountByVintage = new Map<number, number>();
-  for (const bottle of allBottles) {
-    if (vintageIds.has(bottle.vintageId) && bottle.status === "stored") {
-      bottleCountByVintage.set(
-        bottle.vintageId,
-        (bottleCountByVintage.get(bottle.vintageId) ?? 0) + 1,
-      );
-    }
-  }
 
   return (
     <section>
@@ -105,9 +90,10 @@ export default function ViewWinePage() {
                       drinkFrom={vintage.drinkFrom}
                       drinkUntil={vintage.drinkUntil}
                     />
+                    <PendingBottlesNote vintage={vintage} />
                     <Badge variant="secondary">
                       <BottleWine className="h-3 w-3 mr-1" />
-                      {bottleCountByVintage.get(vintage.id) ?? 0}
+                      {countActiveBottles(vintage.bottles)}
                     </Badge>
                   </span>
                 }

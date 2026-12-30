@@ -16,6 +16,8 @@ import { VintageTastingNotesList } from "@/components/tasting-notes/TastingNotes
 import { ImageGallery } from "@/components/images/ImageGallery";
 import { ImageUpload } from "@/components/images/ImageUpload";
 import { getStorageAncestry } from "@cellarboss/common/storages";
+import { isActiveBottle } from "@cellarboss/common/bottles";
+import type { Bottle } from "@cellarboss/types";
 import type { WineType } from "@cellarboss/validators/constants";
 
 export default function ViewVintageScreen() {
@@ -109,7 +111,27 @@ export default function ViewVintageScreen() {
       return a.status.localeCompare(b.status);
     });
 
+  const activeBottles = vintageBottles.filter(isActiveBottle);
+  const pastBottles = vintageBottles.filter((b) => !isActiveBottle(b));
+
   const maker = wine ? winemakerMap.get(wine.wineMakerId) : undefined;
+
+  function renderBottle(bottle: Bottle) {
+    return (
+      <BottleListItem
+        key={bottle.id}
+        bottle={bottle}
+        wineName={wineName}
+        wineYear={yearLabel}
+        winemakerName={maker?.name ?? ""}
+        storageHierarchy={getStorageHierarchy(bottle.storageId)}
+        wineType={wine?.type as WineType | undefined}
+        drinkingStatus={drinkingStatus}
+        onPress={() => router.push(`/bottles/${bottle.id}`)}
+        swipeable
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={commonStyles.screenContainer} edges={["top"]}>
@@ -131,29 +153,31 @@ export default function ViewVintageScreen() {
 
         <View style={styles.section}>
           <Text variant="titleSmall" style={styles.heading}>
-            Bottles ({vintageBottles.length})
+            Bottles ({activeBottles.length})
           </Text>
           <View style={styles.bottlesCard}>
-            {vintageBottles.length === 0 ? (
-              <Text style={styles.empty}>No bottles for this vintage</Text>
+            {activeBottles.length === 0 ? (
+              <Text style={styles.empty}>
+                {pastBottles.length > 0
+                  ? "No bottles left"
+                  : "No bottles for this vintage"}
+              </Text>
             ) : (
-              vintageBottles.map((bottle) => (
-                <BottleListItem
-                  key={bottle.id}
-                  bottle={bottle}
-                  wineName={wineName}
-                  wineYear={yearLabel}
-                  winemakerName={maker?.name ?? ""}
-                  storageHierarchy={getStorageHierarchy(bottle.storageId)}
-                  wineType={wine?.type as WineType | undefined}
-                  drinkingStatus={drinkingStatus}
-                  onPress={() => router.push(`/bottles/${bottle.id}`)}
-                  swipeable
-                />
-              ))
+              activeBottles.map(renderBottle)
             )}
           </View>
         </View>
+
+        {pastBottles.length > 0 && (
+          <View style={styles.section}>
+            <Text variant="titleSmall" style={styles.heading}>
+              Past bottles ({pastBottles.length})
+            </Text>
+            <View style={styles.bottlesCard}>
+              {pastBottles.map(renderBottle)}
+            </View>
+          </View>
+        )}
 
         <VintageTastingNotesList vintage={vintage} />
 

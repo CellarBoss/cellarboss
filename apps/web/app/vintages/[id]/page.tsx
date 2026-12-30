@@ -17,6 +17,8 @@ import { TastingNotesSection } from "@/components/tasting-notes/TastingNotesSect
 import { VintageImageGallery } from "@/components/images/VintageImageGallery";
 import { useApiQuery } from "@/hooks/use-api-query";
 import { queryGate } from "@/lib/functions/query-gate";
+import { isActiveBottle } from "@cellarboss/common/bottles";
+import type { Bottle } from "@cellarboss/types";
 import type { WineType } from "@cellarboss/validators/constants";
 
 export default function ViewVintagePage() {
@@ -79,6 +81,27 @@ export default function ViewVintagePage() {
     return 0;
   });
 
+  const activeBottles = sortedBottles.filter(isActiveBottle);
+  const pastBottles = sortedBottles.filter((b) => !isActiveBottle(b));
+
+  function renderBottle(bottle: Bottle) {
+    const storage = bottle.storageId
+      ? storageMap.get(bottle.storageId)
+      : undefined;
+    const location = storage?.locationId
+      ? locationMap.get(storage.locationId)
+      : undefined;
+    return (
+      <VintageBottleListItem
+        key={bottle.id}
+        bottle={bottle}
+        wineType={wine?.type as WineType | undefined}
+        locationName={location?.name}
+        storagePath={getStoragePath(bottle.storageId)}
+      />
+    );
+  }
+
   const yearDisplay = vintage.year !== null ? String(vintage.year) : "NV";
   const title = wine ? `${wine.name} ${yearDisplay}` : yearDisplay;
 
@@ -112,29 +135,25 @@ export default function ViewVintagePage() {
           <RelatedResourceSection
             className=""
             heading="Bottles"
-            count={bottles.length}
+            count={activeBottles.length}
             addHref={`/bottles/new?vintageId=${vintageId}`}
             addLabel="Add bottle"
-            emptyMessage="No bottles yet"
+            emptyMessage={
+              pastBottles.length > 0 ? "No bottles left" : "No bottles yet"
+            }
           >
-            {sortedBottles.map((bottle) => {
-              const storage = bottle.storageId
-                ? storageMap.get(bottle.storageId)
-                : undefined;
-              const location = storage?.locationId
-                ? locationMap.get(storage.locationId)
-                : undefined;
-              return (
-                <VintageBottleListItem
-                  key={bottle.id}
-                  bottle={bottle}
-                  wineType={wine?.type as WineType | undefined}
-                  locationName={location?.name}
-                  storagePath={getStoragePath(bottle.storageId)}
-                />
-              );
-            })}
+            {activeBottles.map(renderBottle)}
           </RelatedResourceSection>
+
+          {pastBottles.length > 0 && (
+            <RelatedResourceSection
+              className=""
+              heading="Past bottles"
+              count={pastBottles.length}
+            >
+              {pastBottles.map(renderBottle)}
+            </RelatedResourceSection>
+          )}
         </div>
 
         <div className="flex flex-col gap-6">
