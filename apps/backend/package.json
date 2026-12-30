@@ -19,9 +19,9 @@
   "dependencies": {
     "@cellarboss/types": "workspace:*",
     "@cellarboss/validators": "workspace:*",
-    "@hono/mcp": "0.4.2",
+    "@hono/mcp": "0.4.3",
     "@hono/node-server": "2.2.0",
-    "@hono/zod-openapi": "1.7.0",
+    "@hono/zod-openapi": "1.7.1",
     "@hono/zod-validator": "0.9.3",
     "@loglayer/hono": "2.4.0",
     "@loglayer/transport-pino": "3.3.0",
